@@ -15759,6 +15759,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
   function update(dt) {
     if (!inited) return;
     tocaT += dt;
+    if (E.toca) warmGrounds(5);   // na Toca o mundo está parado: adianta o chão do Passado e do Futuro, sem travar
     const tr = E.trans; if (!tr) return;
     tr.t += dt;
     if (tr.kind === 'in' && tr.t >= tr.dur) { flash(); arrive(tr.to === 'present' ? 'present' : 'toca'); if (tr.to === 'present') G.Dom.toast('⏳ De volta ao presente.'); changed(); return; }
@@ -15829,15 +15830,22 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
   }
 
   /* ---------- épocas: chão ---------- */
-  function ground(base) {
-    if (E.toca || E.era === 'present') return null;
-    if (grounds[E.era]) return grounds[E.era];
+  /* o chão de cada época é pintado em faixas, aos poucos, enquanto a jogadora está na Toca (sem travar na viagem) */
+  let building = {}, baseGround = null;
+  function startGround(era, base) {
+    if (grounds[era] || building[era]) return;
     const c = document.createElement('canvas'); c.width = base.width; c.height = base.height;
     const x = c.getContext('2d'); x.drawImage(base, 0, 0);
-    const img = x.getImageData(0, 0, c.width, c.height), d = img.data, W = c.width, past = E.era === 'past';
+    building[era] = { era: era, c: c, x: x, y: 0, band: Math.max(16, Math.floor(60000 / base.width)) };
+  }
+  function stepGround(st, ms) {
+    const t0 = performance.now(), c = st.c, W = c.width, past = st.era === 'past';
+    while (st.y < c.height && (ms < 0 || performance.now() - t0 < ms)) {
+      const y0 = st.y, hh = Math.min(st.band, c.height - y0);
+      const img = st.x.getImageData(0, y0, W, hh), d = img.data;
     for (let i = 0; i < d.length; i += 4) {
       const r = d[i], g = d[i + 1], b = d[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx - mn, lum = (r + g + b) / 3;
-      const px = (i >> 2) % W, py = ((i >> 2) / W) | 0;
+      const px = (i >> 2) % W, py = y0 + (((i >> 2) / W) | 0);
       let R = r, Gc = g, B = b;
       const road = sat < 22 && lum < 125, lane = r > 180 && g > 150 && b < 120;
       if (past) {
@@ -15857,9 +15865,23 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       }
       d[i] = R; d[i + 1] = Gc; d[i + 2] = B;
     }
-    x.putImageData(img, 0, 0);
-    grounds[E.era] = c;
-    return c;
+      st.x.putImageData(img, 0, y0);
+      st.y += hh;
+    }
+    if (st.y >= c.height) { grounds[st.era] = c; delete building[st.era]; }
+  }
+  function warmGrounds(ms) {   // chamado todo quadro na Toca (e fora do presente): adianta o chão das épocas
+    if (!baseGround) return;
+    ['past', 'future'].forEach(function (era) { startGround(era, baseGround); });
+    const k = Object.keys(building); if (k.length) stepGround(building[k[0]], ms);
+  }
+  function ground(base) {
+    baseGround = base;
+    if (E.toca || E.era === 'present') return null;
+    if (grounds[E.era]) return grounds[E.era];
+    startGround(E.era, base);
+    stepGround(building[E.era], -1);   // se a época ainda não ficou pronta, termina agora
+    return grounds[E.era];
   }
 
   /* ---------- épocas: objetos e construções ---------- */
@@ -23775,7 +23797,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       }
     }
     G.UI.update(dt);
-    if (paused && !menuPause && !powerMenuPause) { G.Evolution.drawToca(ctx); G.UI.setFlash(0); requestAnimationFrame(frame); return; }
+    if (G.Evolution && G.Evolution.paused()) { G.Evolution.drawToca(ctx); G.UI.setFlash(0); requestAnimationFrame(frame); return; }
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#2b3a4a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
