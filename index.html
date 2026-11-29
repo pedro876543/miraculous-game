@@ -12293,11 +12293,12 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
   function drawGuardian(ctx, g, sc) {
     const s = sc || G.Config.CHAR_SCALE, f = g.facing, side = f === 'left' || f === 'right', back = f === 'up';
     const sw = g.moving ? Math.sin(g.phase) : 0, bob = g.moving ? -Math.abs(Math.cos(g.phase)) * 0.8 : Math.sin(S.time * 1.8) * 0.3;
-    const skin = '#e9c7a1', tunic = '#24476b', tunicD = '#1a3552', trim = '#d9a441', pants = '#5b6270', hair = '#ecebe6';
+    const young = !!(G.Evolution && G.Evolution.era() === 'past');   // Evolução: no Passado o Guardião é jovem
+    const skin = young ? '#f0cfa9' : '#e9c7a1', tunic = '#24476b', tunicD = '#1a3552', trim = '#d9a441', pants = '#5b6270', hair = young ? '#4a3426' : '#ecebe6';
     ell(ctx, g.x, g.y + 0.5, 11 * s, 4 * s, 'rgba(0,0,0,0.22)');
     ctx.save(); ctx.translate(g.x, g.y); ctx.scale(f === 'left' ? -s : s, s);
     // bengala (atrás quando de costas)
-    function cane() { ctx.strokeStyle = '#7a4f2a'; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.beginPath(); const cx = side ? 7.5 + sw * 1.5 : 10.5; ctx.moveTo(cx, -1); ctx.lineTo(cx - 0.6, -23); ctx.quadraticCurveTo(cx - 0.4, -27, cx - 3.6, -26.6); ctx.stroke(); ctx.lineCap = 'butt'; }
+    function cane() { if (young) return; ctx.strokeStyle = '#7a4f2a'; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.beginPath(); const cx = side ? 7.5 + sw * 1.5 : 10.5; ctx.moveTo(cx, -1); ctx.lineTo(cx - 0.6, -23); ctx.quadraticCurveTo(cx - 0.4, -27, cx - 3.6, -26.6); ctx.stroke(); ctx.lineCap = 'butt'; }
     if (back) cane();
     // pernas e sapatos
     if (side) {
@@ -12431,7 +12432,20 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     }
   }
 
-  function actors(ctx) { return [{ y: gd.y, draw: function () { if (inK > 0.02 || !inside(gd.x, gd.y)) { ctx.save(); ctx.globalAlpha *= Math.max(inK, inside(gd.x, gd.y) ? 0 : 1); drawGuardian(ctx, gd); ctx.restore(); } } }]; }
+  function drawElderSelf(ctx, g) {   // Evolução, Futuro: em vez do Guardião, a própria jogadora mais velha (cabelo grisalho)
+    const b = S.civilLook || S.displayLook, hc = b.hair || { style: 'short', color: '#d8d8de' };
+    const old = Object.assign({}, b, { hair: Object.assign({}, hc, { color: '#f1f1f4' }) });
+    ell(ctx, g.x, g.y + 0.5, 11 * G.Config.CHAR_SCALE, 4 * G.Config.CHAR_SCALE, 'rgba(0,0,0,0.22)');
+    G.Character.wear([]);   // sem miraculous: só ela, normal
+    ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(0.05); ctx.translate(-g.x, -g.y);   // levemente curvada
+    G.Character.draw(ctx, g.x, g.y, old, g, null);
+    ctx.restore();
+    if (G.Jewels) G.Character.wear(G.Jewels.onBody());
+    const cs = G.Config.CHAR_SCALE, cx = g.x + 14 * cs;   // bengala
+    ctx.save(); ctx.strokeStyle = '#7a4f2a'; ctx.lineWidth = 1.8 * cs; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx, g.y - 1); ctx.lineTo(cx - 0.6 * cs, g.y - 23 * cs); ctx.quadraticCurveTo(cx - 0.4 * cs, g.y - 27 * cs, cx - 4 * cs, g.y - 26 * cs); ctx.stroke(); ctx.restore();
+  }
+  function actors(ctx) { return [{ y: gd.y, draw: function () { if (inK > 0.02 || !inside(gd.x, gd.y)) { ctx.save(); ctx.globalAlpha *= Math.max(inK, inside(gd.x, gd.y) ? 0 : 1); if (G.Evolution && G.Evolution.era() === 'future') drawElderSelf(ctx, gd); else drawGuardian(ctx, gd); ctx.restore(); } } }]; }
   function drawOverlay(ctx) {
     if (gd.bubble && inK > 0.3) { ctx.save(); ctx.globalAlpha *= inK; bubbleAt(ctx, gd.x, gd.y - 76, gd.bubble.text); ctx.restore(); }
     flows.forEach(function (f) { if (f.t < 0 || f.x === undefined) return; const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, 10); g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, G.Jewels.rgba(f.color, 0.9)); g.addColorStop(1, G.Jewels.rgba(f.color, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, 10, 0, TAU); ctx.fill(); });
