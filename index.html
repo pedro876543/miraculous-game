@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#1b1530">
   <title>Anel Mágico</title>
+  <!-- ícone na tela de início do celular (feito a partir da capa do jogo) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Anel Mágico">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <style>
 /* Anel Mágico — interface. Tema civil (rosa/dourado) e heroico (violeta/magenta). */
 :root {
@@ -644,6 +652,15 @@ body.menu-open .jw-chip, body.busy .jw-chip, body.dream-view .jw-chip { opacity:
 .jb-exit { flex: none; padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 800; color: #3b0764; background: linear-gradient(135deg, #fde68a, #f9a8d4); }
 body.dream-view .hud, body.dream-view #minimap-wrap, body.dream-view #joystick, body.dream-view .gh-acts { opacity: 0; pointer-events: none !important; }
 
+/* ---------- Poder 18 — Zombaria ---------- */
+#menu-mockery.sheet.modal { top: 50%; left: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); width: min(400px, calc(100vw - 24px)); height: auto; max-height: calc(100vh - 24px); animation: fadeIn 0.22s ease-out;
+  background: radial-gradient(circle at 85% 0%, rgba(250, 204, 21, 0.22), transparent 55%), linear-gradient(170deg, rgba(66, 32, 6, 0.97), rgba(40, 20, 8, 0.97)); border: 1.5px solid rgba(250, 204, 21, 0.8); box-shadow: 0 16px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(250, 204, 21, 0.22); }
+.zb-mark svg, .zb-ico svg { color: #fbbf24; filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.7)); }
+.zb-card { border-color: rgba(250, 204, 21, 0.45); }
+.zb-card:disabled { opacity: 0.5; }
+.zb-pill { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 44px); left: 50%; transform: translateX(-50%); z-index: 40; padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 800; color: #422006; background: linear-gradient(135deg, #fde047, #fdba74); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.zb-pill[hidden] { display: none; }
+
 /* ---------- Poder 17 — Migração ---------- */
 #menu-migration.sheet.modal { top: 50%; left: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); width: min(400px, calc(100vw - 24px)); height: auto; max-height: calc(100vh - 24px); animation: fadeIn 0.22s ease-out;
   background: radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.22), transparent 55%), linear-gradient(170deg, rgba(6, 46, 52, 0.97), rgba(8, 24, 40, 0.97)); border: 1.5px solid rgba(45, 212, 191, 0.8); box-shadow: 0 16px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(45, 212, 191, 0.25); }
@@ -952,6 +969,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     <div id="menu-evolution" class="sheet modal pro-sheet ev-sheet" hidden></div>
     <div id="menu-adoration" class="sheet modal pro-sheet ad-sheet" hidden></div>
     <div id="menu-migration" class="sheet modal pro-sheet mg-sheet" hidden></div>
+    <div id="menu-mockery" class="sheet modal pro-sheet zb-sheet" hidden></div>
     <div id="menu-brpower" class="sheet modal pro-sheet" hidden></div>
     <div id="radial" hidden></div>
     <div id="toast" role="status" aria-live="polite"></div>
@@ -6630,6 +6648,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     if (!alive(c) || c.born < 1) return false;
     const t = TYPES[c.type], ab = t.abilities.filter(function (a) { return a.id === id; })[0];
     if (!ab) return false;
+    if (G.Mockery && G.Mockery.fizzle(c)) return false;   // Zombaria: a Sentimoção está bagunçada
     if (c.act && c.act.id !== 'emote') { G.Dom.toast(t.name + ' ainda está terminando a ação anterior.'); return false; }
     if (id === 'gust') c.act = { id: 'gust', t: 0, dur: 1.2 };
     else if (id === 'explore') {
@@ -8405,6 +8424,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     tm.react = null;   // a ordem do jogador tem prioridade sobre um simples cumprimento
     if (tm.self && S.identity !== 'civil') { G.Dom.toast('Os poderes chegam quando a identidade heroica se desfizer.'); return false; }
     if (busy()) { G.Dom.toast(TYPES[tm.type].name + ' ainda está terminando a ação anterior.'); return false; }
+    if (G.Mockery && G.Mockery.fizzle(tm.self ? S.player : tm.npc)) return false;   // Zombaria: o transmitido está bagunçado
     if (!TYPES[tm.type].abilities.some(function (a) { return a.id === id; })) return false;
     const ok = cast(id, null, true);
     if (ok) tm.abCd = rnd(TYPES[tm.type].every[0], TYPES[tm.type].every[1]);
@@ -9914,19 +9934,21 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
 (function (G) {
   'use strict';
   G.Powerless = G.Powerless || {};
-  G.Powerless[18] = 1;
-  G.Powers.define(18, {
+  G.Powers.define(18, {   // Poder 18 implementado (módulo "PODER 18 — ZOMBARIA", mais abaixo)
     name: 'Zombaria',
-    description: 'Joia desbloqueada: por enquanto só a transformação visual. Os poderes ainda serão criados.',
+    description: 'Alvoroço: invoca um objeto aleatório (banana, garrafa, pato de borracha, sabonete ou perfume). Lançado em alguém perto, bagunça o poder da pessoa por 15 s: ele falha soltando faíscas ou sai um efeito diferente. Também pode ser usado em você mesma.',
     icon: '🤡',
-    animation: null,
-    vfx: null,
+    animation: 'Objeto aleatório surge na mão com confete e é lançado girando',
+    vfx: 'Confete, faíscas e estrelinhas girando sobre a cabeça de quem está bagunçado',
     sfx: null,
     cooldown: 0,
     key: null,
     implemented: true,
     canUse: null,
-    activate: function () { G.Dom.toast('Zombaria: por enquanto só a transformação visual. Os poderes virão depois.'); }
+    init: function () { if (G.Mockery) G.Mockery.init(); },
+    update: function (dt) { if (G.Mockery) G.Mockery.update(dt); },
+    running: function () { return !!(G.Mockery && G.Mockery.running()); },
+    activate: function () { if (G.Mockery) G.Mockery.activate(); }
   });
 })(window.Game = window.Game || {});
 
@@ -11604,7 +11626,8 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     11: function () { if (G.Jubilation) G.Jubilation.dropGift(); },   // o sonho em andamento continua
     14: function () { if (G.Intuition) G.Intuition.cancel(true); },
     15: function () { if (G.Exaltation) G.Exaltation.abort(); },
-    17: function () { if (G.Migration) G.Migration.abort(); },   // encerra portais, travessia em curso e o teletransporte armado
+    17: function () { if (G.Migration) G.Migration.abort(); },
+    18: function () { if (G.Mockery) G.Mockery.abort(); },   // objeto some e as bagunças acabam   // encerra portais, travessia em curso e o teletransporte armado
     19: function () { if (G.Pretension) G.Pretension.stop(true); },
     12: function () { if (G.Evolution) G.Evolution.end(); },
     16: function () { if (G.Adoration) G.Adoration.deactivate(); }   // sem novas marcas/buscas; marcas e busca já iniciada continuam
@@ -11615,7 +11638,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     10: function () { if (G.Transmission && G.Transmission.active()) G.Transmission.undo(); },
     16: function () { if (G.Adoration) G.Adoration.giveBack(); }   // encerra a esfera e limpa todas as marcas
   };
-  const MENU_OF = { 17: 'migration', 16: 'adoration', 12: 'evolution', 19: 'pretension', 14: 'intuition', 11: 'jubilation', 1: 'creation', 3: 'illusion', 4: 'protection', 5: 'action', 6: 'emotion', 8: 'multiply', 9: 'perfection', 10: 'transmission' };
+  const MENU_OF = { 18: 'mockery', 17: 'migration', 16: 'adoration', 12: 'evolution', 19: 'pretension', 14: 'intuition', 11: 'jubilation', 1: 'creation', 3: 'illusion', 4: 'protection', 5: 'action', 6: 'emotion', 8: 'multiply', 9: 'perfection', 10: 'transmission' };
   function deactivate(id) {
     try { if (STOP[id]) STOP[id](); } catch (e) { console.error('[joias] desativar poder ' + id, e); }
     if (S.menu && (S.menu === MENU_OF[id] || (id === 10 && S.menu === 'transmitted' && !(G.Transmission && G.Transmission.active())))) G.UI.closeMenu();
@@ -15072,6 +15095,278 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
 
 </script>
   <script>
+/* PODER 18 — ZOMBARIA (macaco). Painel "Zombaria" com 3 opções:
+   - Alvoroço: invoca na mão um objeto aleatório (banana, garrafa, pato de borracha, sabonete ou perfume).
+     Com o objeto na mão, tocar em alguém perto (até ~5 m) lança o objeto: o poder da pessoa fica bagunçado por 15 s.
+   - Usar em mim mesmo: só com objeto na mão; bagunça os próprios poderes por 15 s.
+   - Desfazer: o objeto some e todas as bagunças em andamento acabam.
+   Objeto usado some (não restaura nada). Pessoa bagunçada: cada vez que tenta usar um poder, ele falha soltando
+   faíscas e, às vezes, sai um efeito aleatório diferente; cada poder da jogadora falha com sua própria "personalidade".
+   Qualquer pessoa pode ser bagunçada: NPCs, akumatizados, antagonistas, portadores (Caio/Margot), Sentimoções e a própria jogadora.
+   A joia da Zombaria só pode ser usada pela jogadora (não pode ser dada a NPCs). A Determinação/escudos do alvo bloqueiam (G.Powers.affect). */
+(function (G) {
+  'use strict';
+  const S = G.State, TAU = Math.PI * 2, T = G.Config.TILE;
+  const DUR = 15, RANGE = 5 * T;
+  const OBJ = [
+    { id: 'banana', name: 'Banana', em: '🍌' },
+    { id: 'garrafa', name: 'Garrafa', em: '🍾' },
+    { id: 'pato', name: 'Pato de borracha', em: '🦆' },
+    { id: 'sabonete', name: 'Sabonete', em: '🧼' },
+    { id: 'perfume', name: 'Perfume', em: '🧴' }
+  ];
+  const Z = { obj: null, fly: null, list: [], tipT: 0, pillT: 0 };   // list: { who, t, sp }
+  let inited = false, pill = null, pillTxt = null;
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function changed() { G.Events.emit('mockery:changed', {}); }
+  function toast(t, ms) { G.Dom.toast(t, ms || 2400); }
+  function nameOf(w) { return w === S.player ? 'você' : (w.name || w.label || (G.Emotion && G.Emotion.label ? safeLabel(w) : '') || 'a pessoa'); }
+  function safeLabel(c) { try { return G.Emotion.label(c); } catch (e) { return ''; } }
+  function puff(x, y, n, cols, sp, shape) {
+    for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = (sp || 80) * rnd(0.4, 1.2); G.Fx.spawn({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, life: rnd(0.4, 0.8), size: rnd(1.5, 3), color: cols[i % cols.length], shape: shape || (i % 2 ? 'star' : 'dot'), drag: 2, spin: 5 }); }
+  }
+  const FUN = ['#facc15', '#a855f7', '#22c55e', '#f97316', '#ffffff'];
+
+  /* ---------- quem está bagunçado ---------- */
+  function entry(who) { for (let i = 0; i < Z.list.length; i++) if (Z.list[i].who === who) return Z.list[i]; return null; }
+  function on(who) { const e = who && entry(who); return !!(e && e.t > 0); }
+  function apply(who) {
+    let e = entry(who);
+    if (e) e.t = DUR; else Z.list.push(e = { who: who, t: DUR, sp: 0 });
+    puff(who.x, who.y - 34, 26, FUN, 110);
+    changed();
+  }
+  function clearAll(quiet) {
+    Z.list.forEach(function (e) { if (!quiet) puff(e.who.x, e.who.y - 34, 10, ['#ffffff', '#facc15'], 60); });
+    Z.list.length = 0; showPill(false); changed();
+  }
+
+  /* efeito aleatório diferente (base para qualquer pessoa) */
+  const RANDOM = [
+    function (w) { puff(w.x, w.y - 30, 22, FUN, 120); return 'soltou confete'; },
+    function (w) { puff(w.x, w.y - 30, 18, ['#bae6fd', '#e0f2fe', '#ffffff'], 60, 'dot'); return 'soltou bolhas de sabão'; },
+    function (w) { puff(w.x, w.y - 26, 20, ['#9ca3af', '#d1d5db', '#6b7280'], 50, 'dot'); return 'virou uma nuvem de fumaça'; },
+    function (w) { const a = Math.random() * TAU; G.World.move(w, Math.cos(a) * 26, Math.sin(a) * 26); puff(w.x, w.y - 10, 10, ['#facc15', '#ffffff'], 70); return 'tropeçou'; },
+    function (w) { puff(w.x, w.y - 40, 14, ['#facc15', '#fb923c'], 90, 'feather'); return 'soltou penas amarelas de patinho'; }
+  ];
+  /* personalidade de cada poder quando a JOGADORA está bagunçada */
+  const SELF = {
+    1: { t: 'o objeto da Criação mudou de forma e explodiu', c: ['#ef4444', '#facc15', '#ffffff'], n: 34, sp: 150 },
+    2: { t: 'a energia da Destruição estourou na sua mão', c: ['#1f2937', '#a855f7', '#22c55e'], n: 26 },
+    3: { t: 'saiu uma ilusão torta que estourou como bolha', c: ['#fb923c', '#fde68a', '#ffffff'], n: 22 },
+    4: { t: 'o escudo virou bolhas de sabão', c: ['#86efac', '#bae6fd', '#ffffff'], n: 26, sh: 'dot' },
+    5: { t: 'a Ferroada zuniu em zigue-zague e sumiu', c: ['#facc15', '#111827'], n: 18 },
+    6: { t: 'penas de pavão voaram para todo lado', c: ['#0ea5e9', '#14b8a6', '#a855f7'], n: 20, sh: 'feather' },
+    7: { t: 'o contorno azul piscou e apagou', c: ['#1e3a8a', '#60a5fa'], n: 18 },
+    8: { t: 'apareceu uma cópia sua que sumiu num puf', c: ['#9ca3af', '#f9a8d4', '#ffffff'], n: 22 },
+    9: { t: 'o dragão espirrou fumaça', c: ['#9ca3af', '#6b7280', '#22d3ee'], n: 26, sh: 'dot' },
+    10: { t: 'a borboleta voou tonta e se desfez', c: ['#a855f7', '#e9d5ff', '#ffffff'], n: 20 },
+    11: { t: 'o presente abriu sozinho e soltou serpentina', c: ['#f472b6', '#facc15', '#22c55e'], n: 30 },
+    12: { t: 'a Toca fechou na sua cara', c: ['#a16207', '#fde68a'], n: 18, sh: 'leaf' },
+    14: { t: 'o relógio girou ao contrário e travou', c: ['#16a34a', '#bbf7d0'], n: 18 },
+    15: { t: 'o soco saiu de lado', c: ['#f97316', '#ffffff'], n: 18, push: 30 },
+    16: { t: 'a esfera azul voltou e bateu em você', c: ['#3b82f6', '#bfdbfe'], n: 20, push: 22 },
+    17: { t: 'você apareceu um pouco para o lado', c: ['#2dd4bf', '#ffffff'], n: 22, push: 40 },
+    19: { t: 'a habilidade virou outra por um instante e sumiu', c: ['#fbbf24', '#fef3c7', '#ffffff'], n: 22 },
+    br1: { t: 'você girou no lugar e soltou penas', c: ['#f472b6', '#34d399'], n: 22, sh: 'feather' },
+    br2: { t: 'saíram laranjinhas rolando', c: ['#f97316', '#fdba74'], n: 20, sh: 'dot' },
+    br3: { t: 'caiu uma chuvinha de gotas', c: ['#7dd3fc', '#bae6fd'], n: 24, sh: 'dot' }
+  };
+  /* true = a pessoa está bagunçada e o poder falhou (faíscas + às vezes outro efeito) */
+  function fizzle(who, id) {
+    if (!on(who)) return false;
+    let msg;
+    puff(who.x, who.y - 34, 12, ['#facc15', '#ffffff', '#a855f7'], 90);   // faíscas da falha
+    const P = who === S.player && id != null ? SELF[id] : null;
+    if (P) {
+      puff(who.x, who.y - 34, P.n, P.c, P.sp || 110, P.sh);
+      if (P.push) { const a = Math.random() * TAU; G.World.move(who, Math.cos(a) * P.push, Math.sin(a) * P.push); }
+      msg = P.t;
+    } else if (Math.random() < 0.5) msg = RANDOM[Math.floor(Math.random() * RANDOM.length)](who);
+    else msg = 'só soltou faíscas';
+    if (who === S.player || Z.tipT <= 0) { Z.tipT = 2.5; toast('🤡 Poder bagunçado' + (who === S.player ? '' : ' de ' + nameOf(who)) + ': ' + msg + '!', 2200); }
+    return true;
+  }
+
+  /* ---------- objeto ---------- */
+  function summon() {
+    if (S.identity !== 'hero' || S.busy) return false;
+    const prev = Z.obj ? Z.obj.id : null;
+    let o; do { o = OBJ[Math.floor(Math.random() * OBJ.length)]; } while (OBJ.length > 1 && o.id === prev);
+    Z.obj = { id: o.id, t: 0 };
+    puff(S.player.x + 12, S.player.y - 30, 18, FUN, 90);
+    toast('🐒 Alvoroço! ' + o.em + ' ' + o.name + ' na mão. Toque em alguém perto para lançar.', 3200);
+    changed(); return true;
+  }
+  function objName() { const o = Z.obj && OBJ.filter(function (x) { return x.id === Z.obj.id; })[0]; return o ? o.em + ' ' + o.name : ''; }
+  function targets() {
+    const L = (G.NPC ? G.NPC.list() : []).filter(function (n) { return !n.arcHidden && !n.nightIn; });
+    return G.Emotion ? L.concat(G.Emotion.creatures()) : L;
+  }
+  function pickAt(w) {
+    let best = null, bd = 30;
+    targets().forEach(function (n) { const d = Math.hypot(n.x - w.x, (n.y - 22) - w.y); if (d < bd) { bd = d; best = n; } });
+    return best;
+  }
+  function throwAt(t) {
+    if (!Z.obj || Z.fly) return false;
+    const p = S.player;
+    if (Math.hypot(t.x - p.x, t.y - p.y) > RANGE) { toast('🐒 Chegue mais perto para lançar o objeto.', 2000); return false; }
+    Z.fly = { id: Z.obj.id, x0: p.x + 10, y0: p.y - 30, to: t, t: 0, dur: 0.45 };
+    Z.obj = null; changed(); return true;
+  }
+  function land() {
+    const f = Z.fly; Z.fly = null;
+    const t = f.to;
+    puff(t.x, t.y - 34, 16, ['#ffffff', '#e5e7eb'], 80, 'dot');   // o objeto some (usado)
+    if (!G.Powers.affect(t, { power: 18, effect: 'mock' })) { toast('🛡️ ' + nameOf(t) + ' estava protegido: a Zombaria não pegou.', 2200); return; }
+    apply(t);
+    toast('🤡 O poder de ' + nameOf(t) + ' ficou bagunçado por 15 s!', 2400);
+  }
+  function useSelf() {
+    if (!Z.obj) return false;
+    const p = S.player;
+    puff(p.x, p.y - 34, 16, ['#ffffff', '#e5e7eb'], 80, 'dot');
+    Z.obj = null; apply(p);
+    toast('🤡 Seus poderes ficaram bagunçados por 15 s!', 2600);
+    showPill(true); return true;
+  }
+  function undo() {
+    const had = !!Z.obj || Z.list.length > 0 || !!Z.fly;
+    if (Z.obj) puff(S.player.x + 10, S.player.y - 30, 14, ['#ffffff', '#facc15'], 70);
+    Z.obj = null; Z.fly = null; clearAll(false);
+    toast(had ? '🐒 Zombaria desfeita: o objeto sumiu e as bagunças acabaram.' : 'Nada para desfazer.', 2400);
+    return had;
+  }
+  function abort() { Z.obj = null; Z.fly = null; clearAll(true); }
+
+  /* ---------- desenho ---------- */
+  function drawObj(ctx, id, x, y, rot, k) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.scale(k || 1, k || 1);
+    ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+    if (id === 'banana') {
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(-7, -4); ctx.quadraticCurveTo(0, 8, 8, -5); ctx.quadraticCurveTo(0, 3, -7, -4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#713f12'; ctx.fillRect(7, -7, 2, 3);
+    } else if (id === 'garrafa') {
+      ctx.fillStyle = '#16a34a'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-4, -4, 8, 11, 2) : ctx.rect(-4, -4, 8, 11); ctx.fill(); ctx.stroke();
+      ctx.fillRect(-1.6, -9, 3.2, 5); ctx.fillStyle = '#fef3c7'; ctx.fillRect(-4, 0, 8, 3.5); ctx.fillStyle = '#ca8a04'; ctx.fillRect(-1.8, -10.5, 3.6, 2);
+    } else if (id === 'pato') {
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.ellipse(0, 2, 7, 4.5, 0, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-3, -3.5, 3.6, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.moveTo(-6.2, -3.6); ctx.lineTo(-9.5, -2.6); ctx.lineTo(-6.2, -1.8); ctx.fill();
+      ctx.fillStyle = '#111827'; ctx.beginPath(); ctx.arc(-3.6, -4.4, 0.8, 0, TAU); ctx.fill();
+    } else if (id === 'sabonete') {
+      ctx.fillStyle = '#f9a8d4'; ctx.beginPath(); ctx.ellipse(0, 0, 7, 4.5, 0, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.85)'; [[-5, -6, 1.8], [-1, -8, 1.3], [3, -6.5, 2]].forEach(function (b) { ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, TAU); ctx.fill(); });
+    } else {
+      ctx.fillStyle = '#c084fc'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-5, -3, 10, 10, 3) : ctx.rect(-5, -3, 10, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#eab308'; ctx.fillRect(-2, -7, 4, 4); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fillRect(-3.4, -1.5, 2, 6);
+    }
+    ctx.restore();
+  }
+  function actors(ctx) {
+    const L = [], p = S.player;
+    if (Z.obj && S.identity === 'hero') L.push({ y: p.y + 2, draw: function () { const b = Math.sin(Z.obj.t * 4) * 1.5; drawObj(ctx, Z.obj.id, p.x + 13, p.y - 28 + b, 0.15, 1.15); } });
+    if (Z.fly) { const f = Z.fly, k = Math.min(1, f.t / f.dur), tx = f.to.x, ty = f.to.y - 30, x = f.x0 + (tx - f.x0) * k, y = f.y0 + (ty - f.y0) * k - Math.sin(Math.PI * k) * 36;
+      L.push({ y: Math.max(p.y, f.to.y) + 4, draw: function () { drawObj(ctx, f.id, x, y, f.t * 14, 1.15); } }); }
+    return L;
+  }
+
+  /* ---------- tempo ---------- */
+  function update(dt) {
+    Z.tipT -= dt;
+    if (Z.obj) Z.obj.t += dt;
+    if (Z.fly) { Z.fly.t += dt; if (Z.fly.t >= Z.fly.dur) land(); }
+    let any = false;
+    for (let i = Z.list.length - 1; i >= 0; i--) {
+      const e = Z.list[i]; e.t -= dt;
+      const gone = e.who !== S.player && G.NPC && G.NPC.list().indexOf(e.who) < 0 && !(G.Emotion && G.Emotion.creatures().indexOf(e.who) >= 0);
+      if (e.t <= 0 || gone) { Z.list.splice(i, 1); if (e.who === S.player && !gone) toast('🐒 A bagunça passou: seus poderes voltaram ao normal.', 2200); changed(); continue; }
+      e.sp -= dt;
+      if (e.sp <= 0) { e.sp = 0.16; const a = (e.t * 5) % TAU; G.Fx.spawn({ x: e.who.x + Math.cos(a) * 11, y: e.who.y - 52 + Math.sin(a) * 3, vx: 0, vy: -6, life: 0.45, size: 1.8, color: FUN[Math.floor(e.t * 3) % FUN.length], shape: 'star', drag: 1, spin: 6 }); }   // estrelinhas girando sobre a cabeça
+      if (e.who === S.player) any = true;
+    }
+    if (any) { const e = entry(S.player); showPill(true); if (pillTxt) pillTxt.textContent = '🤡 Poderes bagunçados · ' + Math.ceil(e.t) + ' s'; }
+    else showPill(false);
+  }
+  function showPill(v) { if (pill) pill.hidden = !v; }
+
+  /* ---------- painel ---------- */
+  function activate() { G.UI.toggleMenu('mockery'); }
+  function init() {
+    if (inited) return; inited = true;
+    pillTxt = G.Dom.h('span', { text: '' });
+    pill = G.Dom.h('div', { class: 'zb-pill', hidden: true }, [pillTxt]);
+    document.body.append(pill);
+    document.addEventListener('pointerdown', function (e) {   // com o objeto na mão: tocar em alguém perto lança o objeto
+      if (!Z.obj || Z.fly || S.menu || S.busy || S.identity !== 'hero') return;
+      if (e.target !== document.getElementById('game')) return;
+      const cv = e.target, r = cv.getBoundingClientRect(), cam = G.Camera.cam, z = cam.zoom * (1 + cam.pulse);
+      const w = { x: cam.x + (e.clientX - r.left) / z, y: cam.y + (e.clientY - r.top) / z };
+      const t = pickAt(w);
+      if (!t) return;   // não tocou em ninguém: o toque segue normal (andar etc.)
+      e.stopPropagation(); e.preventDefault();
+      throwAt(t);
+    }, true);
+    /* a jogadora bagunçada: o poder tocado falha (a própria Zombaria continua funcionando, para poder desfazer) */
+    const baseAct = G.Powers.activate;
+    G.Powers.activate = function (id) {
+      if (id !== 18 && on(S.player) && G.Powers.status(id) === 'ready') { fizzle(S.player, id); return { ok: false, reason: 'mocked' }; }
+      return baseAct.apply(G.Powers, arguments);
+    };
+    if (G.PowersBR && G.PowersBR.activate) {
+      const baseBR = G.PowersBR.activate;
+      G.PowersBR.activate = function (id) { if (on(S.player) && S.identity === 'hero') { fizzle(S.player, id); return false; } return baseBR.apply(G.PowersBR, arguments); };
+    }
+  }
+
+  G.Mockery = {
+    init: init, update: update, actors: actors, activate: activate, abort: abort,
+    summon: summon, useSelf: useSelf, undo: undo, fizzle: fizzle, on: on, apply: apply,
+    holding: function () { return !!Z.obj; }, objName: objName, count: function () { return Z.list.length; },
+    running: function () { return !!Z.obj || !!Z.fly || Z.list.length > 0; }
+  };
+})(window.Game = window.Game || {});
+
+/* INTERFACE DO PODER 18 — ZOMBARIA (Alvoroço · Usar em mim mesmo · Desfazer). */
+(function (G) {
+  'use strict';
+  const h = G.Dom.h, I = G.Dom.icons;
+  let root, body, sub, open = false;
+  const SVG = {
+    monkey: '<svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="9" fill="currentColor" opacity=".9"/><circle cx="6.5" cy="15" r="3.6" fill="currentColor" opacity=".7"/><circle cx="25.5" cy="15" r="3.6" fill="currentColor" opacity=".7"/><ellipse cx="16" cy="20" rx="5.5" ry="4" fill="#fde68a"/><circle cx="12.6" cy="14.5" r="1.4" fill="#1f2937"/><circle cx="19.4" cy="14.5" r="1.4" fill="#1f2937"/><path d="M13.5 21.2q2.5 2 5 0" fill="none" stroke="#1f2937" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    burst: '<svg viewBox="0 0 32 32"><path d="M16 3l2.6 7.2 7.4-2.6-4 6.8 6.6 4-7.6 1 1.4 7.6-6.4-4.6-6.4 4.6 1.4-7.6-7.6-1 6.6-4-4-6.8 7.4 2.6Z" fill="currentColor"/></svg>',
+    self: '<svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5" fill="currentColor"/><path d="M6 28c0-6 4.5-9.5 10-9.5S26 22 26 28Z" fill="currentColor" opacity=".85"/><path d="M24 3l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1Z" fill="#fde68a"/></svg>',
+    undo: '<svg viewBox="0 0 32 32"><path d="M9 11h12a6 6 0 0 1 0 12h-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M13 6l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  function card(svg, title, text, onclick, dis) {
+    const b = h('button', { class: 'pro-card zb-card', type: 'button', onclick: onclick }, [
+      h('span', { class: 'pro-ico zb-ico', html: svg }), h('span', { class: 'ilu-txt' }, [h('b', { text: title }), h('small', { text: text })])]);
+    if (dis) b.disabled = true;
+    return b;
+  }
+  function render() {
+    const M = G.Mockery, has = M.holding();
+    sub.textContent = 'Poder 18 • ' + (has ? 'na mão: ' + M.objName() : M.count() ? M.count() + ' bagunça(s) em andamento' : 'pronto para o alvoroço');
+    body.replaceChildren(
+      card(SVG.burst, 'Alvoroço', has ? 'Trocar o objeto por outro aleatório' : 'Invoca um objeto aleatório. Toque em alguém perto para lançar e bagunçar o poder dele por 15 s', function () { G.UI.closeMenu(); M.summon(); }),
+      card(SVG.self, 'Usar em mim mesmo', has ? 'Bagunça os seus próprios poderes por 15 s' : 'Faça o Alvoroço primeiro', function () { G.UI.closeMenu(); M.useSelf(); }, !has),
+      card(SVG.undo, 'Desfazer', 'O objeto some e todas as bagunças acabam', function () { G.UI.closeMenu(); M.undo(); }, !M.running()));
+  }
+  function init(el) {
+    root = el;
+    sub = h('div', { class: 'sheet-sub' });
+    body = h('div', { class: 'sheet-body ilu-body zb-body' });
+    root.append(h('div', { class: 'sheet-head' }, [
+      h('div', { class: 'ilu-title' }, [h('span', { class: 'pro-mark zb-mark', html: SVG.monkey }), h('div', {}, [h('div', { class: 'sheet-title', text: 'Zombaria' }), sub])]),
+      h('button', { class: 'x', type: 'button', 'aria-label': 'Fechar', html: I.close, onclick: function () { G.UI.closeMenu(); } })]), body);
+    G.Events.on('mockery:changed', function () { if (open) render(); });
+  }
+  G.MockeryUI = { init: init, onOpen: function () { open = true; render(); }, onClose: function () { open = false; } };
+})(window.Game = window.Game || {});
+</script>
+  <script>
 /* CICLO DE DIA E NOITE (Atualização Pretensão). Ciclo contínuo de 6 min de jogo:
    dia 3 min · entardecer 1 min · noite 1 min · amanhecer 1 min — transições suaves.
    A escuridão é uma camada desenhada por cima do mundo (não altera o mapa); postes acendem à noite.
@@ -17785,7 +18080,8 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       if (f.ghost > 0) {
         f.ghost -= dt; f.stealT = 0;
         if (f.ghost <= 0) { const q = ghostSpot(); if (q) { n.x = q.x; n.y = q.y; } faceTo(n, p.x, p.y); f.cd = 0.25; sparks(n.x, n.y - 30, 14, [T.color, '#ffffff'], 90); }
-      } else if (f.gv <= 0 && d < 240) { f.ghost = 1.6; f.gv = 6 + Math.random() * 2; sparks(n.x, n.y - 30, 12, [T.color, '#ffffff'], 70); }
+      } else if (f.gv <= 0 && d < 240 && (G.Mockery && G.Mockery.fizzle(n))) f.gv = 4;   // Zombaria
+      else if (f.gv <= 0 && d < 240) { f.ghost = 1.6; f.gv = 6 + Math.random() * 2; sparks(n.x, n.y - 30, 12, [T.color, '#ffffff'], 70); }
     }
     if (f.type === 'speedster') {   // Velocista (campanha): agacha e brilha, depois corre em linha reta e derruba
       f.rushCd = (f.rushCd == null ? 3 : f.rushCd) - dt;
@@ -17797,6 +18093,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
         if (f.rush.t > 0.95) { f.rush = null; f.rushCd = 4 + Math.random() * 1.5; }
         f.lx = n.x; f.ly = n.y; return true;
       }
+      if (f.rushCd <= 0 && d < 300 && d > 60 && (G.Mockery && G.Mockery.fizzle(n))) f.rushCd = 3;   // Zombaria
       if (f.rushCd <= 0 && d < 300 && d > 60) { const k = 1 / (d || 1); f.rush = { t: 0, ux: (p.x - n.x) * k, uy: (p.y - n.y) * k, hit: false }; faceTo(n, p.x, p.y); f.lx = n.x; f.ly = n.y; return true; }
     }
     if (f.back > 0) { const k = 1 / (d || 1); step(n, n.x - (p.x - n.x) * k * 60, n.y - (p.y - n.y) * k * 60, sp * 0.8, dt); }   // se afasta e se reposiciona
@@ -17805,6 +18102,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     if (d < 34 && f.cd <= 0) {   // soco: atordoa por um instante (a jogadora não tem vida)
       f.cd = 1.6 + Math.random(); f.punch = 0.25; if (hitPlayer('hit', n.x, n.y)) sparks(p.x, p.y - 30, 6, ['#ffffff', T.color], 60);
     }
+    if (f.spec <= 0 && d < 260 && (G.Mockery && G.Mockery.fizzle(n))) f.spec = 4;   // Zombaria: a habilidade falhou
     if (f.spec <= 0 && d < 260) {   // habilidade especial da transformação recebida
       f.spec = (6 + Math.random() * 5) * (f.specMul || 1);
       const ab = T.abilities && T.abilities[Math.floor(Math.random() * T.abilities.length)];
@@ -18784,7 +19082,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     if (enc && enc.n >= 13 && G.PowersBR && !a.dash && !(a.tele > 0)) {   // Parte 13: a partir da fase 13 o Beija-flor usa o Furo de tempo (congela a jogadora também; ela só observa)
       if (a.tsCd === undefined) a.tsCd = rnd(8, 14);
       a.tsCd -= dt;
-      if (a.tsCd <= 0) { a.tsCd = rnd(24, 32); if (G.PowersBR.villainStop(n, 7)) return; }
+      if (a.tsCd <= 0) { a.tsCd = rnd(24, 32); if (!(G.Mockery && G.Mockery.fizzle(n)) && G.PowersBR.villainStop(n, 7)) return; }
     }
     if (a.dash) {   // investida: rápida, em linha reta, para nas paredes
       const D = a.dash; D.t += dt;
@@ -18813,6 +19111,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     if (n.stuckT > 0.2) a.orbit = -a.orbit;
     faceTo(n, p.x, p.y);
     a.cd -= dt * ((mate && ((mate.ai.charge > 0) || (me && G.Combat.stunned()))) ? 2.2 : 1);   // combinação: ataca quando a parceira prepara a rajada ou você está atordoada
+    if (a.cd <= 0 && d < 330 && (G.Mockery && G.Mockery.fizzle(n))) a.cd = 2.5;   // Zombaria: a investida falhou
     if (a.cd <= 0 && d < 330) { a.cd = rnd(2.3, 3.3) / (1 + 0.18 * (L - 1)); a.tele = 0.5 - 0.05 * (L - 1); a.aim = { x: p.x + (p.vx || 0) * 0.15, y: p.y + (p.vy || 0) * 0.15 }; }
     if (d < 30 && a.peck <= 0) { a.peck = 1.4; if (strike(n, p, 'hit', n.x, n.y)) sparks(p.x, p.y - 30, 5, ['#f9a8d4', '#ffffff'], 60); }
   }
@@ -18837,6 +19136,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     a.cd -= dt * (mate && mate.ai.rec > 0 ? 1.8 : 1);   // combinação: cobre o parceiro enquanto ele se recupera
     if (a.cd <= 0 && d < 360) {
       a.cd = rnd(3.8, 4.8) / (1 + 0.15 * (L - 1));
+      if ((G.Mockery && G.Mockery.fizzle(n))) return;   // Zombaria: a rajada falhou
       const maxDom = L >= 2 ? 2 : 1;
       let civ = null;
       if (domCount() < maxDom && !(enc && enc.cfg.boss)) { let bd = 1e9; npcs().forEach(function (m) { if (!eligibleCiv(m)) return; const dd = Math.hypot(m.x - p.x, m.y - p.y); if (dd < 240 && Math.hypot(m.x - n.x, m.y - n.y) < 360 && dd < bd) { bd = dd; civ = m; } }); }
@@ -18927,14 +19227,15 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       const x1 = away ? n.x - lx * 150 : p.x - lx * 24 + (p.vx || 0) * 0.2, y1 = away ? n.y - ly * 150 : p.y - ly * 24 + (p.vy || 0) * 0.2;
       if (!G.World.collidesBox(x1 - 8, y1 - 8, 16, 8) && Math.hypot(x1 - n.x, y1 - n.y) < 330) { a.leap = { t: -(0.45 - 0.04 * (L - 1)), dur: 0.5, x0: n.x, y0: n.y, x1: x1, y1: y1 }; return; }
     }
-    if (a.jcd <= 0 && d < 360 && d > 50) { a.jcd = rnd(2.4, 3.2) / (1 + 0.15 * (L - 1)); jet(n, p, 300, 'hit'); }
+    if (a.jcd <= 0 && d < 360 && d > 50) { a.jcd = rnd(2.4, 3.2) / (1 + 0.15 * (L - 1)); if (!(G.Mockery && G.Mockery.fizzle(n))) jet(n, p, 300, 'hit'); }
     if (a.scd <= 0) {
       a.scd = 1.5;
       if (!subOf() && !spheres.length) {
         let civ = null, bd = 1e9;
         npcs().forEach(function (m) { if (!eligibleSub(m)) return; const dd = Math.hypot(m.x - p.x, m.y - p.y); if (dd < 300 && Math.hypot(m.x - n.x, m.y - n.y) < 420 && dd < bd) { bd = dd; civ = m; } });
         if (!civ && (me || !enc)) civ = pickCiv(p.x, p.y, enc ? enc.civ.concat(enc.spent) : []), civ = eligibleSub(civ) ? civ : null;
-        if (civ) { a.cast = 0.75; a.cv = civ; a.scd = rnd(6, 8) / (1 + 0.1 * (L - 1)); }
+        if (civ && (G.Mockery && G.Mockery.fizzle(n))) a.scd = 4;   // Zombaria: a esfera falhou
+        else if (civ) { a.cast = 0.75; a.cv = civ; a.scd = rnd(6, 8) / (1 + 0.1 * (L - 1)); }
       }
     }
   }
@@ -19047,7 +19348,8 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     if (d > 42) stepTo(n, t.x, t.y, 60 * slowK(n), dt); else { n.moving = false; faceTo(n, t.x, t.y); }
     if (d < 46 && B.pcd <= 0) { B.pcd = 1.25; if (strike(n, t, 'hit', n.x, n.y, 0.12)) sparks(t.x, t.y - 30, 8, ['#fb923c', '#ffffff'], 80); }
     const near = d < 125 || enc.vill.some(function (v) { return fighting(v) && dist(v, n) < 110; });
-    if (B.scd <= 0 && near) { B.slam = 0.9; B.scd = rnd(5, 6.5); B.sx = n.x; B.sy = n.y; B.felt = false; }
+    if (((B.scd <= 0 && near) || (B.tcd <= 0 && d > 140 && d < 430)) && (G.Mockery && G.Mockery.fizzle(n))) { B.scd = Math.max(B.scd, 3); B.tcd = Math.max(B.tcd, 3); }   // Zombaria
+    else if (B.scd <= 0 && near) { B.slam = 0.9; B.scd = rnd(5, 6.5); B.sx = n.x; B.sy = n.y; B.felt = false; }
     else if (B.tcd <= 0 && d > 140 && d < 430) { B.thr = 0.6; B.tcd = rnd(3.5, 5); }
     return true;
   }
@@ -22100,6 +22402,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       btn('Cancelar', '', closeOv)]);
   }
   function stateOf(id) {
+    if (String(id) === '18') return { ok: false, why: 'só você pode usar' };   // Zombaria: joia exclusiva da jogadora
     if (out(id)) { const g = GF(); const hn = holderOf(id); return { ok: false, why: String(g.hand) === String(id) ? 'na sua mão' : hn ? 'com ' + hn.name : 'emprestada' }; }
     if (isBR(id)) { const B = G.JewelsBR; return B.has(id) ? { ok: false, why: 'com você' } : B.available(id) ? { ok: true } : { ok: false, why: 'indisponível' }; }
     const J = G.Jewels; return J.has(id) ? { ok: false, why: 'com você' } : J.available(id) ? { ok: true } : { ok: false, why: 'selada' };
@@ -22324,6 +22627,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     const id = jewelOf(n), kind = AUTO[id] || 'basic', p = S.player;
     const tg = threats().filter(function (t) { return dist(t, p) < 360; }).sort(function (a, b) { return dist(a, n) - dist(b, n); })[0];
     if (!tg) { c.cd = 0.8; return; }
+    if ((G.Mockery && G.Mockery.fizzle(n))) { c.cd = 2.5; return; }   // Zombaria: o poder do portador falhou
     if (kind === 'protect') { if (fx.dome <= 0) { fx.dome = 6; c.cd = 12; say(n, 'Escudo! 🛡️', 1.6); burst(n, '#fbbf24'); } else c.cd = 1; return; }
     if (kind === 'determ') { if (fx.det <= 0) { fx.det = 7; c.cd = 13; say(n, 'Ninguém vai te atingir! 💜', 1.8); burst(n, '#a78bfa'); } else c.cd = 1; return; }
     if (kind === 'illusion') {
@@ -22381,6 +22685,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     return true;
   }
   function evilAttack(n) {
+    if ((G.Mockery && G.Mockery.fizzle(n))) return;   // Zombaria
     const p = S.player; let to = null;
     const il = fx.ills.filter(function (v) { return dist(v, n) < 400; })[0];
     if (il) to = il;
@@ -23633,6 +23938,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     jubilation: { el: 'menu-jubilation', mod: function () { return G.JubilationUI; }, needs: 'hero' },
     intuition: { el: 'menu-intuition', mod: function () { return G.IntuitionUI; }, needs: 'hero' },
     migration: { el: 'menu-migration', mod: function () { return G.MigrationUI; }, needs: 'hero' },
+    mockery: { el: 'menu-mockery', mod: function () { return G.MockeryUI; }, needs: 'hero' },
     pretension: { el: 'menu-pretension', mod: function () { return G.PretensionUI; }, needs: 'hero' },
     evolution: { el: 'menu-evolution', mod: function () { return G.EvolutionUI; }, needs: 'hero' },
     brpower: { el: 'menu-brpower', mod: function () { return G.BRPowerUI; }, needs: 'hero' },
@@ -23703,6 +24009,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     G.JubilationUI.init($('menu-jubilation'));
     G.IntuitionUI.init($('menu-intuition'));
     G.MigrationUI.init($('menu-migration'));
+    G.MockeryUI.init($('menu-mockery'));
     G.PretensionUI.init($('menu-pretension'));
     G.EvolutionUI.init($('menu-evolution'));
     G.AdorationUI.init($('menu-adoration'));
@@ -23785,7 +24092,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     G.Transform.drawFront(ctx, p.x, p.y);
   }
 
-  const POWER_MENUS = { creation: 1, destruction: 1, illusion: 1, protection: 1, action: 1, emotion: 1, sentiment: 1, multiply: 1, perfection: 1, transmission: 1, transmitted: 1, jubilation: 1, intuition: 1, migration: 1, pretension: 1, evolution: 1, adoration: 1, brpower: 1 };
+  const POWER_MENUS = { mockery: 1, creation: 1, destruction: 1, illusion: 1, protection: 1, action: 1, emotion: 1, sentiment: 1, multiply: 1, perfection: 1, transmission: 1, transmitted: 1, jubilation: 1, intuition: 1, migration: 1, pretension: 1, evolution: 1, adoration: 1, brpower: 1 };
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0);
     last = now;
@@ -23824,7 +24131,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     if (G.Exaltation) G.Exaltation.drawGround(ctx);
     if (G.Combat) G.Combat.drawGround(ctx);
     if (G.Arc) G.Arc.drawGround(ctx);
-    G.World.drawObjects(ctx, G.Camera.cam, S.player, drawPlayer, dt, (G.Illusion ? G.Illusion.actors(ctx) : []).concat(G.Protection ? G.Protection.actors(ctx) : [], G.NPC ? G.NPC.actors(ctx) : [], G.Emotion ? G.Emotion.actors(ctx) : [], G.Multiply ? G.Multiply.actors(ctx) : [], G.Perfection ? G.Perfection.actors(ctx) : [], G.Transmission ? G.Transmission.actors(ctx) : [], G.Guardian ? G.Guardian.actors(ctx) : [], G.Evolution ? G.Evolution.actors(ctx) : [], G.Adoration ? G.Adoration.actors(ctx) : [], G.Migration ? G.Migration.actors(ctx) : [], G.PowersBR ? G.PowersBR.actors(ctx) : []), focus);
+    G.World.drawObjects(ctx, G.Camera.cam, S.player, drawPlayer, dt, (G.Illusion ? G.Illusion.actors(ctx) : []).concat(G.Protection ? G.Protection.actors(ctx) : [], G.NPC ? G.NPC.actors(ctx) : [], G.Emotion ? G.Emotion.actors(ctx) : [], G.Multiply ? G.Multiply.actors(ctx) : [], G.Perfection ? G.Perfection.actors(ctx) : [], G.Transmission ? G.Transmission.actors(ctx) : [], G.Guardian ? G.Guardian.actors(ctx) : [], G.Evolution ? G.Evolution.actors(ctx) : [], G.Adoration ? G.Adoration.actors(ctx) : [], G.Migration ? G.Migration.actors(ctx) : [], G.Mockery ? G.Mockery.actors(ctx) : [], G.PowersBR ? G.PowersBR.actors(ctx) : []), focus);
     if (G.Emotion) G.Emotion.drawOverlay(ctx);
     if (G.Perfection) G.Perfection.drawOverlay(ctx);
     if (G.Transmission) G.Transmission.drawOverlay(ctx);
