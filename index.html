@@ -24194,5 +24194,11 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
 })(window.Game = window.Game || {});
 
 </script>
+<script>
+/* VERSÃO OFF-LINE — guarda o jogo no aparelho (só no site; o arquivo .html aberto direto já funciona sem internet) */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+</script>
 </body>
 </html>
