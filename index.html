@@ -790,6 +790,7 @@ body.ad-aiming #game { cursor: crosshair; }
 .cfg-card { width: min(340px, calc(100vw - 24px)); padding: 14px; border-radius: 16px; background: rgba(26, 19, 48, 0.97); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; color: var(--ink); }
 .cfg-card h3 { margin: 0; font-size: 16px; font-weight: 800; }
 .cfg-opt { padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 800; text-align: left; color: #fff; background: linear-gradient(135deg, #7c4dff, #c2185b); }
+.cfg-vols { display: flex; flex-direction: column; gap: 8px; padding: 2px 4px; } .cfg-vols[hidden] { display: none; } .cfg-vol { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; } .cfg-vol span { flex: none; width: 92px; } .cfg-vol input { flex: 1; min-width: 0; height: 28px; accent-color: #ff5fa2; } .cfg-card { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
 .cfg-cur { font-size: 12px; color: var(--ink-dim); }
 .cfg-close { padding: 9px 14px; border-radius: 99px; font-size: 13px; font-weight: 800; background: rgba(30, 23, 56, 0.92); border: 1px solid var(--line); color: var(--ink); align-self: center; }
 /* ---------- Caixa do Brasil (Parte 2) ---------- */
@@ -16246,6 +16247,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       if (f.half && Math.random() < 0.45) { const q = L.filter(function (m) { return m.s2; }); if (q.length) L = q; }
       B.mv = pick(L); f.hist.push(B.mv.id);
     }
+    if (G.sfx) G.sfx('alert', { low: B.mv.dmg > 21 });
     B.ph = 'tell'; B.t = 0; B.left = TIME; B.hintOn = B.n === 1 && !Object.keys(known(B.mv)).length; paint();   // na fase 1, a primeira vez de cada golpe já vem com a dica
     say(B.mv.stuck ? 'Sua chance' : B.mv.combo ? 'Golpe combinado!' : f.name + (f.charged ? ' · com força total' : ''), T(pick(B.mv.tell)));
   }
@@ -16295,6 +16297,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     return { q: q, key: key, tip: good && good.names.length ? 'Contra ' + (m.combo ? 'o golpe combinado' : '“' + m.name + '”') + ', funciona melhor: ' + good.names.join(' ou ') + '.' : '', dmg: dmg, taken: taken, heal: heal, trap: trap, lab: lab, title: 'Você', pre: T(pre), post: T(post), open: a.kind === 'dodge' && q === 2 };
   }
   function apply() {   // o resultado acontece no meio da cena
+    const hp0 = B.hp, fh0 = B.L.reduce(function (a, f) { return a + f.hp; }, 0);
     const r = B.res, m = B.mv, f = B.f;
     if (r.dmg) { f.hp = Math.max(0, f.hp - r.dmg); num(1, '-' + r.dmg, '#fde047'); B.fhit = 0.35; burst(1, 16, [f.C.col, '#ffffff', '#fde047']); B.shake = Math.max(B.shake, 5); }
     if (m.combo && r.q === 2 && r.dmg) { const o = alive().filter(function (x) { return x !== f; })[0]; if (o) { const d = Math.round(r.dmg * 0.5); o.hp = Math.max(1, o.hp - d); r.post += ' ' + o.name + ' também se machuca!'; } }
@@ -16306,6 +16309,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     if (r.trap && f.hp > 0) { f.stuck = 1; f.imm = 4; }
     if (m.lock && r.taken >= m.dmg * 0.8) B.lock = pick(['punch', 'dodge']);   // uma ação fica travada no próximo turno
     B.open = r.open; paint();
+    if (G.sfx) { const a = B.act, fell = B.L.reduce(function (a, f) { return a + f.hp; }, 0) < fh0; if (a.kind === 'dodge') G.sfx('dodge'); else if (a.kind === 'talis') G.sfx('talis'); else if (a.kind === 'power') G.sfx('pet', { id: a.id }); if (fell) G.sfx('punch'); if (B.hp < hp0) G.sfx('hurt'); }
   }
   function after() {   // fim da cena: alguém caiu? metade da vida? próximo turno
     const f = B.f;
@@ -16320,6 +16324,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     nextTurn(); render();
   }
   function finish(win) {
+    if (G.sfx) { G.sfx(win ? 'win' : 'lose'); if (G.Sound) G.Sound.hush(3.4); }
     B.win = win; B.ph = 'end'; B.t = 0; let extra = '';
     if (win) { const L = returnLoot(); extra = L.length ? ' 💎 Você recuperou: ' + L.join(', ') + '.' : ''; }
     else { const nm = steal(); extra = nm ? ' 💔 Na fuga, levou a joia ' + nm + '. Vença uma próxima batalha para recuperá-la.' : ' Você não tinha joia extra, então nada foi roubado. A Criação continua com você.'; }
@@ -16465,14 +16470,14 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     else if (B.ph === 'intro' && B.t > 2.2) { nextTurn(); render(); }
     else if (B.ph === 'tell' && B.t > 1.1) { B.ph = 'choose'; B.t = 0; render(); }
     else if (B.ph === 'choose') { B.left -= dt; if (B.left <= 0) { B.left = 0; choose('none'); } }
-    else if (B.ph === 'act') { if (!B.did && B.t >= HIT) { B.did = true; apply(); } if (B.t >= ACT) { B.ph = 'result'; B.t = 0; say(B.res.title, B.res.post); render(); } }
+    else if (B.ph === 'act') { if (!B.did && B.t >= HIT) { B.did = true; apply(); } if (B.t >= ACT) { B.ph = 'result'; B.t = 0; say(B.res.title, B.res.post); if (G.sfx && B.res.q !== 1 && B.res.key !== 'heal') G.sfx(B.res.q === 2 ? 'good' : 'bad'); render(); } }
     else if (B.ph === 'result' && B.t > (B.res.tip ? 6.5 : 4.5)) after();
     else if (B.ph === 'half' && B.t > 3) { nextTurn(); render(); }
     if (!B || !el) return;
     B.shownP += (B.hp - B.shownP) * Math.min(1, dt * 4); const f = B.f; f.shown += (f.hp - f.shown) * Math.min(1, dt * 4);
     ui.p.i.style.width = B.hp / HP * 100 + '%'; ui.p.g.style.width = B.shownP / HP * 100 + '%'; ui.p.v.textContent = B.hp;
     ui.f.i.style.width = f.hp / f.max * 100 + '%'; ui.f.g.style.width = f.shown / f.max * 100 + '%'; ui.f.v.textContent = f.hp;
-    if (B.ph === 'choose' || B.ph === 'tell') { const s = String(Math.ceil(B.left)); if (ui.sec.textContent !== s) ui.sec.textContent = s; ui.ring.style.setProperty('--k', (B.left / TIME * 360).toFixed(1) + 'deg'); ui.ring.classList.toggle('low', B.left <= 5); }
+    if (B.ph === 'choose' || B.ph === 'tell') { const s = String(Math.ceil(B.left)); if (ui.sec.textContent !== s) { ui.sec.textContent = s; if (B.ph === 'choose' && B.left <= 5 && G.sfx) G.sfx('clock', { last: B.left <= 1 }); } ui.ring.style.setProperty('--k', (B.left / TIME * 360).toFixed(1) + 'deg'); ui.ring.classList.toggle('low', B.left <= 5); }
     draw();
   }
   /* ---------- cenário: Paris em camadas, desenhada uma vez por luta ---------- */
@@ -16604,7 +16609,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       const nk = 1 - Math.pow(1 - win(t, 0.32 + q * 0.12, 0.66 + q * 0.12), 3), tx = q ? (B.L.length > 1 ? B.L.map(function (o) { return o.name; }).slice(0, 2).join(' + ') + (B.L.length > 2 ? ' + ' + (B.L.length - 2) : '') : f.name) : S.name || 'Você';
       if (nk > 0) name(c, tx, q ? w - 26 + (1 - nk) * w * 0.5 : 26 - (1 - nk) * w * 0.5, land ? H * 0.8 : H * (q ? 0.9 : 0.12), w * (land ? (q && B.L.length > 1 ? 0.44 : 0.36) : 0.8), base, nk, q); c.restore();
     });
-    once('vs', 0.72, function () { B.shake = 9; }); const v = win(t, 0.66, 0.84); if (v > 0 && out < 1) {
+    once('in', 0.02, function () { if (G.sfx) G.sfx('slide'); }); once('vs', 0.72, function () { B.shake = 9; if (G.sfx) G.sfx('vs'); }); const v = win(t, 0.66, 0.84); if (v > 0 && out < 1) {
       const z = (land ? H / 390 : w / 390) * (1 + (1 - ease(v)) * 2.4) * (1 - out), x = w / 2, y = H / 2; c.save(); c.globalAlpha = v; c.translate(x + rot, y); c.rotate(-0.1); c.scale(z, z); c.beginPath(); for (let i = 0; i < 24; i++) { const a = i * TAU / 24 + t * 0.25, r = i % 2 ? 46 : 68; c.lineTo(Math.cos(a) * r * 1.150, Math.sin(a) * r); } c.closePath(); c.fillStyle = '#ffd15c'; c.fill(); c.lineWidth = 5; c.strokeStyle = '#221626'; c.stroke(); c.font = 'italic 900 54px ui-rounded, "SF Pro Rounded", system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 9; c.lineJoin = 'round'; c.strokeStyle = '#221626'; c.strokeText('VS', -2, 3); c.fillStyle = '#fff'; c.fillText('VS', -2, 3); c.restore();
     }
   }
@@ -16620,7 +16625,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     const dust = function (x, n, col) { for (let i = 0; i < n; i++) D.p.push({ x: x + rnd(-4, 4), y: py - 1, vx: rnd(-26, 26), vy: rnd(-26, -4), g: 20, t: 0, d: rnd(0.35, 0.7), r: rnd(2, 5), c: col || 'rgba(225,215,230,.55)' }); };
     const boom = function (x, y, n, big) { D.r.push({ x: x, y: y, t: 0, big: big }); for (let i = 0; i < n; i++) { const a = rnd(0, TAU), v = rnd(50, big ? 230 : 160); D.p.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: 160, t: 0, d: rnd(0.35, 0.8), r: rnd(1.300, 3.400), c: [D.col, fc, '#fff6cf', '#ffffff'][i % 4], s: 1 }); } };
     if (go && t < T1 && Math.random() < dt * 40) { dust(px - 8, 1); dust(fx + 8, 1); } if (skid && Math.random() < dt * 50) { dust(px, 1); dust(fx, 1); }
-    once('c1', T1, function () { boom(M, py - 40, 44, false); B.shake = 13; }); once('c2', T2, function () { boom(M, py - 82, 70, true); B.shake = 18; }); once('land', 4.98, function () { dust(px, 9); dust(fx, 9); B.shake = kind === 'capi' || f.key === 'colossus' ? 12 : 5; });
+    once('go1', 2.3, function () { if (G.sfx) G.sfx('whoosh', { f: 420, d: 0.45 }); }); once('c1', T1, function () { boom(M, py - 40, 44, false); B.shake = 13; if (G.sfx) G.sfx('clash'); }); once('go2', 3.98, function () { if (G.sfx) G.sfx('whoosh', { f: 560, d: 0.46 }); }); once('c2', T2, function () { boom(M, py - 82, 70, true); B.shake = 18; if (G.sfx) G.sfx('clash', { big: true }); }); once('land', 4.98, function () { if (G.sfx) G.sfx('land'); dust(px, 9); dust(fx, 9); B.shake = kind === 'capi' || f.key === 'colossus' ? 12 : 5; });
     /* rastros */
     if (go) for (let i = 4; i > 0; i--) { [[px - i * 9, D.col, 0], [fx + i * 9, fc, 1]].forEach(function (o) { c.save(); c.globalAlpha = 0.2 * (1 - i / 5); c.fillStyle = o[1]; c.beginPath(); c.ellipse(o[0], py - 36 - up * (1 - i * 0.12) - (o[2] ? fly : 0), 11, 31, o[2] ? -0.2 : 0.2, 0, TAU); c.fill(); c.restore(); }); }
     const heroPunch = Math.max(1 - Math.abs(t - T1) / 0.2, 1 - Math.abs(t - T2) / 0.2, 0), guard = win(t, V0 + 0.05, V0 + 0.3) * (1 - win(t, V1 + 0.05, V1 + 0.2)), cast = win(t, V0 - 0.1, V0 + 0.1) * (1 - win(t, V1 - 0.1, V1 + 0.1));
@@ -16628,7 +16633,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     who(c, fx, py - up - fly + wob, -lean, function () { foe(c, f, { fx: cast > 0.3 ? 'shots' : go ? 'charge' : '' }, t, go || cast > 0.3); });
     /* golpe à distância do adversário; você rebate */
     if (t > V0 && t < V1 + 0.35) for (let i = 0; i < 4; i++) {
-      const s0 = V0 + 0.06 + i * 0.13, a = (t - s0) / 0.3; if (a < 0 || a > 1.8) continue; const x0 = fx - 14, x1 = px + 22, y = py - 34 - (i % 3) * 11, back2 = a > 1, x = back2 ? x1 + (a - 1) * 95 : x0 + (x1 - x0) * a, yy = back2 ? y - (a - 1) * (40 + i * 22) : y; if (!D.hit['v' + i] && back2) { D.hit['v' + i] = true; B.shake = Math.max(B.shake, 4); for (let n = 0; n < 7; n++) D.p.push({ x: x1, y: y, vx: rnd(10, 90), vy: rnd(-70, 40), g: 120, t: 0, d: rnd(0.2, 0.45), r: rnd(1, 2.400), c: n % 2 ? D.col : '#ffffff', s: 1 }); }
+      const s0 = V0 + 0.06 + i * 0.13, a = (t - s0) / 0.3; if (a < 0 || a > 1.8) continue; if (!D.hit['s' + i]) { D.hit['s' + i] = true; if (G.sfx) G.sfx('shoot'); } const x0 = fx - 14, x1 = px + 22, y = py - 34 - (i % 3) * 11, back2 = a > 1, x = back2 ? x1 + (a - 1) * 95 : x0 + (x1 - x0) * a, yy = back2 ? y - (a - 1) * (40 + i * 22) : y; if (!D.hit['v' + i] && back2) { D.hit['v' + i] = true; if (G.sfx) G.sfx('deflect'); B.shake = Math.max(B.shake, 4); for (let n = 0; n < 7; n++) D.p.push({ x: x1, y: y, vx: rnd(10, 90), vy: rnd(-70, 40), g: 120, t: 0, d: rnd(0.2, 0.45), r: rnd(1, 2.400), c: n % 2 ? D.col : '#ffffff', s: 1 }); }
       c.save(); if (back2) { c.globalAlpha = Math.max(0, 1 - (a - 1) / 0.8); c.translate(x, yy); c.rotate((a - 1) * 9); c.translate(-x, -yy); } if (sh) shot(c, sh, x, yy, i, t); else { const g = c.createRadialGradient(x, yy, 1, x, yy, 10); g.addColorStop(0, '#fff'); g.addColorStop(0.400, fc); g.addColorStop(1, mix(fc, '#ffffff', 0, 0)); c.fillStyle = g; c.fillRect(x - 10, yy - 10, 20, 20); } c.restore();
     }
     if (guard > 0) { c.save(); c.globalAlpha = guard * 0.850; c.strokeStyle = D.col; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.arc(px + 2, py - 40, 25, -1.1, 1.1); c.stroke(); c.strokeStyle = '#fff'; c.lineWidth = 1.200; c.beginPath(); c.arc(px + 2, py - 40, 22, -0.9, 0.9); c.stroke(); c.restore(); }
@@ -16891,6 +16896,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
 
   /* ---------- 1) esbarrão ---------- */
   function bump(n) {
+    if (G.sfx) G.sfx('bump');
     const p = S.player, c0 = count.get(n), k = c0 && S.time - c0.t < 25 ? c0.k + 1 : 1; count.set(n, { k: k, t: S.time }); cool.set(n, S.time + 4.5);
     const known = G.Secret && G.Secret.knows(n), hero = S.identity === 'hero', fast = Math.hypot(p.vx, p.vy) > 260;
     let L, key;
@@ -26131,7 +26137,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       }
       const there = hold(m, dt);
       if (m.lost > 45 || (home(n) && night() && far(m.x, m.y, 420))) { drop(m); return; }
-      if (m.ph === 'go') { if (there) { m.ph = 'open'; m.t = 0; G.Dom.toast('❗ ' + n.name + ' está pedindo ajuda: ' + G.World.regionAt(m.x, m.y) + '.', 3600); } else if (m.t > 60) drop(m); return; }
+      if (m.ph === 'go') { if (there) { m.ph = 'open'; m.t = 0; if (G.sfx) G.sfx('ask'); G.Dom.toast('❗ ' + n.name + ' está pedindo ajuda: ' + G.World.regionAt(m.x, m.y) + '.', 3600); } else if (m.t > 60) drop(m); return; }
       if (m.t > 300 && !m.told && far(m.x, m.y, 520)) { drop(m); return; }   // ninguém veio: a pessoa se vira sozinha
       const hid = (G.Pretension && G.Pretension.hidden()) || (G.Illusion && G.Illusion.invisible());
       if (there && !hid && !S.menu && !far(n.x, n.y, 135) && S.time > (m.say || 0)) {
@@ -26242,6 +26248,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     fk = facts(); const L = seen(), N = []; have = {};
     T.forEach(function (t) { if (fk[t.f] >= t.n) { have[t.id] = true; if (L.indexOf(t.id) < 0) { L.push(t.id); N.push(t); } } });
     if (!N.length) return; saveNow();
+    if (G.sfx) G.sfx('trophy');
     if (!quiet) G.Dom.toast(N.length === 1 ? '🏆 Novo troféu na sua casa: ' + N[0].name : '🏆 ' + N.length + ' troféus novos na estante da sua casa!', 3600);
   }
 
@@ -26316,7 +26323,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function loop() { if (!opened) return; if (turnT > 0) turnT--; G.Character.preview(mir, draft, F[face]); raf = requestAnimationFrame(loop); }
   function wear() {
     if (!Cz.applyOutfit(outfit(draft))) { G.Dom.toast('Só dá para trocar de roupa na forma civil.'); return; }
-    G.UI.closeMenu(); const p = S.player; for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; G.Fx.spawn({ x: p.x + Math.cos(a) * 12, y: p.y - 26 + Math.sin(a) * 20, vx: Math.cos(a) * 40, vy: Math.sin(a) * 40 - 12, life: 0.700, size: 2.400, color: i % 2 ? '#ffe27a' : '#ffb3c7', shape: 'star', spin: 3 }); }
+    if (G.sfx) G.sfx('wear'); G.UI.closeMenu(); const p = S.player; for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; G.Fx.spawn({ x: p.x + Math.cos(a) * 12, y: p.y - 26 + Math.sin(a) * 20, vx: Math.cos(a) * 40, vy: Math.sin(a) * 40 - 12, life: 0.700, size: 2.400, color: i % 2 ? '#ffe27a' : '#ffb3c7', shape: 'star', spin: 3 }); }
     G.Dom.toast('👗 Roupa trocada!', 1600);
   }
   function head(title, sub) { return h('header', { class: 'cl-head' }, [h('div', {}, [h('h2', { text: title }), sub].filter(Boolean)), h('button', { type: 'button', class: 'cl-x', 'aria-label': 'Fechar', html: I.close, onclick: function () { G.UI.closeMenu(); } })]); }
@@ -26556,19 +26563,19 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   }
 
   /* ---------- ações ---------- */
-  function pick(id) { if (T < OPEN || act) return; sel = id; rt = 0; msg = ''; el.classList.add('show'); renderCard(); }
+  function pick(id) { if (T < OPEN || act) return; sel = id; rt = 0; msg = ''; el.classList.add('show'); renderCard(); if (G.sfx) G.sfx('drawer', { id: id, i: ids().indexOf(id), empty: stat(id) === 'no' }); }
   function backToBox() { if (act) return; const id = sel; sel = null; msg = ''; el.classList.remove('show'); pop = { id: id, t: T }; refresh(); }
   let sigWas = '';
   function sig() { return ids().map(stat).join('') + '|' + G.Jewels.carried().concat(G.JewelsBR.carried()).join() + '|' + G.Jewels.cap(); }
   function refresh() { sigWas = sig(); cache = null; if (L) placeButtons(); renderSide(); if (sel !== null) renderCard(); }
   function takeIt() {
     if (act) return; const id = sel, r = br() ? G.JewelsBR.take(id) : G.Jewels.take(id), n = info(id);
-    if (r.ok) { msg = ''; act = { k: 'take', t: 0, fn: function () { backToBox(); } }; el.classList.add('acting'); G.Dom.toast('💎 ' + n.name + ' agora está com você (' + n.power + ').', 2600); setTimeout(function () { el.classList.remove('acting'); }, 640); return; }
+    if (r.ok) { msg = ''; if (G.sfx) G.sfx('take'); act = { k: 'take', t: 0, fn: function () { backToBox(); } }; el.classList.add('acting'); G.Dom.toast('💎 ' + n.name + ' agora está com você (' + n.power + ').', 2600); setTimeout(function () { el.classList.remove('acting'); }, 640); return; }
     if (r.reason === 'full') msg = 'full'; else if (r.reason === 'locked' || r.reason === 'stolen') msg = why(id); else if (r.reason === 'campaign') msg = G.Arc && G.Arc.takeBlocked && G.Arc.takeBlocked() ? 'Durante uma batalha não dá para trocar de joias.' : 'Fale com o Guardião primeiro: ele vai entregar a sua primeira joia.';
     renderCard();
   }
   function giveBack(id) { const b = typeof id === 'string'; if (b ? !G.JewelsBR.give(id) : !G.Jewels.give(id)) return false; const n = info(id); G.Dom.toast('↩️ ' + n.name + ' voltou para a caixa.', 2400); return true; }
-  function returnIt() { if (act) return; const id = sel; if (!giveBack(id)) return; el.classList.add('acting'); act = { k: 'give', t: 0, fn: function () { backToBox(); } }; setTimeout(function () { el.classList.remove('acting'); }, 640); }
+  function returnIt() { if (act) return; const id = sel; if (!giveBack(id)) return; el.classList.add('acting'); if (G.sfx) G.sfx('give'); act = { k: 'give', t: 0, fn: function () { backToBox(); } }; setTimeout(function () { el.classList.remove('acting'); }, 640); }
 
   /* ---------- painel ---------- */
   function slots(compact) {
@@ -26600,12 +26607,277 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   }
   function mod(k) {
     return {
-      onOpen: function () { opened = true; kind = k; sel = null; act = null; msg = ''; pop = null; sparks.length = 0; L = null; cache = null; cells.replaceChildren(); el.classList.remove('ready', 'show', 'acting'); el.classList.toggle('br', k === 'br'); el.setAttribute('aria-label', k === 'br' ? 'Caixa do Brasil' : 'Caixa das Joias'); T = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? OPEN - 0.0001 : 0; renderSide(); sigWas = sig(); cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop); },
+      onOpen: function () { opened = true; kind = k; sel = null; act = null; msg = ''; pop = null; sparks.length = 0; L = null; cache = null; cells.replaceChildren(); el.classList.remove('ready', 'show', 'acting'); el.classList.toggle('br', k === 'br'); if (G.sfx) G.sfx('boxOpen', { br: k === 'br' }); el.setAttribute('aria-label', k === 'br' ? 'Caixa do Brasil' : 'Caixa das Joias'); T = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? OPEN - 0.0001 : 0; renderSide(); sigWas = sig(); cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop); },
       onClose: function () { opened = false; cancelAnimationFrame(raf); L = null; cache = null; }
     };
   }
   init();
   G.BoxUI = { main: mod('main'), br: mod('br'), pick: pick, state: function () { return { t: T, sel: sel, act: !!act }; } };
+})(window.Game = window.Game || {});
+</script>
+<script>
+/* SOM E MÚSICA (G.Sound) — tudo é gerado na hora pelo próprio navegador (Web Audio): não há arquivos para baixar e funciona sem internet.
+   Músicas originais: "valsa" (Roleplay de dia), "noite" (a mesma valsa, lenta, em caixinha de música), "ronda" (Batalha andando pela cidade)
+   e "luta" (lutas por escolhas). Efeitos: G.sfx('nome', opções) pode ser chamado de qualquer módulo; sem som ligado, não faz nada.
+   Preferências (ligado, música, efeitos) valem para os dois modos e ficam fora dos saves (localStorage 'anelMagico.som'). */
+(function (G) {
+  'use strict';
+  const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  function midi(s) { const m = /^([A-G])([#b]?)(\d)$/.exec(s); return NOTE[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (+m[3] + 1) * 12; }
+  function hz(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  /* ================= MOTOR ================= */
+  function Engine(ctx, vol) {
+    const E = this; E.ctx = ctx; E.vol = vol;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -11; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.2; comp.connect(ctx.destination);
+    E.master = ctx.createGain(); E.master.connect(comp); E.mus = ctx.createGain(); E.sfx = ctx.createGain(); E.duck = ctx.createGain(); E.mus.connect(E.duck); E.duck.connect(E.master); E.sfx.connect(E.master); E.k = { mus: 2.5, sfx: 1.9 }; E.mus.gain.value = vol.music * E.k.mus; E.sfx.gain.value = vol.fx * E.k.sfx;
+    const n = ctx.sampleRate, L = Math.floor(n * 2), nb = ctx.createBuffer(1, L, n), d = nb.getChannelData(0); for (let i = 0; i < L; i++) d[i] = Math.random() * 2 - 1; E.nb = nb;
+    const len = Math.floor(n * 1.7), ir = ctx.createBuffer(2, len, n); for (let c = 0; c < 2; c++) { const q = ir.getChannelData(c); let lp = 0; for (let i = 0; i < len; i++) { const k = i / len; lp += ((Math.random() * 2 - 1) - lp) * (0.75 - 0.55 * k); q[i] = lp * Math.pow(1 - k, 2.6); } }
+    [['rm', E.mus, 0.5], ['rs', E.sfx, 0.55]].forEach(function (r) { const c = ctx.createConvolver(); c.buffer = ir; const g = ctx.createGain(); g.gain.value = r[2]; c.connect(g); g.connect(r[1]); E[r[0]] = c; });
+  }
+  const EP = Engine.prototype;
+  /* saída de uma nota: volume com envelope → (filtro) → destino, com um pouco para o eco */
+  EP.out = function (o, t, dur, g) {
+    const c = this.ctx, v = c.createGain(), a = o.a === undefined ? 0.005 : o.a, r = o.r === undefined ? 0.06 : o.r; v.gain.setValueAtTime(0.0001, t);
+    if (o.perc) { v.gain.exponentialRampToValueAtTime(g, t + a); v.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(a + 0.02, dur)); }
+    else { v.gain.linearRampToValueAtTime(g, t + a); v.gain.setValueAtTime(g * (o.s || 1), Math.max(t + a, t + dur - r)); v.gain.linearRampToValueAtTime(0.0001, t + dur); }
+    let x = v; if (o.pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = o.pan; v.connect(p); x = p; }
+    x.connect(o.to || this.sfx); if (o.rev) { const s = c.createGain(); s.gain.value = o.rev; x.connect(s); s.connect(o.music ? this.rm : this.rs); }
+    return v;
+  };
+  EP.osc = function (type, f0, t, dur, g, o) {
+    o = o || {}; const c = this.ctx, v = this.out(o, t, dur, g), q = c.createOscillator(); q.type = type; q.frequency.setValueAtTime(Math.max(20, f0), t); if (o.f1) q.frequency.exponentialRampToValueAtTime(Math.max(20, o.f1), t + (o.ft || dur)); if (o.det) q.detune.value = o.det;
+    if (o.vib) { const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = o.vr || 5.5; lg.gain.value = o.vib; l.connect(lg); lg.connect(q.detune); l.start(t); l.stop(t + dur + 0.05); }
+    if (o.lp) { const b = c.createBiquadFilter(); b.type = 'lowpass'; b.Q.value = o.lq || 0.7; b.frequency.setValueAtTime(o.lp, t); if (o.lp1) b.frequency.exponentialRampToValueAtTime(o.lp1, t + (o.lt || dur)); q.connect(b); b.connect(v); } else q.connect(v);
+    q.start(t); q.stop(t + dur + 0.05); return v;
+  };
+  EP.noise = function (type, f0, t, dur, g, o) {
+    o = o || {}; const c = this.ctx, v = this.out(o, t, dur, g), s = c.createBufferSource(), b = c.createBiquadFilter(); s.buffer = this.nb; s.loop = true; b.type = type; b.Q.value = o.q || 0.8; b.frequency.setValueAtTime(f0, t); if (o.f1) b.frequency.exponentialRampToValueAtTime(o.f1, t + (o.ft || dur));
+    s.connect(b); if (o.trem) { const m = c.createGain(), l = c.createOscillator(), lg = c.createGain(); m.gain.value = 0.62; l.frequency.setValueAtTime(o.trem, t); if (o.trem1) l.frequency.linearRampToValueAtTime(o.trem1, t + dur); lg.gain.value = 0.38; l.connect(lg); lg.connect(m.gain); b.connect(m); m.connect(v); l.start(t); l.stop(t + dur + 0.05); } else b.connect(v);
+    s.start(t, Math.random() * 1.5); s.stop(t + dur + 0.05); return v;
+  };
+  EP.bell = function (n, t, g, o) { o = Object.assign({ perc: true, rev: 0.5 }, o); const f = typeof n === 'number' ? hz(n) : hz(midi(n)), d = o.d || 1.1; this.osc('sine', f, t, d, g, o); this.osc('sine', f * 3.01, t, d * 0.4, g * 0.28, o); this.osc('sine', f * 5.4, t, d * 0.16, g * 0.12, o); };
+  EP.drop = function (t, f, g, o) { this.osc('sine', f, t, 0.1, g, Object.assign({ perc: true, a: 0.004, f1: f * 2.3, ft: 0.075, rev: 0.35 }, o)); };   // gota / bolha
+  EP.thud = function (t, f, g, o) { this.osc('sine', f, t, 0.28, g, Object.assign({ perc: true, a: 0.003, f1: f * 0.4 }, o)); };
+
+  /* ================= INSTRUMENTOS DA MÚSICA ================= */
+  const INS = {
+    acc: function (E, n, t, d, v, to) { const f = hz(n), o = { to: to, a: 0.045, r: 0.09, s: 0.8, lp: Math.min(4200, f * 4.2), rev: 0.22, music: true, vib: 5, vr: 5 }; E.osc('sawtooth', f, t, d, v * 0.052, Object.assign({ det: -7 }, o)); E.osc('sawtooth', f, t, d, v * 0.052, Object.assign({ det: 8 }, o)); E.osc('square', f, t, d, v * 0.02, o); },   // acordeão
+    pah: function (E, n, t, d, v, to) { const f = hz(n); E.osc('sawtooth', f, t, 0.24, v * 0.032, { to: to, a: 0.012, r: 0.12, lp: 1300, music: true, rev: 0.12 }); E.osc('triangle', f, t, 0.3, v * 0.05, { to: to, perc: true, a: 0.006, music: true }); },
+    bass: function (E, n, t, d, v, to) { E.osc('triangle', hz(n), t, Math.max(0.35, d), v * 0.24, { to: to, perc: true, a: 0.008, music: true }); E.osc('sine', hz(n), t, Math.max(0.3, d * 0.8), v * 0.14, { to: to, perc: true, a: 0.01 }); },
+    box: function (E, n, t, d, v, to) { E.bell(n, t, v * 0.095, { to: to, music: true, rev: 0.6, d: 1.5 }); },   // caixinha de música
+    pad: function (E, n, t, d, v, to) { E.osc('triangle', hz(n), t, d + 0.25, v * 0.034, { to: to, a: 0.35, r: 0.5, lp: 1100, music: true, rev: 0.4 }); E.osc('sawtooth', hz(n), t, d + 0.25, v * 0.012, { to: to, a: 0.45, r: 0.5, lp: 700, music: true, det: 6 }); },
+    pizz: function (E, n, t, d, v, to) { E.osc('triangle', hz(n), t, 0.26, v * 0.17, { to: to, perc: true, a: 0.004, music: true, rev: 0.2 }); E.osc('sawtooth', hz(n), t, 0.1, v * 0.035, { to: to, perc: true, a: 0.003, lp: 1600, music: true }); },
+    clar: function (E, n, t, d, v, to) { E.osc('square', hz(n), t, d, v * 0.042, { to: to, a: 0.05, r: 0.1, s: 0.85, lp: Math.min(2600, hz(n) * 3), vib: 8, vr: 5.2, music: true, rev: 0.4 }); E.osc('sine', hz(n), t, d, v * 0.05, { to: to, a: 0.05, r: 0.1, music: true, rev: 0.3 }); },
+    lead: function (E, n, t, d, v, to) { const f = hz(n), o = { to: to, a: 0.012, r: 0.07, s: 0.75, lp: Math.min(6500, f * 7), lp1: Math.min(3200, f * 3.4), lt: 0.25, music: true, rev: 0.22, vib: 9, vr: 6 }; E.osc('sawtooth', f, t, d, v * 0.06, Object.assign({ det: -6 }, o)); E.osc('sawtooth', f, t, d, v * 0.06, Object.assign({ det: 7 }, o)); },
+    stab: function (E, n, t, d, v, to) { E.osc('sawtooth', hz(n), t, d, v * 0.045, { to: to, a: 0.008, r: 0.05, s: 0.6, lp: 3000, lp1: 900, lt: 0.18, music: true, rev: 0.15 }); },
+    grv: function (E, n, t, d, v, to) { E.osc('sawtooth', hz(n), t, d, v * 0.15, { to: to, a: 0.005, r: 0.04, s: 0.7, lp: 900, lp1: 240, lt: 0.14, lq: 2.5, music: true }); E.osc('sine', hz(n), t, d, v * 0.16, { to: to, a: 0.005, r: 0.04 }); },
+    kick: function (E, n, t, d, v, to) { E.osc('sine', 135, t, 0.24, v * 0.5, { to: to, perc: true, a: 0.002, f1: 42, ft: 0.11 }); E.noise('lowpass', 1800, t, 0.02, v * 0.12, { to: to, perc: true, a: 0.001 }); },
+    snare: function (E, n, t, d, v, to) { E.noise('bandpass', 2100, t, 0.17, v * 0.24, { to: to, perc: true, a: 0.001, q: 0.5, rev: 0.15, music: true }); E.osc('triangle', 210, t, 0.09, v * 0.15, { to: to, perc: true, a: 0.001, f1: 130 }); },
+    hat: function (E, n, t, d, v, to) { E.noise('highpass', 7600, t, 0.045, v * 0.06, { to: to, perc: true, a: 0.001 }); },
+    tom: function (E, n, t, d, v, to) { E.osc('sine', hz(n), t, 0.3, v * 0.32, { to: to, perc: true, a: 0.002, f1: hz(n) * 0.55, music: true, rev: 0.2 }); }
+  };
+
+  /* ================= COMPOSIÇÕES ================= */
+  function line(ev, ins, at, txt, vol, tr, leg) { let b = at; txt.trim().split(/\s+/).forEach(function (w) { const p = w.split(':'), d = +p[1]; if (p[0] !== '-') ev.push([b, ins, midi(p[0]) + (tr || 0), d * (leg || 0.94), vol]); b += d; }); return b; }
+  function CH(root, kind) { const r = midi(root), t = { m: [0, 3, 7], M: [0, 4, 7], 7: [0, 4, 10], d: [0, 3, 6] }[kind]; return { b: r, n: t.map(function (x) { let n = r + x; while (n < 55) n += 12; while (n > 67) n -= 12; return n; }).sort(function (a, b) { return a - b; }), f: r + 7 > 47 ? r - 5 : r + 7 }; }
+  const W = {   // valsa: melodias (3 tempos por compasso)
+    A1: 'B4:1.5 E5:.5 G5:1 F#5:1 E5:1 D#5:1 E5:2 C5:1 A4:1 B4:1 C5:1 D5:1.5 A4:.5 F#5:1 E5:1 D5:1 B4:1 D#5:1.5 F#5:.5 A4:1 B4:3',
+    A2: 'B4:1.5 E5:.5 G5:1 F#5:1 E5:1 D#5:1 E5:2 C5:1 A4:1 B4:1 C5:1 D5:1.5 F#5:.5 A5:1 G5:1 F#5:1 D5:1 C5:1 B4:1 F#4:1 E4:3',
+    B: 'D5:1 G5:1 B5:1 A5:2 F#5:1 G5:1 F#5:1 E5:1 D5:3 E5:1 G5:1 E5:1 D5:2 B4:1 C5:1 B4:1 A4:1 B4:2 D#5:1',
+    cA1: [['E2', 'm'], ['E2', 'm'], ['A2', 'm'], ['A2', 'm'], ['D2', 7], ['G2', 'M'], ['B2', 7], ['B2', 7]], cA2: [['E2', 'm'], ['E2', 'm'], ['A2', 'm'], ['A2', 'm'], ['D2', 7], ['G2', 'M'], ['B2', 7], ['E2', 'm']], cB: [['G2', 'M'], ['D2', 'M'], ['E2', 'm'], ['B2', 'm'], ['C2', 'M'], ['G2', 'M'], ['A2', 'm'], ['B2', 7]],
+    c1: 'G4:3 A4:3 C5:3 E4:3 F#4:3 G4:3 F#4:3 D#4:3', c2: 'G4:3 F#4:3 E4:3 F#4:3 G4:3 B4:3 E4:3 F#4:3'
+  };
+  function valsa() {
+    const ev = []; let b = 0;
+    const comp = function (L, at, ins, v) { L.forEach(function (c, i) { const q = CH(c[0], c[1]), t = at + i * 3; ev.push([t, 'bass', i % 2 && c[0] === (L[i - 1] || [])[0] ? q.f : q.b, 0.9, 0.75 * v]); [1, 2].forEach(function (k) { q.n.forEach(function (n) { ev.push([t + k, ins, n, 0.4, (k === 1 ? 0.8 : 0.65) * v]); }); }); }); };
+    const sec = function (m, c, o) { if (o.mel) line(ev, o.mel, b, W[m], o.v || 0.9, o.tr); if (o.mel2) line(ev, o.mel2, b, W[m], o.v2 || 0.5, o.tr2); if (o.ctr) line(ev, 'clar', b, W[o.ctr], 0.42); comp(W[c], b, 'pah', o.cv || 0.85); b += 24; };
+    comp([['E2', 'm'], ['E2', 'm'], ['A2', 'm'], ['B2', 7]], 0, 'pah', 0.7); line(ev, 'box', 0, 'E6:1 B5:1 G5:1 F#5:1 G5:1 B5:1 C6:1 A5:1 E5:1 D#5:3', 0.6); b = 12;   // abertura
+    sec('A1', 'cA1', { mel: 'acc' }); sec('A2', 'cA2', { mel: 'acc' }); sec('B', 'cB', { mel: 'acc', mel2: 'box', v2: 0.4, tr2: 12, ctr: 'c2' }); sec('A2', 'cA2', { mel: 'acc', ctr: 'c1' });
+    sec('A1', 'cA1', { mel: 'box', v: 1, tr: 12, cv: 0.62 }); sec('A2', 'cA2', { mel: 'box', v: 1, tr: 12, cv: 0.62, ctr: 'c1' }); sec('B', 'cB', { mel: 'clar', v: 1, cv: 0.75 }); sec('A2', 'cA2', { mel: 'acc', mel2: 'box', v2: 0.45, tr2: 12 });
+    return { bpm: 104, len: b, ev: ev, vol: 0.8 };
+  }
+  function noite() {
+    const ev = []; let b = 0;
+    [['A1', 'cA1'], ['B', 'cB'], ['A2', 'cA2'], [null, 'cA1']].forEach(function (s, k) { if (s[0]) line(ev, 'box', b, W[s[0]], 0.8, 12); W[s[1]].forEach(function (c, i) { const q = CH(c[0], c[1]); q.n.forEach(function (n) { ev.push([b + i * 3, 'pad', n, 3, 1]); }); ev.push([b + i * 3, 'bass', q.b + 12, 2.5, 0.32]); if (!s[0] || i % 2) ev.push([b + i * 3 + 1.5, 'box', q.n[2] + 12, 1, 0.3]); }); b += 24; });
+    return { bpm: 72, len: b, ev: ev, vol: 0.8 };
+  }
+  function ronda() {   // Batalha: andando pela cidade, de olho em tudo
+    const ev = [], C = [['D2', 'm'], ['D2', 'm'], ['A#1', 'M'], ['A2', 7], ['D2', 'm'], ['F2', 'M'], ['G2', 'm'], ['A2', 7], ['G2', 'm'], ['D2', 'm'], ['D#2', 'M'], ['A2', 7], ['G2', 'm'], ['A#1', 'M'], ['A2', 7], ['D2', 'm']];
+    C.forEach(function (c, i) { const q = CH(c[0], c[1]), t = i * 4, r = q.b < 38 ? q.b + 12 : q.b; [[0, r], [0.75, r], [1.5, q.n[1] - 12], [2, r + 7 > 52 ? r - 5 : r + 7], [2.75, r], [3.5, q.n[2] - 12]].forEach(function (x) { ev.push([t + x[0], 'pizz', x[1], 0.3, x[0] ? 0.62 : 0.9]); }); q.n.forEach(function (n) { ev.push([t, 'pad', n, 4, 0.8]); }); ev.push([t, 'tom', 41, 0.3, 0.32]); ev.push([t + 2.5, 'tom', 45, 0.3, 0.18]); for (let k = 0; k < 4; k++) ev.push([t + k + 0.5, 'hat', 0, 0.1, 0.4]); });
+    line(ev, 'clar', 0, '-:4 A4:1.5 D5:.5 F5:2 E5:1 D5:1 A#4:2 C#5:3 -:1 -:2 A4:1 D5:1 C5:1.5 A4:.5 F4:2 G4:1 A#4:1 D5:2 C#5:2 E5:2', 0.8); line(ev, 'clar', 32, 'D5:2 A#4:1 G4:1 A4:3 F4:1 G4:1.5 A#4:.5 D#5:2 C#5:4 D5:1 G5:1 F5:1 D5:1 F5:2 D5:2 E5:1 C#5:1 A4:2 D5:3 -:1', 0.8);
+    return { bpm: 92, len: 64, ev: ev, vol: 0.85 };
+  }
+  function luta() {   // lutas por escolhas
+    const ev = [], C = [['D2', 'm'], ['A#1', 'M'], ['G2', 'm'], ['A2', 7], ['D2', 'm'], ['A#1', 'M'], ['G2', 'm'], ['A2', 7], ['F2', 'M'], ['C2', 'M'], ['G2', 'm'], ['A2', 7], ['A#1', 'M'], ['C2', 'M'], ['D2', 'm'], ['A2', 7]];
+    C.forEach(function (c, i) {
+      const q = CH(c[0], c[1]), t = i * 4, r = q.b < 34 ? q.b + 12 : q.b; [0, 0, 12, 0, 7, 0, 12, 10].forEach(function (x, k) { ev.push([t + k * 0.5, 'grv', r + (x === 10 ? (c[1] === 'm' ? 10 : 7) : x) - (r > 43 ? 12 : 0), 0.42, k ? 0.72 : 1]); });
+      [0, 1.5, 3].forEach(function (x, k) { q.n.forEach(function (n) { ev.push([t + x, 'stab', n + 12, 0.35, k ? 0.62 : 0.8]); }); }); [0, 2, 2.5].forEach(function (x) { ev.push([t + x, 'kick', 0, 0.2, x === 2.5 ? 0.6 : 0.9]); }); [1, 3].forEach(function (x) { ev.push([t + x, 'snare', 0, 0.2, 0.8]); }); for (let k = 0; k < 8; k++) ev.push([t + k * 0.5, 'hat', 0, 0.1, k % 2 ? 0.9 : 0.5]);
+      if (i % 4 === 3) [3, 3.25, 3.5, 3.75].forEach(function (x, k) { ev.push([t + x, 'tom', 53 - k * 4, 0.2, 0.7]); });
+    });
+    line(ev, 'lead', 0, 'D5:.75 A4:.25 D5:.5 F5:.5 E5:1 D5:1 F5:1.5 E5:.5 D5:2 G5:.75 F5:.25 E5:.5 D5:.5 A#4:1 D5:1 C#5:2 E5:1 A5:1', 0.8); line(ev, 'lead', 16, 'D5:.75 A4:.25 D5:.5 F5:.5 A5:1 F5:1 F5:1 G5:.5 F5:.5 D5:2 A#5:.75 A5:.25 G5:.5 F5:.5 G5:1 D5:1 E5:1.5 G5:.5 C#5:2', 0.8);
+    line(ev, 'lead', 32, 'A5:1.5 G5:.5 F5:1 C5:1 G5:1.5 E5:.5 C5:2 A#5:1 A5:1 G5:1 D5:1 A5:1 G5:.5 E5:.5 C#5:2 D5:1 F5:1 A#5:1.5 A5:.5 G5:1 E5:1 C6:1.5 A#5:.5 A5:.5 F5:.5 D5:1 A5:.5 F5:.5 D5:1 C#5:1 E5:1 A4:2', 0.85);
+    return { bpm: 146, len: 64, ev: ev, vol: 0.52 };
+  }
+  const MAKE = { valsa: valsa, noite: noite, ronda: ronda, luta: luta }, SONG = {};
+  function song(n) { if (!SONG[n]) { SONG[n] = MAKE[n](); SONG[n].ev.sort(function (a, b) { return a[0] - b[0]; }); } return SONG[n]; }
+  EP.startSong = function (name, t0) { const s = song(name), g = this.ctx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(s.vol, t0 + (name === 'luta' ? 0.05 : 1.2)); g.connect(this.mus); return { name: name, s: s, g: g, t0: t0, i: 0 }; };
+  EP.pump = function (p, until) { const b = 60 / p.s.bpm; for (let k = 0; k < 400; k++) { const e = p.s.ev[p.i], t = p.t0 + e[0] * b; if (t > until) return; if (t >= this.ctx.currentTime - 0.03) INS[e[1]](this, e[2], Math.max(t, this.ctx.currentTime), e[3] * b, e[4], p.g); if (++p.i >= p.s.ev.length) { p.i = 0; p.t0 += p.s.len * b; } } };
+
+  /* ================= EFEITOS ================= */
+  /* toque de cada animal: soma-se à água da transformação e acompanha o poder */
+  const PET = { 1: 'music', 2: 'purr', 3: 'shimmer', 4: 'drops', 5: 'buzz', 6: 'harp', 7: 'stomp', 8: 'squeak', 9: 'thunder', 10: 'flutter', 11: 'pops', 12: 'hop', 13: 'wood', 14: 'hiss', 15: 'growl', 16: 'whistle', 17: 'gallop', 18: 'bongo', 19: 'pluck', br1: 'wind', br2: 'deep', br3: 'croak' };
+  const A = {
+    music: function (E, t, o) { ['G5', 'B5', 'D6', 'B5', 'G6'].forEach(function (n, i) { E.bell(n, t + i * 0.09, 0.11, o); }); },
+    purr: function (E, t, o) { E.osc('sawtooth', 62, t, 0.6, 0.13, Object.assign({ a: 0.1, r: 0.2, lp: 420, vib: 260, vr: 24 }, o)); },
+    shimmer: function (E, t, o) { for (let i = 0; i < 9; i++) E.bell(84 + [0, 3, 7, 10][i % 4] + (i > 4 ? 12 : 0), t + i * 0.055, 0.09, Object.assign({ d: 0.5, pan: i % 2 ? 0.5 : -0.5 }, o)); },
+    drops: function (E, t, o) { [520, 680, 460, 880, 610].forEach(function (f, i) { E.drop(t + i * 0.1, f, 0.2, o); }); },
+    buzz: function (E, t, o) { E.osc('sawtooth', 215, t, 0.55, 0.07, Object.assign({ a: 0.08, r: 0.15, f1: 265, lp: 1900, vib: 60, vr: 31 }, o)); },
+    harp: function (E, t, o) { [0, 2, 4, 7, 9, 12, 14, 16].forEach(function (n, i) { E.bell(67 + n, t + i * 0.05, 0.08, Object.assign({ d: 0.8 }, o)); }); },
+    stomp: function (E, t, o) { E.thud(t, 95, 0.5, o); E.thud(t + 0.22, 80, 0.55, o); E.noise('lowpass', 500, t + 0.22, 0.2, 0.2, Object.assign({ perc: true }, o)); },
+    squeak: function (E, t, o) { [1500, 1900, 1650].forEach(function (f, i) { E.osc('sine', f, t + i * 0.09, 0.09, 0.16, Object.assign({ perc: true, f1: f * 1.35 }, o)); }); },
+    thunder: function (E, t, o) { E.noise('lowpass', 900, t, 1.3, 0.55, Object.assign({ perc: true, a: 0.01, f1: 70, q: 0.4, rev: 0.5 }, o)); E.noise('highpass', 2500, t, 0.09, 0.2, Object.assign({ perc: true, a: 0.001 }, o)); E.thud(t + 0.03, 70, 0.4, o); },
+    flutter: function (E, t, o) { E.noise('bandpass', 1500, t, 0.6, 0.2, Object.assign({ a: 0.05, r: 0.2, f1: 2600, trem: 19, q: 1.2 }, o)); E.bell('E6', t + 0.2, 0.05, o); E.bell('G6', t + 0.32, 0.05, o); },
+    pops: function (E, t, o) { [300, 380, 340].forEach(function (f, i) { E.osc('sine', f, t + i * 0.11, 0.09, 0.2, Object.assign({ perc: true, f1: f * 1.8 }, o)); }); },
+    hop: function (E, t, o) { [0, 0.17, 0.34].forEach(function (x, i) { E.osc('triangle', 280 + i * 90, t + x, 0.15, 0.17, Object.assign({ perc: true, f1: 620 + i * 150 }, o)); }); [0, 0.11, 0.22, 0.33].forEach(function (x) { E.noise('bandpass', 4200, t + x, 0.02, 0.1, Object.assign({ perc: true, a: 0.001, q: 5 }, o)); }); },
+    wood: function (E, t, o) { [620, 470, 760].forEach(function (f, i) { E.osc('triangle', f, t + i * 0.1, 0.07, 0.2, Object.assign({ perc: true, a: 0.001, f1: f * 0.85, rev: 0.3 }, o)); }); },
+    hiss: function (E, t, o) { E.noise('highpass', 4300, t, 0.6, 0.11, Object.assign({ a: 0.12, r: 0.3, trem: 11 }, o)); },
+    growl: function (E, t, o) { E.osc('sawtooth', 88, t, 0.65, 0.19, Object.assign({ a: 0.09, r: 0.25, f1: 58, lp: 650, vib: 170, vr: 33, rev: 0.3 }, o)); E.noise('bandpass', 420, t, 0.6, 0.13, Object.assign({ a: 0.1, r: 0.25, trem: 28 }, o)); },
+    whistle: function (E, t, o) { E.osc('sine', 1050, t, 0.16, 0.08, Object.assign({ a: 0.02, r: 0.05, f1: 1500 }, o)); E.osc('sine', 1650, t + 0.2, 0.24, 0.08, Object.assign({ a: 0.02, r: 0.1, f1: 1150 }, o)); },
+    gallop: function (E, t, o) { [0, 0.1, 0.2, 0.36, 0.46, 0.56].forEach(function (x, i) { E.osc('triangle', i % 3 === 2 ? 210 : 300, t + x, 0.06, 0.24, Object.assign({ perc: true, a: 0.001, f1: 140 }, o)); }); },
+    bongo: function (E, t, o) { [0, 0.11, 0.17, 0.3].forEach(function (x, i) { E.osc('sine', i % 2 ? 330 : 230, t + x, 0.14, 0.3, Object.assign({ perc: true, a: 0.001, f1: i % 2 ? 260 : 175 }, o)); }); },
+    pluck: function (E, t, o) { ['A4', 'C5', 'E5', 'A5'].forEach(function (n, i) { E.osc('triangle', hz(midi(n)), t + i * 0.07, 0.25, 0.15, Object.assign({ perc: true, rev: 0.3 }, o)); }); },
+    wind: function (E, t, o) { E.noise('bandpass', 500, t, 0.8, 0.3, Object.assign({ a: 0.2, r: 0.35, f1: 2400, q: 1.6 }, o)); E.noise('bandpass', 2200, t + 0.1, 0.5, 0.1, Object.assign({ a: 0.1, r: 0.2, trem: 34, q: 1 }, o)); },
+    deep: function (E, t, o) { E.thud(t, 120, 0.45, o); E.drop(t + 0.12, 240, 0.28, o); E.drop(t + 0.25, 180, 0.28, o); E.noise('lowpass', 700, t + 0.08, 0.4, 0.2, Object.assign({ perc: true, f1: 200 }, o)); },
+    croak: function (E, t, o) { [0, 0.2].forEach(function (x) { E.osc('sawtooth', 125, t + x, 0.16, 0.13, Object.assign({ a: 0.02, r: 0.05, f1: 165, lp: 1000, vib: 420, vr: 42 }, o)); }); E.drop(t + 0.42, 560, 0.18, o); E.drop(t + 0.52, 760, 0.15, o); }
+  };
+  function pets(ids) { return (ids || []).slice(0, 2).map(function (i) { return PET[i]; }).filter(Boolean); }
+  const FX = {
+    /* água: redemoinho que cresce em volta dela; 'splash' é o instante em que a roupa muda */
+    water: function (E, t, o) {
+      const d = o.dur || 2.4, q = d < 0.8; E.noise('bandpass', 260, t, d * 0.92, 0.5, { a: d * 0.45, r: d * 0.2, f1: 1500, q: 1.1, trem: 5, trem1: 11, rev: 0.4, pan: -0.3 }); E.noise('bandpass', 420, t + d * 0.08, d * 0.85, 0.36, { a: d * 0.45, r: d * 0.2, f1: 2500, q: 1.5, trem: 7, trem1: 14, rev: 0.4, pan: 0.3 });
+      E.osc('sine', 170, t, d * 0.8, 0.07, { a: d * 0.4, r: d * 0.2, f1: 680, vib: 55, vr: 6.5, rev: 0.5 }); for (let i = 0, n = q ? 6 : 30; i < n; i++) { const k = Math.sqrt(i / n); E.drop(t + k * d * 0.72 + rnd(0, 0.05), rnd(300, 520) * (1 + k * 1.3), 0.05 + 0.09 * k, { pan: rnd(-0.7, 0.7) }); }
+      if (!q) pets(o.ids).forEach(function (p, i) { A[p](E, t + d * 0.3 + i * 0.45, {}); });
+    },
+    splash: function (E, t) { E.noise('lowpass', 5200, t, 0.75, 0.4, { perc: true, a: 0.012, f1: 380, q: 0.5, rev: 0.6 }); E.thud(t, 130, 0.24); for (let i = 0; i < 12; i++) E.drop(t + 0.06 + i * 0.045 + rnd(0, 0.03), rnd(700, 1900), 0.075, { pan: rnd(-0.8, 0.8) }); ['G5', 'B5', 'D6', 'G6', 'B6'].forEach(function (n, i) { E.bell(n, t + 0.03 + i * 0.075, 0.1, { d: 1.6, rev: 0.8 }); }); E.osc('triangle', hz(55), t, 1.3, 0.09, { perc: true, a: 0.02, rev: 0.5 }); },
+    drain: function (E, t, o) { const d = o.dur || 1.8; ['D6', 'B5', 'G5', 'D5'].forEach(function (n, i) { E.bell(n, t + i * 0.1 * Math.min(1, d), 0.07, { d: 0.9 }); }); E.noise('bandpass', 1700, t, d * 0.85, 0.22, { a: d * 0.12, r: d * 0.4, f1: 240, q: 1.2, trem: 10, trem1: 4, rev: 0.4 }); for (let i = 0, n = d < 0.8 ? 5 : 16; i < n; i++) E.osc('sine', 1100 - i * 45, t + (i / n) * d * 0.75, 0.09, 0.07, { perc: true, f1: (1100 - i * 45) * 0.55, rev: 0.3, pan: rnd(-0.6, 0.6) }); },
+    pet: function (E, t, o) { const p = PET[o.id]; if (p) A[p](E, t, {}); },
+    /* interface e cidade */
+    tick: function (E, t) { E.osc('sine', 900, t, 0.05, 0.13, { perc: true, a: 0.002, f1: 640 }); },
+    step: function (E, t, o) { const k = o.k || 'stone', f = { grass: [900, 0.07, 0.2], stone: [1500, 0.05, 0.13], wood: [520, 0.07, 0.22], sand: [650, 0.09, 0.2] }[k]; E.noise(k === 'grass' || k === 'sand' ? 'bandpass' : 'lowpass', f[0] * rnd(0.85, 1.15), t, f[1], f[2], { perc: true, a: 0.003 }); if (k === 'wood') E.osc('sine', 150 * rnd(0.9, 1.1), t, 0.06, 0.09, { perc: true, a: 0.002, f1: 90 }); },
+    door: function (E, t) { E.osc('sawtooth', 210, t, 0.22, 0.03, { a: 0.05, r: 0.08, f1: 330, lp: 900, vib: 90, vr: 23 }); E.thud(t + 0.22, 140, 0.18); E.noise('lowpass', 900, t + 0.22, 0.06, 0.12, { perc: true, a: 0.002 }); },
+    bird: function (E, t) { const p = rnd(-0.8, 0.8), n = 2 + Math.floor(Math.random() * 4), f = rnd(2300, 3500), v = rnd(0.012, 0.03); for (let i = 0; i < n; i++) E.osc('sine', f * rnd(0.92, 1.08), t + i * rnd(0.11, 0.17), 0.09, v, { a: 0.012, r: 0.03, f1: f * rnd(0.75, 1.35), pan: p, rev: 0.5 }); },
+    cricket: function (E, t) { const p = rnd(-0.8, 0.8), f = rnd(4100, 4700); for (let k = 0; k < 3; k++) for (let i = 0; i < 3; i++) E.osc('sine', f, t + k * 0.42 + i * 0.045, 0.03, 0.03, { a: 0.006, r: 0.012, pan: p }); },
+    ask: function (E, t) { E.bell('E6', t, 0.12, { d: 0.9 }); E.bell('A6', t + 0.13, 0.12, { d: 1.2 }); },
+    bump: function (E, t) { E.osc('sine', 260, t, 0.1, 0.2, { perc: true, f1: 150 }); },
+    whoosh: function (E, t, o) { E.noise('bandpass', o.f || 500, t, o.d || 0.28, o.v || 0.3, { a: (o.d || 0.28) * 0.45, r: 0.1, f1: (o.f || 500) * 3.4, q: 1.1, rev: 0.15 }); },
+    wear: function (E, t) { E.noise('bandpass', 1300, t, 0.2, 0.2, { a: 0.06, r: 0.1, f1: 3200 }); E.noise('bandpass', 1700, t + 0.17, 0.2, 0.17, { a: 0.05, r: 0.1, f1: 900 }); ['D6', 'F#6', 'A6'].forEach(function (n, i) { E.bell(n, t + 0.3 + i * 0.07, 0.07, { d: 0.8 }); }); },
+    trophy: function (E, t) { ['G4', 'C5', 'E5', 'G5'].forEach(function (n, i) { INS.acc(E, midi(n), t + i * 0.11, i === 3 ? 0.7 : 0.1, 1.5, E.sfx); }); ['C6', 'E6', 'G6'].forEach(function (n, i) { E.bell(n, t + 0.4 + i * 0.08, 0.1, { d: 1.4 }); }); },
+    /* Criação, Destruição e outros poderes */
+    cast: function (E, t) { for (let i = 0; i < 14; i++) E.bell(72 + [0, 2, 4, 7, 9][i % 5] + Math.floor(i / 5) * 12, t + i * 0.12, 0.035 + i * 0.003, { d: 0.5, pan: Math.sin(i) * 0.6 }); E.noise('bandpass', 700, t, 1.9, 0.09, { a: 1.2, r: 0.5, f1: 3800, q: 1.5, rev: 0.4 }); },
+    ready: function (E, t) { E.osc('sine', 420, t, 0.13, 0.22, { perc: true, f1: 980, rev: 0.4 }); ['E6', 'G#6', 'B6'].forEach(function (n, i) { E.bell(n, t + 0.05 + i * 0.06, 0.09, { d: 1 }); }); },
+    solved: function (E, t) { ['C5', 'E5', 'G5', 'C6', 'E6'].forEach(function (n, i) { E.bell(n, t + i * 0.085, 0.13, { d: 1.2, rev: 0.7 }); }); [60, 64, 67].forEach(function (n) { INS.acc(E, n, t + 0.42, 0.75, 1, E.sfx); }); },
+    wrong: function (E, t) { E.osc('triangle', 240, t, 0.14, 0.17, { a: 0.01, r: 0.05 }); E.osc('triangle', 190, t + 0.16, 0.2, 0.17, { a: 0.01, r: 0.1 }); },
+    dark: function (E, t) { E.osc('sawtooth', 55, t, 0.8, 0.13, { a: 0.3, r: 0.3, f1: 95, lp: 380, vib: 40, vr: 9, rev: 0.4 }); E.noise('bandpass', 300, t, 0.8, 0.12, { a: 0.35, r: 0.3, f1: 900, trem: 13 }); },
+    crash: function (E, t) { E.thud(t, 90, 0.6); E.noise('lowpass', 2400, t, 1.1, 0.5, { perc: true, a: 0.004, f1: 160, rev: 0.4 }); for (let i = 0; i < 9; i++) E.noise('bandpass', rnd(500, 2400), t + 0.08 + rnd(0, 0.7), 0.05, 0.16, { perc: true, a: 0.002, q: 3 }); },
+    restore: function (E, t) { E.noise('bandpass', 400, t, 2.2, 0.2, { a: 1.1, r: 0.8, f1: 5200, q: 1, rev: 0.6 }); for (let i = 0; i < 20; i++) E.bell(60 + [0, 4, 7, 12][i % 4] + Math.floor(i / 4) * 5, t + i * 0.085, 0.055, { d: 0.9, pan: Math.sin(i * 1.7) * 0.7 }); [48, 60, 64, 67].forEach(function (n) { E.osc('triangle', hz(n), t + 1.5, 1.7, 0.07, { a: 0.3, r: 1, rev: 0.6 }); }); },
+    shield: function (E, t) { E.bell('A5', t, 0.13, { d: 1.6, rev: 0.8 }); E.bell('E6', t + 0.03, 0.09, { d: 1.6, rev: 0.8 }); E.osc('sine', 300, t, 0.6, 0.1, { a: 0.08, r: 0.3, f1: 600, rev: 0.4 }); },
+    poof: function (E, t) { E.noise('bandpass', 900, t, 0.32, 0.3, { perc: true, a: 0.01, f1: 300, q: 0.7, rev: 0.3 }); E.osc('sine', 700, t, 0.12, 0.12, { perc: true, f1: 240 }); },
+    /* caixas de joias */
+    boxOpen: function (E, t, o) {
+      const g = !!o.br; for (let i = 0; i < 9; i++) E.noise('bandpass', rnd(700, 1100), t + 0.36 + i * 0.055, 0.03, 0.1 + i * 0.012, { perc: true, a: 0.002, q: 3 }); E.osc('sine', 220, t + 0.35, 0.65, 0.06, { a: 0.5, r: 0.1, f1: 880, rev: 0.6 });
+      E.osc('sawtooth', g ? 130 : 165, t + 0.9, 0.6, 0.045, { a: 0.1, r: 0.2, f1: g ? 250 : 320, lp: 1000, vib: 120, vr: 19, rev: 0.2 }); E.thud(t + 0.9, 110, 0.32); E.noise('highpass', 3000, t + 0.95, 1, 0.09, { a: 0.03, r: 0.8, rev: 0.6 }); ['E5', 'G#5', 'B5', 'E6', 'G#6'].forEach(function (n, i) { E.bell(n, t + 0.96 + i * 0.07, 0.1, { d: 1.7, rev: 0.8 }); });
+      for (let i = 0, n = g ? 3 : 19; i < n; i++) { const x = t + 1.25 + i * (g ? 0.13 : 0.028); E.osc('triangle', 330 + i * (g ? 60 : 14), x, 0.05, 0.075, { perc: true, a: 0.001, f1: 250 }); }
+    },
+    boxSkip: function (E, t) { ['E5', 'B5', 'E6'].forEach(function (n, i) { E.bell(n, t + i * 0.05, 0.08, { d: 1 }); }); },
+    drawer: function (E, t, o) { E.noise('bandpass', 520, t, 0.42, 0.24, { a: 0.1, r: 0.1, f1: 860, q: 1.6 }); E.thud(t + 0.42, 150, 0.2); if (o.empty) { E.osc('triangle', 190, t + 0.55, 0.4, 0.09, { a: 0.03, r: 0.2, f1: 150, rev: 0.4 }); return; } const b = 67 + [0, 2, 4, 7, 9][(o.i || 0) % 5]; [0, 4, 7, 12, 16].forEach(function (n, i) { E.bell(b + n, t + 0.55 + i * 0.085, 0.1, { d: 1.6, rev: 0.8 }); }); const p = PET[o.id]; if (p) A[p](E, t + 1.15, {}); },
+    take: function (E, t) { E.noise('bandpass', 700, t, 0.5, 0.22, { a: 0.2, r: 0.15, f1: 3000, q: 1.2 }); E.bell('B5', t + 0.48, 0.13, { d: 0.8 }); E.bell('E6', t + 0.56, 0.14, { d: 1.4 }); },
+    give: function (E, t) { E.bell('E6', t, 0.08, { d: 0.5 }); E.bell('B5', t + 0.1, 0.08, { d: 0.6 }); E.noise('bandpass', 800, t + 0.32, 0.25, 0.2, { a: 0.05, r: 0.08, f1: 480, q: 1.6 }); E.thud(t + 0.56, 130, 0.3); },
+    /* duelo e luta */
+    slide: function (E, t) { E.noise('bandpass', 380, t, 0.42, 0.42, { a: 0.26, r: 0.08, f1: 2600, q: 0.9 }); E.thud(t + 0.4, 80, 0.4); },
+    vs: function (E, t) { E.thud(t, 74, 0.7); E.noise('lowpass', 4200, t, 0.6, 0.42, { perc: true, a: 0.002, f1: 240, rev: 0.6 }); [38, 45, 50, 57].forEach(function (n) { E.osc('sawtooth', hz(n), t, 1, 0.055, { a: 0.006, r: 0.6, lp: 2600, lp1: 380, rev: 0.4 }); }); },
+    clash: function (E, t, o) { const v = o.big ? 1 : 0.75; E.thud(t, 120, 0.6 * v); E.noise('highpass', 1700, t, 0.3, 0.34 * v, { perc: true, a: 0.001, rev: 0.5 }); [1210, 1830, 2710, 3390].forEach(function (f, i) { E.osc('triangle', f, t, 0.5 - i * 0.08, 0.065 * v, { perc: true, a: 0.001, rev: 0.6 }); }); if (o.big) E.noise('lowpass', 800, t, 1, 0.45, { perc: true, a: 0.004, f1: 80 }); },
+    shoot: function (E, t) { E.osc('triangle', 880, t, 0.16, 0.12, { perc: true, f1: 330 }); E.noise('bandpass', 1500, t, 0.16, 0.15, { perc: true, a: 0.01, f1: 700 }); },
+    deflect: function (E, t) { E.osc('triangle', 1500, t, 0.14, 0.12, { perc: true, a: 0.001, f1: 2300, rev: 0.4 }); },
+    land: function (E, t) { E.thud(t, 105, 0.42); E.thud(t + 0.05, 90, 0.36); E.noise('lowpass', 900, t, 0.25, 0.2, { perc: true, a: 0.004 }); },
+    alert: function (E, t, o) { const f = o.low ? 196 : 294; E.osc('sawtooth', f, t, 0.13, 0.12, { a: 0.008, r: 0.05, lp: 1700, rev: 0.3 }); E.osc('sawtooth', f * 1.335, t + 0.13, 0.26, 0.13, { a: 0.008, r: 0.14, lp: 1900, rev: 0.3 }); },
+    clock: function (E, t, o) { E.osc('square', o.last ? 1250 : 930, t, 0.06, 0.16, { perc: true, a: 0.001, lp: 3400 }); },
+    punch: function (E, t) { E.thud(t, 165, 0.65); E.noise('lowpass', 2800, t, 0.12, 0.42, { perc: true, a: 0.001, f1: 500 }); },
+    hurt: function (E, t) { E.thud(t, 105, 0.6); E.noise('bandpass', 700, t, 0.22, 0.34, { perc: true, a: 0.002, f1: 260 }); E.osc('sawtooth', 330, t, 0.26, 0.06, { perc: true, f1: 150, lp: 1400 }); },
+    dodge: function (E, t) { E.noise('bandpass', 700, t, 0.24, 0.32, { a: 0.09, r: 0.09, f1: 3300, q: 1.2 }); E.osc('sine', 520, t + 0.06, 0.16, 0.08, { perc: true, f1: 1050 }); },
+    good: function (E, t) { E.bell('A5', t, 0.09, { d: 0.6 }); E.bell('E6', t + 0.08, 0.1, { d: 0.9 }); },
+    bad: function (E, t) { E.osc('triangle', 233, t, 0.16, 0.12, { a: 0.01, r: 0.08 }); E.osc('triangle', 220, t + 0.14, 0.3, 0.12, { a: 0.01, r: 0.16 }); },
+    talis: function (E, t) { E.noise('bandpass', 900, t, 0.4, 0.14, { a: 0.2, r: 0.1, f1: 4200 }); ['D5', 'F#5', 'A5', 'D6', 'F#6'].forEach(function (n, i) { E.bell(n, t + i * 0.055, 0.12, { d: 1.2, rev: 0.7 }); }); },
+    win: function (E, t) { [['D4 F#4 A4', 0, 0.16], ['D4 F#4 A4', 0.18, 0.16], ['E4 G4 B4', 0.36, 0.28], ['F#4 A4 D5', 0.7, 1.4]].forEach(function (c) { c[0].split(' ').forEach(function (n) { INS.lead(E, midi(n) + 12, t + c[1], c[2], 1, E.sfx); INS.acc(E, midi(n), t + c[1], c[2], 1.2, E.sfx); }); INS.kick(E, 0, t + c[1], 0.2, 0.7, E.sfx); }); ['D6', 'F#6', 'A6', 'D7'].forEach(function (n, i) { E.bell(n, t + 0.75 + i * 0.09, 0.1, { d: 1.8, rev: 0.8 }); }); },
+    lose: function (E, t) { [['D4 F4 A4', 0], ['C4 E4 G4', 0.42], ['A#3 D4 F4', 0.84], ['A3 C#4 E4', 1.3]].forEach(function (c, i) { c[0].split(' ').forEach(function (n) { INS.acc(E, midi(n), t + c[1], i === 3 ? 1.5 : 0.4, 1.4, E.sfx); }); }); E.thud(t + 1.3, 65, 0.5); }
+  };
+
+  /* ================= LIGAÇÃO COM O JOGO ================= */
+  const KEY = 'anelMagico.som', S = G.State, pref = { on: true, music: 0.7, fx: 0.8 }; try { Object.assign(pref, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* sem storage */ }
+  let ctx = null, E = null, cur = null, dying = [], lastAt = {}, want = null, over = 0;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) { /* sem storage */ } }
+  function wake() {   // o navegador só libera o som depois de um toque
+    if (!pref.on || document.hidden) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (!ctx) { try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { /* só no iPhone */ } ctx = new AC({ latencyHint: 'interactive' }); E = new Engine(ctx, pref); setInterval(beat, 120); }
+    if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.catch) p.catch(function () {}); }
+  }
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (n) { window.addEventListener(n, wake, { capture: true, passive: true }); });
+  document.addEventListener('visibilitychange', function () { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (pref.on) wake(); });
+  function live() { return !!(pref.on && E && ctx.state === 'running'); }
+  const GAP = { tick: 0.05, step: 0.12, clash: 0.1, ask: 1, trophy: 1, pet: 0.25, bump: 0.3 };
+  function sfx(name, o) { if (!live() || !FX[name] || pref.fx <= 0) return; const t = ctx.currentTime; if (t - (lastAt[name] === undefined ? -9 : lastAt[name]) < (GAP[name] || 0.03)) return; lastAt[name] = t; try { FX[name](E, t + 0.008, o || {}); } catch (e) { /* um som nunca pode parar o jogo */ } }
+  G.sfx = sfx;
+
+  function mood() {   // qual música combina com o momento
+    if (!G.Mode || document.getElementById('mode-screen')) return null; if (G.Mode.is('batalha')) { const b = G.Turns && G.Turns.state(); return b ? (b.ph === 'end' ? null : 'luta') : 'ronda'; }
+    return G.Mode.is('roleplay') ? (G.DayNight && G.DayNight.dark() > 0.55 ? 'noite' : 'valsa') : null;
+  }
+  function beat() {
+    if (!live()) return; const t = ctx.currentTime; want = mood();
+    if (t < over) want = null;   // vinheta de vitória ou derrota tocando
+    if ((cur && cur.name) !== want) { if (cur) { const g = cur.g.gain, k = want === 'luta' || !want ? 0.35 : 2; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.0001, t + k); dying.push([cur, t + k + 0.2]); } cur = want && pref.music > 0 ? E.startSong(want, t + (dying.length && want !== 'luta' ? 0.9 : 0.1)) : null; }
+    if (cur) E.pump(cur, t + 0.9); for (let i = dying.length - 1; i >= 0; i--) if (t > dying[i][1]) { dying[i][0].g.disconnect(); dying.splice(i, 1); }
+    const d = S.menu === 'jewels' || S.menu === 'jewelsBR' ? 0.45 : S.menu ? 0.7 : S.busy && !(G.Turns && G.Turns.active()) ? 0.55 : 1; E.duck.gain.setTargetAtTime(d, t, 0.25);
+  }
+  const on = G.Events.on.bind(G.Events), quick = function () { return G.Transform.isQuick(); };
+  on('transform:start', function (e) { if (e.to === 'hero') sfx('water', { dur: quick() ? 0.45 : 2.4, ids: G.Jewels ? G.Jewels.activeAll() : [] }); else sfx('drain', { dur: quick() ? 0.45 : 1.9 }); });
+  on('transform:swap', function (e) { if (e.to === 'hero') sfx('splash'); });
+  on('creation:cast-start', function () { sfx('cast'); }); on('creation:ready', function () { sfx('ready'); }); on('creation:solved', function () { sfx('solved'); }); on('creation:wrong', function () { sfx('wrong'); });
+  on('destruction:start', function () { sfx('dark'); }); on('destruction:fire', function () { sfx('whoosh', { f: 300, d: 0.35 }); }); on('destruction:hit', function () { sfx('crash'); }); on('restoration:start', function () { sfx('restore'); });
+  on('protection:cast', function () { sfx('shield'); }); on('protection:blocked', function () { sfx('deflect'); }); on('power:repelled', function () { sfx('shield'); }); on('illusion:cast', function () { sfx('pet', { id: 3 }); }); on('illusion:touched', function () { sfx('poof'); }); on('power:activated', function (e) { if (e.id !== 1 && e.id !== 2) sfx('pet', { id: e.id }); });
+  window.addEventListener('click', function (e) { const b = e.target && e.target.closest && e.target.closest('button'); if (b && !b.disabled && !b.matches('.bx-cell, .bx-go, .tb-opt, .cl-wear')) sfx('tick'); }, true);
+
+  /* cidade: passos, portas, passarinhos, grilos e a água das fontes */
+  let px = null, py = 0, walk = 0, inn = null, nextB = 3, fount = null, water = null, fT = 0;
+  function houses() { return [G.MyHome, G.FriendHome, G.HouseCida, G.HouseAzul, G.Bakery, G.School, G.ShopFlor, G.ShopNews].concat(Object.keys((G.Inclusion && G.Inclusion.houses) || {}).map(function (k) { return G.Inclusion.houses[k]; })).some(function (q) { return q && q.inside && q.inside(); }) || (G.Guardian && G.Guardian.playerInside()); }
+  function city(dt) {
+    if (!live() || !G.Mode || (G.Turns && G.Turns.active())) return; const p = S.player; if (px === null) { px = p.x; py = p.y; }
+    const d = Math.hypot(p.x - px, p.y - py); px = p.x; py = p.y; if (d > 0 && d < 40 && !S.busy && !(G.Passion && G.Passion.floating && G.Passion.floating())) { walk += d; if (walk > 46) { walk = 0; const tl = G.World.tileAt ? G.World.tileAt(p.x, p.y) : 1, T = G.Tiles; sfx('step', { k: inn || tl === T.WOOD ? 'wood' : tl === T.GRASS ? 'grass' : tl === T.SAND || tl === T.PATH ? 'sand' : 'stone' }); } }
+    fT -= dt; if (fT > 0) return; fT = 0.2; const h = !!houses(); if (inn !== null && h !== inn) sfx('door'); inn = h;
+    const dk = G.DayNight ? G.DayNight.dark() : 0; nextB -= 0.2; if (nextB <= 0) { nextB = dk > 0.6 ? rnd(1.6, 4) : rnd(2.5, 8); if (!inn && !S.menu) sfx(dk > 0.6 ? 'cricket' : 'bird'); }
+    if (!fount) fount = G.World.objects().filter(function (o) { return o.kind === 'fountain'; }); let m = 1e9; fount.forEach(function (o) { m = Math.min(m, Math.hypot(o.x - p.x, o.y - p.y)); });
+    const v = inn || S.menu ? 0 : Math.pow(Math.max(0, 1 - m / 300), 2) * 0.13; if (v > 0 && !water) { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = E.nb; s.loop = true; f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 0.5; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(E.sfx); s.start(); water = { s: s, g: g }; }
+    if (water) { water.g.gain.setTargetAtTime(v, ctx.currentTime, 0.3); if (v > 0.03 && Math.random() < 0.5) E.drop(ctx.currentTime + 0.02, rnd(500, 1400), v * 0.35); }
+  }
+  const bu = G.Guardian.update; G.Guardian.update = function (dt) { bu(dt); city(dt); };
+  if (G.RPDodge) { const b0 = G.RPDodge.dodge; G.RPDodge.dodge = function () { const r = b0.apply(this, arguments); if (r !== false) sfx('dodge'); return r; }; }
+
+  /* ---------- controles (⚙️ Configurações) ---------- */
+  function setOn(v) { pref.on = v; save(); if (v) wake(); else if (ctx) { ctx.suspend(); } }
+  function panel() {
+    const h = G.Dom.h, card = document.querySelector('#cfg-ov .cfg-card'); if (!card || document.getElementById('cfg-som')) return;
+    const b = h('button', { class: 'cfg-opt', id: 'cfg-som', type: 'button' }), row = function (lbl, key, bus) { const r = h('input', { type: 'range', min: '0', max: '100', step: '5', 'aria-label': lbl }); r.value = Math.round(pref[key] * 100); r.addEventListener('input', function () { pref[key] = r.value / 100; if (E) { E[bus].gain.setTargetAtTime(pref[key] * E.k[bus], ctx.currentTime, 0.05); if (key === 'music' && !pref.music && cur) { cur.g.disconnect(); cur = null; } } }); r.addEventListener('change', function () { save(); if (key === 'fx') sfx('ready'); }); return h('label', { class: 'cfg-vol' }, [h('span', { text: lbl }), r]); };
+    const box = h('div', { class: 'cfg-vols' }, [row('🎵 Música', 'music', 'mus'), row('✨ Efeitos', 'fx', 'sfx')]), lbl = function () { b.textContent = pref.on ? '🔊 Som: LIGADO' : '🔇 Som: desligado'; box.hidden = !pref.on; };
+    b.addEventListener('click', function () { setOn(!pref.on); lbl(); }); lbl(); card.insertBefore(b, document.getElementById('cfg-quick')); card.insertBefore(box, document.getElementById('cfg-quick'));
+  }
+  if (document.getElementById('cfg-ov')) panel(); else window.addEventListener('load', function () { setTimeout(panel, 0); });
+
+  G.Sound = {
+    play: sfx, fx: FX, songs: Object.keys(MAKE), pref: pref, setOn: setOn, state: function () { return { ctx: ctx && ctx.state, song: cur && cur.name, want: want }; }, hush: function (s) { if (ctx) over = ctx.currentTime + s; },
+    /* teste: toca uma música ou efeito num contexto fora do tempo real e devolve o áudio */
+    render: function (what, sec, o, at) { const c = new OfflineAudioContext(2, Math.ceil(44100 * sec), 44100), e = new Engine(c, { music: 0.7, fx: 0.8 }); if (MAKE[what]) { const p = e.startSong(what, 0.05); if (at) { p.t0 -= at * 60 / p.s.bpm; while (p.s.ev[p.i][0] < at) p.i++; } e.pump(p, sec); for (let k = 0; k < 60; k++) e.pump(p, sec); } else FX[what](e, 0.05, o || {}); return c.startRendering(); }
+  };
 })(window.Game = window.Game || {});
 </script>
 </body>
