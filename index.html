@@ -880,6 +880,26 @@ body.tb-on #toast { opacity: 0 !important; }
 @media (orientation: portrait) { .tb-panel { height: calc(208px + var(--safe-b)); } .tb-opts { grid-template-columns: 1fr 1fr; gap: 14px 9px; height: 186px; } .tb-opts.pw { height: 200px; flex-wrap: wrap; overflow-x: hidden; overflow-y: auto; gap: 14px 8px; align-content: flex-start; } .tb-opt.pw { flex: 1 1 44%; } .tb-opt.bk { position: static; flex: 1 1 100%; flex-direction: row; height: 44px; } .tb-hp .face { width: 40px; height: 40px; } .tb-hp .nm { font-size: 12.5px; } .tb-hp .bx { padding-right: 8px; } .tb-hp.foe .bx { padding-left: 8px; } .tb-opt small { font-size: 11.5px; } .tb-top { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "p f" "r m" "c c" "t t"; } .tb-opt { gap: 7px; } .tb-opts:not(.pw) .tb-opt .ic svg { width: 25px; height: 25px; } }
 @media (prefers-reduced-motion: reduce) { #turn-battle *, #turn-battle { animation: none !important; } }
 
+/* ---------- Caixas de joias em tela cheia ---------- */
+#menu-box:not([hidden]) ~ #toast { z-index: 60; }   /* avisos por cima da caixa */
+#menu-box { --paper: #fff4de; --ink: #2b1410; position: fixed; inset: 0; z-index: 40; padding: env(safe-area-inset-top, 0px) var(--safe-r) var(--safe-b) var(--safe-l); overflow: hidden; background: #1d0e0a; color: var(--paper); font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; pointer-events: auto; -webkit-user-select: none; user-select: none; animation: fadeIn 0.25s ease-out; } #menu-box[hidden] { display: none; }
+#menu-box > canvas { position: absolute; inset: 0; width: 100%; height: 100%; } #menu-box button { font: inherit; cursor: pointer; }
+.bx-cells { position: absolute; inset: 0; pointer-events: none; opacity: 0; } .ready .bx-cells { opacity: 1; } .ready .bx-cell { pointer-events: auto; } .show .bx-cell { pointer-events: none !important; }
+#menu-box .bx-cell { position: absolute; padding: 0; border: 0; background: transparent; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); } #menu-box .bx-cell.sq { clip-path: none; border-radius: 9px; } #menu-box .bx-cell:active, #menu-box .bx-cell:focus-visible { background: rgba(255, 232, 160, 0.38); outline: none; } @media (hover: hover) { #menu-box .bx-cell:hover { background: rgba(255, 232, 160, 0.2); } }
+.bx-side, .bx-card { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); bottom: calc(12px + var(--safe-b)); right: calc(16px + var(--safe-r)); width: calc((100% - var(--safe-l) - var(--safe-r)) * 0.47 - 16px); max-width: 480px; }
+.bx-side { display: flex; flex-direction: column; opacity: 0; transition: opacity 0.35s; pointer-events: none; } .ready .bx-side { opacity: 1; pointer-events: auto; } .show .bx-side { opacity: 0; pointer-events: none; visibility: hidden; }
+.bx-side h2, .bx-card h2 { margin: 0; font-size: 25px; font-weight: 900; line-height: 1.12; } .bx-side h2 { padding-right: 52px; } .bx-lead { margin: 6px 0 14px; padding-right: 54px; font-size: 15px; font-weight: 600; line-height: 1.4; color: #f6dcb4; } .bx-side h3 { margin: 0 0 7px; font-size: 14.5px; font-weight: 800; }
+.bx-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; } .bx-slot { display: flex; align-items: center; gap: 9px; min-height: 70px; padding: 7px 9px; border-radius: 13px; color: var(--ink); background: var(--paper); } .bx-slot > div { min-width: 0; } .bx-slot b { display: block; font-size: 14px; font-weight: 800; line-height: 1.15; } .bx-slot small { font-size: 12px; font-weight: 700; color: #6a4a3a; } .bx-slot.off { justify-content: center; font-size: 13px; font-weight: 700; color: #f0d2a8; background: rgba(0, 0, 0, 0.28); border: 2px dashed rgba(240, 200, 140, 0.45); }
+#menu-box .bx-slot button { position: relative; margin-top: 4px; padding: 4px 11px; border: 0; border-radius: 99px; font-size: 12.5px; font-weight: 800; color: #fff; background: #8f2c28; } .bx-slot button::after { content: ""; position: absolute; inset: -8px; } .br .bx-slot button { background: #1b6237 !important; }
+.bx-card { display: flex; flex-direction: column; padding: 14px 16px 12px; border: 4px solid #d49a34; border-radius: 18px; color: var(--ink); background: var(--paper); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.5); opacity: 0; transform: translateX(40px); pointer-events: none; visibility: hidden; } .show .bx-card { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity 0.35s 0.45s, transform 0.45s 0.45s cubic-bezier(0.2, 1.1, 0.4, 1); } .acting .bx-card { opacity: 0 !important; transition: opacity 0.2s !important; pointer-events: none; }
+.bx-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; } .bx-dr { display: block; padding-right: 34px; font-size: 13px; font-weight: 700; color: #7a4a2a; }
+.bx-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0; } .bx-tags span { padding: 4px 11px 5px; border-radius: 10px; background: #f3dfba; border-left: 5px solid var(--j); } .bx-tags i { display: block; font-size: 11.5px; font-style: normal; font-weight: 700; color: #6d4a33; } .bx-tags b { font-size: 15px; font-weight: 800; }
+.bx-desc { margin: 0 0 8px; font-size: 14.5px; font-weight: 550; line-height: 1.4; } .bx-warn, .bx-ok { margin: 0 0 8px; padding: 8px 11px; border-radius: 10px; font-size: 13.5px; font-weight: 700; line-height: 1.3; background: #ffd9cf; } .bx-ok { background: #d5efd9; } .bx-warn p { margin: 0 0 7px; } .bx-slots.mini .bx-slot { min-height: 0; padding: 4px 7px; background: #fff; }
+.bx-btns { flex: none; display: flex; gap: 9px; padding-top: 9px; } #menu-box .bx-go, #menu-box .bx-alt { flex: 1; min-height: 46px; padding: 0 10px; border-radius: 13px; font-size: 15.5px; font-weight: 800; border: 0; } #menu-box .bx-go { color: #fff; background: #a32d2a; } .br .bx-go { background: #176436 !important; } #menu-box .bx-alt { color: var(--ink); background: #eed4a4; } #menu-box .bx-go:active, #menu-box .bx-alt:active { transform: scale(0.97); }
+#menu-box .bx-x { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(14px + var(--safe-r)); display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; color: var(--ink); background: #f0d29c; } .bx-x svg { width: 19px; height: 19px; } #menu-box.show .bx-x { top: calc(22px + env(safe-area-inset-top, 0px)); right: calc(24px + var(--safe-r)); width: 36px; height: 36px; }
+#menu-box button:focus-visible { outline: 3px solid #ffd86b; outline-offset: 2px; }
+@media (orientation: landscape) and (max-height: 420px) { .bx-side h2, .bx-card h2 { font-size: 22px; } .bx-card { padding: 11px 14px 10px; } .bx-lead { margin-bottom: 10px; } }
+@media (orientation: portrait) { .bx-side, .bx-card { left: 14px; right: 14px; width: auto; max-width: none; top: 52%; } #menu-box .bx-x, #menu-box.show .bx-x { top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; width: 42px; height: 42px; } .bx-side h2 { padding: 0; } .show .bx-card { transform: none; } }
 /* ---------- Closet e troféus da Minha Casa ---------- */
 .gh-acts.home-acts { top: auto; bottom: calc(18px + var(--safe-b)); }   /* embaixo, para não cobrir os móveis */
 #menu-closet, #menu-trophies { --ink: #2b1a12; --paper: #fff6e6; --wood: #8a5a35; position: fixed; inset: calc(8px + var(--safe-t)) calc(10px + var(--safe-r)) calc(8px + var(--safe-b)) calc(10px + var(--safe-l)); z-index: 30; display: flex; max-width: 1000px; margin: 0 auto; overflow: hidden; border: 6px solid var(--wood); border-radius: 16px; background: var(--paper); color: var(--ink); font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; box-shadow: 0 0 0 2px #4f2f1c, 0 14px 40px rgba(20, 8, 0, 0.5); pointer-events: auto; }
@@ -1045,6 +1065,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     <div id="menu-mockery" class="sheet modal pro-sheet zb-sheet" hidden></div>
     <div id="menu-passion" class="sheet modal pro-sheet px-sheet" hidden></div>
     <div id="menu-brpower" class="sheet modal pro-sheet" hidden></div>
+    <div id="menu-box" role="dialog" hidden></div>
     <div id="menu-closet" role="dialog" aria-label="Meu closet" hidden></div>
     <div id="menu-trophies" role="dialog" aria-label="Meus troféus" hidden></div>
     <div id="radial" hidden></div>
@@ -25557,9 +25578,9 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     transmitted: { el: 'menu-transmitted', mod: function () { return G.TransmittedUI; }, needs: 'any' },
     herolook: { el: 'menu-herolook', mod: function () { return G.HeroLookUI; }, needs: 'hero' },
     radial: { el: 'radial', mod: function () { return G.Radial; }, needs: 'hero' },
-    jewels: { el: 'menu-jewels', mod: function () { return G.JewelsUI; }, needs: 'any' },
+    jewels: { el: 'menu-box', mod: function () { return G.BoxUI.main; }, needs: 'any' },
     guardian: { el: 'menu-guardian', mod: function () { return G.GuardianUI; }, needs: 'any' },
-    jewelsBR: { el: 'menu-jewels-br', mod: function () { return G.JewelsBRUI; }, needs: 'any' },
+    jewelsBR: { el: 'menu-box', mod: function () { return G.BoxUI.br; }, needs: 'any' },
     campaign: { el: 'menu-campaign', mod: function () { return G.CampaignUI; }, needs: 'any' },
     activate: { el: 'menu-activate', mod: function () { return G.ActivationUI; }, needs: 'any' },
     jubilation: { el: 'menu-jubilation', mod: function () { return G.JubilationUI; }, needs: 'hero' },
@@ -26271,6 +26292,249 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   init();
   const bu = G.Guardian.update; G.Guardian.update = function (dt) { bu(dt); update(dt); };
   G.Trophies._draw = trophy;
+})(window.Game = window.Game || {});
+</script>
+<script>
+/* AS CAIXAS DE JOIAS EM TELA CHEIA (G.BoxUI) — Caixa das Joias (hexagonal, 19 gavetas) e Caixa do Brasil (armário verde, 3 gavetas).
+   Abrir: animação da caixa se abrindo (um toque pula). Tocar numa gaveta: ela desliza, a joia sobe e o espírito do animal aparece,
+   com o que a joia faz; aí se escolhe levar, devolver ou ver outra. As regras (limite, joias roubadas, obrigatórias, marco da
+   Intuição, campanha) continuam em G.Jewels e G.JewelsBR: esta tela só mostra e chama take/give. */
+(function (G) {
+  'use strict';
+  const S = G.State, h = G.Dom.h, I = G.Dom.icons, TAU = Math.PI * 2, C30 = Math.cos(Math.PI / 6);
+  const AT = G.AnimalTransform, NAMES = { ladybug: 'Joaninha', cat: 'Gato', fox: 'Raposa', turtle: 'Tartaruga', bee: 'Abelha', peacock: 'Pavão', bull: 'Touro', mouse: 'Ratinho', dragon: 'Dragão', butterfly: 'Borboleta', pig: 'Porco', rabbit: 'Coelho', goat: 'Bode', snake: 'Cobra', tiger: 'Tigre', dog: 'Cachorro', horse: 'Cavalo', monkey: 'Macaco', hen: 'Galinha', hummingbird: 'Beija-flor', capybara: 'Capivara', frog: 'Sapo Verde' };
+  let el, cv, c, cells, side, card, kind = 'main', opened = false, raf = 0, last = 0, T = 0, sel = null, rt = 0, act = null, L = null, cache = null, sparks = [], msg = '', pop = null;
+  function cl(v) { return Math.max(0, Math.min(1, v)); }
+  function ease(k) { k = cl(k); return k * k * (3 - 2 * k); }
+  function back(k) { k = cl(k); const s = 1.4; return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function br() { return kind === 'br'; }
+  const OPEN = 2.1;
+
+  /* ---------- dados das duas caixas num formato só ---------- */
+  function ids() { return br() ? G.JewelsBR.LIST.map(function (j) { return j.id; }) : G.Jewels.LIST.map(function (j) { return j.id; }); }
+  function stat(id) {   // in: na gaveta · me: com a jogadora · no: fora (roubada, dada a alguém ou selada)
+    if (br()) { const s = G.JewelsBR.stateOf(id); return s === 'carried' ? 'me' : s === 'stolen' ? 'no' : 'in'; }
+    return G.Jewels.has(id) ? 'me' : G.Jewels.available(id) ? 'in' : 'no';
+  }
+  function info(id) {
+    if (typeof id === 'string') { const j = G.JewelsBR.get(id); return { name: G.JewelsBR.label(id), kindOf: j.accessory + ', pedra ' + j.stoneName, col: j.stone, power: j.power, desc: j.desc, place: null, drawer: 'Gaveta ' + j.slot }; }
+    const j = G.Jewels.get(id); return { name: j.name, kindOf: j.model, col: j.color === '#27272a' ? '#8b8b98' : j.color, power: G.Jewels.powerName(id), desc: G.Powers.get(id).description || '', place: j.place, drawer: 'Gaveta ' + pad(id) };
+  }
+  function why(id) {   // por que a joia não está na gaveta
+    if (br()) return 'Esta joia foi roubada. O Guardião conhece o poder dela, mas a gaveta está vazia.';
+    if (G.Gift && G.Gift.out && G.Gift.out(id)) return 'Esta joia está com alguém a quem você a entregou.';
+    if (G.Mode && G.Mode.is('batalha') && G.Mode.jewelAvailable && !G.Mode.jewelAvailable(id)) return 'Esta joia foi roubada. Vença uma próxima batalha para recuperá-la.';
+    return 'Esta joia está selada na gaveta e ainda não pode ser retirada.';
+  }
+  function animal(id) { const k = AT.kinds[id]; return NAMES[k] || ''; }
+  function used() { return G.Jewels.carried().length + G.JewelsBR.carried().length; }
+
+  /* ---------- desenho: peças ---------- */
+  function hex(g, x, y, r, flat) { g.beginPath(); for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + (flat ? 0 : TAU / 12); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); }
+  function box(g, x, y, w, hh, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, hh, r); else g.rect(x, y, w, hh); }
+  function lin(g, x, y, x2, y2, st) { const q = g.createLinearGradient(x, y, x2, y2); st.forEach(function (s) { q.addColorStop(s[0], s[1]); }); return q; }
+  function rad(g, x, y, r, st) { const q = g.createRadialGradient(x, y, 0, x, y, r); st.forEach(function (s) { q.addColorStop(s[0], s[1]); }); return q; }
+  function relief(g, id, x, y, sc, on) {   // animal em relevo dourado
+    const e = AT.entry(id); if (!e) return; const D = { kind: e.kind, c1: on ? '#e9bd62' : '#8c7a68', c2: on ? '#fff0bf' : '#b3a28f' };
+    g.save(); g.shadowColor = 'rgba(30,5,0,.75)'; g.shadowOffsetY = 1.5 * (L ? L.d : 1); g.shadowBlur = 1; const t0 = S.time; S.time = 0.4;   // pose fixa (asas abertas) e sem o brilho em volta
+    g.createRadialGradient = function () { delete g.createRadialGradient; const q = g.createLinearGradient(0, 0, 1, 0); q.addColorStop = function () {}; return q; }; try { AT.draw(g, D, x, y, 0, sc, 1); } finally { delete g.createRadialGradient; S.time = t0; } g.restore();
+  }
+  function knob(g, x, y, r, col) { g.beginPath(); g.arc(x, y, r * 1.45, 0, TAU); g.fillStyle = '#6b420f'; g.fill(); g.beginPath(); g.arc(x, y - r * 0.12, r * 1.3, 0, TAU); g.fillStyle = '#f2c94c'; g.fill(); g.beginPath(); g.arc(x, y, r * 0.92, 0, TAU); g.fillStyle = col; g.fill(); g.beginPath(); g.ellipse(x - r * 0.28, y - r * 0.34, r * 0.32, r * 0.2, -0.6, 0, TAU); g.fillStyle = 'rgba(255,255,255,.8)'; g.fill(); }
+  function check(g, x, y, r) { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = '#1f7a4a'; g.fill(); g.lineWidth = r * 0.2; g.strokeStyle = '#fff3d6'; g.stroke(); g.lineWidth = r * 0.3; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - r * 0.42, y + r * 0.04); g.lineTo(x - r * 0.1, y + r * 0.36); g.lineTo(x + r * 0.45, y - r * 0.3); g.stroke(); }
+  function lock(g, x, y, r) { g.lineWidth = r * 0.3; g.strokeStyle = '#cfc3b4'; g.beginPath(); g.arc(x, y - r * 0.35, r * 0.48, Math.PI, 0); g.lineTo(x + r * 0.48, y); g.moveTo(x - r * 0.48, y - r * 0.35); g.lineTo(x - r * 0.48, y); g.stroke(); g.fillStyle = '#cfc3b4'; box(g, x - r * 0.75, y - r * 0.1, r * 1.5, r * 1.1, r * 0.2); g.fill(); g.fillStyle = '#3a2620'; g.beginPath(); g.arc(x, y + r * 0.36, r * 0.18, 0, TAU); g.fill(); }
+  function shade(front) { return br() ? (front ? ['#2f9a57', '#1d6f3c', '#12502a'] : ['#1b6237', '#124826', '#0b321a']) : (front ? ['#b8423a', '#8f2c28', '#651b1b'] : ['#7c2622', '#551716', '#37100f']); }
+  function drawer(g, d, id) {   // frente de uma gaveta fechada (ou vazia, quando a joia não está)
+    const st = stat(id), f = shade(true), x = d.x, y = d.y, r = d.r, inf = info(id);
+    const path = function (k) { if (d.w) box(g, x - d.w / 2 * k, y - d.h / 2 * k, d.w * k, d.h * k, 9); else hex(g, x, y, r * k, false); }, hh = d.h || r * 2;
+    path(1); g.fillStyle = 'rgba(20,4,2,.55)'; g.fill(); path(0.955);
+    if (st === 'in') {
+      g.fillStyle = lin(g, x, y - hh / 2, x, y + hh / 2, [[0, f[0]], [0.55, f[1]], [1, f[2]]]); g.fill(); g.lineWidth = Math.max(1.6, r * 0.06); g.strokeStyle = lin(g, x, y - hh / 2, x, y + hh / 2, [[0, '#ffe9a6'], [0.5, '#d49a34'], [1, '#8a5a18']]); g.stroke();
+      path(0.8); g.lineWidth = 1; g.strokeStyle = 'rgba(255,214,130,.38)'; g.stroke(); relief(g, id, x, y - r * (d.w ? 0.18 : 0.14), r / (d.w ? 27 : 31), true); knob(g, x, y + (d.w ? d.h * 0.33 : r * 0.62), r * 0.125, inf.col);
+    } else {
+      g.fillStyle = lin(g, x, y - hh / 2, x, y + hh / 2, [[0, '#140807'], [1, '#3a1d18']]); g.fill(); g.lineWidth = Math.max(1.4, r * 0.05); g.strokeStyle = st === 'me' ? '#d49a34' : '#75604f'; g.stroke();
+      g.save(); g.globalAlpha = st === 'me' ? 0.5 : 0.38; relief(g, id, x, y - r * 0.16, r / 33, st === 'me'); g.restore(); if (st === 'me') check(g, x, y + (d.w ? d.h * 0.3 : r * 0.56), r * 0.2); else lock(g, x, y + (d.w ? d.h * 0.28 : r * 0.52), r * 0.2);
+    }
+  }
+
+  /* ---------- medidas ---------- */
+  function measure() {
+    const w = cv.clientWidth, H = cv.clientHeight, d = Math.min(2, window.devicePixelRatio || 1); if (!w || !H) return false;
+    if (L && L.w === w && L.H === H && L.d === d && L.kind === kind) return true;
+    cv.width = Math.round(w * d); cv.height = Math.round(H * d); cache = null; const cs = getComputedStyle(el), sl = parseFloat(cs.paddingLeft) || 0, sr = parseFloat(cs.paddingRight) || 0, land = w > H;
+    const st = land ? { x: sl, y: 0, w: (w - sl - sr) * 0.5, h: H } : { x: 0, y: parseFloat(cs.paddingTop) || 0, w: w, h: H * 0.5 };
+    L = { w: w, H: H, d: d, kind: kind, land: land, x: st.x + st.w / 2, y: st.y + st.h / 2, st: st, cells: [] };
+    if (br()) {
+      const bw = Math.min(st.w * 0.6, st.h * 0.96, 380), bh = bw * 0.72; L.bw = bw; L.bh = bh; const cw = (bw - 40) / 3; ids().forEach(function (id, i) { L.cells.push({ id: id, x: L.x + (i - 1) * (cw + 4), y: L.y + bh * 0.03, w: cw, h: bh - 46, r: cw / 2 }); });
+    } else {
+      const A = Math.min(st.h / 2 * 0.84, st.w / 2 * C30 * 0.95, 230); L.A = A; const r = (A - A * 0.05) / 4, cw = r * 2 * C30; L.r = r; let i = 0; const all = ids();
+      [3, 4, 5, 4, 3].forEach(function (n, q) { for (let k = 0; k < n; k++) { const id = all[i++]; L.cells.push({ id: id, x: L.x + (k - (n - 1) / 2) * cw, y: L.y + (q - 2) * r * 1.5, r: r }); } });
+    }
+    placeButtons(); return true;
+  }
+  function placeButtons() {
+    cells.replaceChildren.apply(cells, L.cells.map(function (d) {
+      const w = d.w || d.r * 2 * C30, hh = d.h || d.r * 2, s = stat(d.id), n = info(d.id);
+      return h('button', { type: 'button', class: 'bx-cell' + (d.w ? ' sq' : ''), 'data-id': d.id, 'aria-label': n.drawer + ': ' + animal(d.id) + (s === 'me' ? ' (com você)' : s === 'no' ? ' (indisponível)' : ''), style: { left: d.x - w / 2 + 'px', top: d.y - hh / 2 + 'px', width: w + 'px', height: hh + 'px' }, onclick: function (e) { if (T < OPEN) return; e.stopPropagation(); pick(d.id); } });   // durante a abertura, o toque só pula a animação
+    }));
+  }
+
+  /* ---------- cenas ---------- */
+  let wood = null;
+  function table(g) {   // mesa do Guardião, à luz de velas (desenhada uma vez)
+    if (!wood || wood.w !== L.w || wood.H !== L.H || wood.x !== L.x) { const q = document.createElement('canvas'); q.width = cv.width; q.height = cv.height; const k = q.getContext('2d'); k.setTransform(L.d, 0, 0, L.d, 0, 0); paintTable(k); wood = { w: L.w, H: L.H, x: L.x, img: q }; }
+    g.drawImage(wood.img, 0, 0, L.w, L.H);
+  }
+  function paintTable(g) {
+    const w = L.w, H = L.H; g.fillStyle = '#2a1510'; g.fillRect(0, 0, w, H); for (let i = 0, y = 0; y < H; i++, y += 46) { g.fillStyle = i % 2 ? '#321a13' : '#2c1610'; g.fillRect(0, y, w, 46); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, y, w, 1.5); g.strokeStyle = 'rgba(255,190,120,.045)'; g.lineWidth = 1; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(0, y + 10 + k * 12); g.bezierCurveTo(w * 0.3, y + 4 + k * 13, w * 0.6, y + 18 + k * 9, w, y + 9 + k * 12); g.stroke(); } }
+    g.fillStyle = rad(g, L.x, L.y, Math.max(w, H) * 0.62, [[0, 'rgba(255,186,96,.42)'], [0.45, 'rgba(190,92,40,.16)'], [1, 'rgba(12,4,3,.72)']]); g.fillRect(0, 0, w, H);
+  }
+  function P(i, k) { const a = i * TAU / 6, R = L.A / C30 * (k || 1); return [L.x + Math.cos(a) * R, L.y + Math.sin(a) * R]; }
+  function tri(g, a, b, p, fill, lw) { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(p[0], p[1]); g.closePath(); g.fillStyle = fill; g.fill(); if (lw) { g.lineWidth = lw; g.strokeStyle = '#e0ab46'; g.lineJoin = 'round'; g.stroke(); } }
+  function petals(g, k) {   // tampa em seis pétalas: k 0 fechada → 1 aberta para fora
+    const th = k * Math.PI * 0.62, co = Math.cos(th), f = shade(true), q = shade(false);
+    for (let i = 0; i < 6; i++) {
+      const a = P(i), b = P(i + 1), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], p = [m[0] + (L.x - m[0]) * co, m[1] + (L.y - m[1]) * co], out = co < 0;
+      tri(g, a, b, p, out ? lin(g, m[0], m[1], p[0], p[1], [[0, q[1]], [1, q[0]]]) : lin(g, m[0], m[1], p[0], p[1], [[0, f[2]], [1, f[i % 2 ? 0 : 1]]]), 2);
+      const s = function (z) { return [m[0] + (z[0] - m[0]) * 0.68 + (p[0] - m[0]) * 0.12, m[1] + (z[1] - m[1]) * 0.68 + (p[1] - m[1]) * 0.12]; }, u = s(a), v = s(b), t = [m[0] + (p[0] - m[0]) * 0.78, m[1] + (p[1] - m[1]) * 0.78]; g.beginPath(); g.moveTo(u[0], u[1]); g.lineTo(v[0], v[1]); g.lineTo(t[0], t[1]); g.closePath(); g.lineWidth = 1; g.strokeStyle = 'rgba(255,214,130,.5)'; g.stroke();
+    }
+    if (k < 0.12) { const R = L.A * 0.24; g.save(); g.globalAlpha = 1 - k / 0.12; hex(g, L.x, L.y, R, true); g.fillStyle = '#5a1716'; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#f2c94c'; g.stroke(); g.beginPath(); g.arc(L.x, L.y + R * 0.18, R * 0.42, 0, TAU); g.lineWidth = R * 0.13; g.strokeStyle = '#f2c94c'; g.stroke(); g.beginPath(); g.moveTo(L.x, L.y - R * 0.72); g.lineTo(L.x + R * 0.26, L.y - R * 0.42); g.lineTo(L.x, L.y - R * 0.12); g.lineTo(L.x - R * 0.26, L.y - R * 0.42); g.closePath(); g.fillStyle = '#ff5f8f'; g.fill(); g.restore(); }
+  }
+  function tray(g) {   // corpo da caixa hexagonal
+    const f = shade(false); g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 26 * L.d; g.shadowOffsetY = 10 * L.d; hex(g, L.x, L.y, L.A / C30, true); g.fillStyle = f[1]; g.fill(); g.restore();
+    hex(g, L.x, L.y, L.A / C30 * 0.985, true); g.fillStyle = rad(g, L.x, L.y, L.A * 1.15, [[0, '#4d1614'], [1, '#2a0b0a']]); g.fill(); g.lineWidth = 3; g.strokeStyle = '#e0ab46'; g.stroke();
+  }
+  function cabinet(g, k) {   // armário da caixa do Brasil: duas portas que se abrem
+    const bw = L.bw, bh = L.bh, x = L.x - bw / 2, y = L.y - bh / 2;
+    g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 26 * L.d; g.shadowOffsetY = 12 * L.d; box(g, x - 8, y - 6, bw + 16, bh + 18, 12); g.fillStyle = '#0f3d21'; g.fill(); g.restore();
+    [[x + 6, y + bh + 8], [x + bw - 34, y + bh + 8]].forEach(function (q) { box(g, q[0], q[1], 28, 13, 5); g.fillStyle = '#b98528'; g.fill(); });
+    g.beginPath(); g.moveTo(x - 14, y - 4); g.quadraticCurveTo(L.x, y - bh * 0.2, x + bw + 14, y - 4); g.closePath(); g.fillStyle = lin(g, 0, y - bh * 0.12, 0, y, [[0, '#2f9a57'], [1, '#165a30']]); g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#e0ab46'; g.stroke();
+    box(g, x, y, bw, bh, 8); g.fillStyle = '#0a2113'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#e0ab46'; g.stroke();
+    return function doors() {
+      const th = k * Math.PI * 0.64, co = Math.cos(th), hw = bw / 2;
+      [-1, 1].forEach(function (s) {
+        const hx = L.x + s * hw, ex = hx - s * hw * co, sk = Math.sin(th) * bh * 0.07 * (co < 0 ? 0.6 : 1), inn = co < 0;
+        g.beginPath(); g.moveTo(hx, y); g.lineTo(ex, y - sk); g.lineTo(ex, y + bh + sk); g.lineTo(hx, y + bh); g.closePath(); g.fillStyle = inn ? lin(g, hx, 0, ex, 0, [[0, '#0e3a20'], [1, '#1d6638']]) : lin(g, hx, 0, ex, 0, [[0, '#1d6f3c'], [1, '#2f9a57']]); g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#e0ab46'; g.stroke();
+        const X = function (u) { return hx + (ex - hx) * u; }, Y = function (u, v) { return y - sk * u + (bh + sk * 2 * u) * v; }; g.beginPath(); g.moveTo(X(0.12), Y(0.12, 0.08)); g.lineTo(X(0.88), Y(0.88, 0.08)); g.lineTo(X(0.88), Y(0.88, 0.92)); g.lineTo(X(0.12), Y(0.12, 0.92)); g.closePath(); g.lineWidth = 1; g.strokeStyle = 'rgba(255,214,130,.55)'; g.stroke();
+        if (Math.abs(co) > 0.12) { g.lineWidth = 2; g.strokeStyle = 'rgba(155,224,120,.5)'; g.lineCap = 'round'; for (let i = 0; i < 5; i++) { const v = 0.8 - i * 0.14; g.beginPath(); g.moveTo(X(0.5), Y(0.5, v)); g.quadraticCurveTo(X(0.34), Y(0.34, v - 0.03), X(0.26), Y(0.26, v - 0.12)); g.moveTo(X(0.5), Y(0.5, v)); g.quadraticCurveTo(X(0.66), Y(0.66, v - 0.03), X(0.74), Y(0.74, v - 0.12)); g.stroke(); } g.beginPath(); g.moveTo(X(0.5), Y(0.5, 0.88)); g.lineTo(X(0.5), Y(0.5, 0.14)); g.stroke(); }
+      });
+      if (k < 0.1) { const R = bh * 0.19; g.save(); g.globalAlpha = 1 - k / 0.1; g.beginPath(); g.moveTo(L.x - R * 1.55, L.y); g.lineTo(L.x, L.y - R * 1.12); g.lineTo(L.x + R * 1.55, L.y); g.lineTo(L.x, L.y + R * 1.12); g.closePath(); g.fillStyle = '#f2c94c'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#8a5a18'; g.stroke(); g.beginPath(); g.arc(L.x, L.y, R * 0.6, 0, TAU); g.fillStyle = '#2449a3'; g.fill(); const e = AT.entry('br2'); AT.draw(g, { kind: e.kind, c1: '#f6e7c4', c2: '#ffffff' }, L.x, L.y, 0, R * 0.6 / 24, 1); g.restore(); }
+    };
+  }
+  function full(g) {   // caixa aberta e parada (guardada em imagem)
+    table(g);
+    if (br()) { const doors = cabinet(g, 1); L.cells.forEach(function (d) { drawer(g, d, d.id); }); doors(); }
+    else { petals(g, 1); tray(g); L.cells.forEach(function (d) { drawer(g, d, d.id); }); }
+  }
+  function spark(x, y, n, v, col) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = v * (0.3 + Math.random() * 0.7); sparks.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - v * 0.15, t: 0, d: 0.6 + Math.random() * 0.8, r: 1.6 + Math.random() * 2.6, c: Math.random() < 0.35 ? '#ffffff' : col }); } }
+  function star(g, x, y, r, col, al) { g.globalAlpha = al; g.fillStyle = col; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * TAU / 8, q = i % 2 ? r * 0.32 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fill(); g.globalAlpha = 1; }
+  function opening(g) {
+    const k = T / OPEN, a = ease((k - 0.42) / 0.4), leak = ease((k - 0.14) / 0.26), inn = back(k / 0.16), sh = k > 0.16 && k < 0.42 ? Math.sin(T * 62) * 2.2 * leak : 0;
+    table(g); g.save(); g.translate(L.x + sh, L.y); g.scale(0.7 + 0.3 * inn, 0.7 + 0.3 * inn); g.translate(-L.x, -L.y); g.globalAlpha = cl(k / 0.08);
+    const put = function () { L.cells.forEach(function (d, i) { const q = back((k - 0.55 - i * (br() ? 0.05 : 0.011)) / 0.24); if (q <= 0.02) return; g.save(); g.translate(d.x, d.y); g.scale(q, q); g.translate(-d.x, -d.y); drawer(g, d, d.id); g.restore(); }); };
+    const R = br() ? L.bw * 0.5 : L.A;
+    const light = function () { const al = a * (1 - ease((k - 0.72) / 0.28)); if (al > 0.01) { g.fillStyle = rad(g, L.x, L.y, R * 1.15, [[0, 'rgba(255,250,224,' + al + ')'], [0.55, 'rgba(255,214,120,' + al * 0.7 + ')'], [1, 'rgba(255,190,90,0)']]); g.fillRect(L.x - R * 1.2, L.y - R * 1.2, R * 2.4, R * 2.4); } };
+    if (br()) { const doors = cabinet(g, a); if (a > 0) { put(); light(); } doors(); }
+    else if (Math.cos(a * Math.PI * 0.62) > 0) { tray(g); if (a > 0) { put(); light(); } petals(g, a); }
+    else { petals(g, a); tray(g); put(); light(); }
+    if (leak > 0 && a < 1) {   // luz escapando pelas frestas
+      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = leak * (1 - a); g.strokeStyle = '#ffe7a3'; g.shadowColor = '#ffcf6b'; g.shadowBlur = 18 * L.d; g.lineWidth = 2 + leak * 2.5;
+      if (br()) { g.beginPath(); g.moveTo(L.x, L.y - L.bh / 2); g.lineTo(L.x, L.y + L.bh / 2); g.stroke(); } else for (let i = 0; i < 6; i++) { const p = P(i); g.beginPath(); g.moveTo(L.x, L.y); g.lineTo(p[0], p[1]); g.stroke(); } g.restore();
+    }
+    g.restore();
+  }
+  function rays(g, x, y, R, col, al) { g.save(); g.globalCompositeOperation = 'lighter'; g.translate(x, y); g.rotate(T * 0.12); for (let i = 0; i < 12; i++) { g.rotate(TAU / 12); g.fillStyle = lin(g, 0, 0, R, 0, [[0, G.Jewels.rgba(col, 0.3 * al)], [1, G.Jewels.rgba(col, 0)]]); g.beginPath(); g.moveTo(0, 0); g.lineTo(R, -R * (i % 2 ? 0.05 : 0.1)); g.lineTo(R, R * (i % 2 ? 0.05 : 0.1)); g.closePath(); g.fill(); } g.restore(); }
+  function jewelImg(id) {   // joia sem o selo do animal (aqui ele aparece inteiro ao lado)
+    if (L.jid === id) return L.jimg; const b = AT.badge; AT.badge = function () {}; try { L.jimg = G.Jewels.iconCanvas(id, 200); } finally { AT.badge = b; } L.jid = id; return L.jimg;
+  }
+  function reveal(g) {   // a gaveta desliza, a joia sobe e o espírito do animal dá voltas nela
+    const id = sel, n = info(id), st = stat(id), here = st !== 'no', k0 = ease(rt / 0.35), pull = ease((rt - 0.15) / 0.5), rise = back((rt - 0.55) / 0.65), f = shade(true);
+    const u = Math.min(L.st.h / 390, L.st.w / 390, 1.25), x = L.x, by = L.y + (L.land ? 92 : 78) * u;
+    g.save(); g.globalAlpha = 1 - k0 * 0.86; const d = L.cells.filter(function (q) { return q.id === id; })[0], z = 1 + k0 * 0.5; g.translate(d.x, d.y); g.scale(z, z); g.translate(-d.x, -d.y); g.drawImage(cache, 0, 0, L.w, L.H); g.restore();
+    g.fillStyle = 'rgba(20,7,5,' + 0.55 * k0 + ')'; g.fillRect(0, 0, L.w, L.H);
+    if (here) rays(g, x, by - 118 * u, 230 * u, n.col, cl((rt - 0.5) / 0.6));
+    g.save(); g.globalAlpha = k0; g.translate(x, by); g.scale(u, u);
+    /* vão da caixa atrás e corpo da gaveta (vista de cima, em perspectiva) */
+    const s = pull * 46, bk = -34 - (1 - pull) * 8; g.beginPath(); g.ellipse(0, 78 + s * 0.4, 128, 15, 0, 0, TAU); g.fillStyle = 'rgba(0,0,0,.45)'; g.fill();
+    g.beginPath(); g.moveTo(-88, bk); g.lineTo(88, bk); g.lineTo(108, 8 + s * 0.4); g.lineTo(-108, 8 + s * 0.4); g.closePath(); g.fillStyle = shade(false)[0]; g.fill(); g.lineWidth = 3; g.strokeStyle = '#d49a34'; g.stroke();
+    g.beginPath(); g.moveTo(-80, bk + 5); g.lineTo(80, bk + 5); g.lineTo(98, 4 + s * 0.4); g.lineTo(-98, 4 + s * 0.4); g.closePath(); g.fillStyle = '#1a0807'; g.fill();
+    g.beginPath(); g.ellipse(0, -10 + s * 0.2, 74, 15 + s * 0.08, 0, 0, TAU); g.fillStyle = here ? n.col : '#4a3a33'; g.globalAlpha = k0 * 0.55; g.fill(); g.globalAlpha = k0; g.beginPath(); g.ellipse(0, -12 + s * 0.2, 40, 7, 0, 0, TAU); g.fillStyle = 'rgba(0,0,0,.4)'; g.fill();
+    const fy = 8 + s * 0.4; box(g, -114, fy, 228, 66, 9); g.fillStyle = lin(g, 0, fy, 0, fy + 66, [[0, f[0]], [0.6, f[1]], [1, f[2]]]); g.fill(); g.lineWidth = 3.5; g.strokeStyle = lin(g, 0, fy, 0, fy + 66, [[0, '#ffe9a6'], [0.5, '#d49a34'], [1, '#8a5a18']]); g.stroke(); box(g, -104, fy + 9, 208, 48, 5); g.lineWidth = 1.2; g.strokeStyle = 'rgba(255,214,130,.45)'; g.stroke();
+    relief(g, id, -66, fy + 33, 1.05, true); relief(g, id, 66, fy + 33, 1.05, true); knob(g, 0, fy + 33, 9, n.col); g.restore();
+    /* joia */
+    let jx = x, jy = by - (18 + 104 * rise) * u + Math.sin(T * 2) * 4 * u, sz = (70 + 70 * rise) * u, al = cl((rt - 0.5) / 0.25);
+    if (act) { const q = ease(act.t / 0.55); if (act.k === 'take') { jx += (L.w * (L.land ? 0.78 : 0.5) - jx) * q; jy += ((L.land ? L.H * 0.42 : L.H * 0.72) - jy) * q - Math.sin(q * Math.PI) * 50 * u; sz *= 1 - 0.65 * q; } else { jy += (by - 14 * u - jy) * q; sz *= 1 - 0.6 * q; } al *= 1 - ease((act.t - 0.42) / 0.16); if (Math.random() < 0.6) spark(jx, jy, 1, 60, n.col); }
+    if (here && al > 0) {
+      g.save(); g.globalAlpha = al; g.fillStyle = rad(g, jx, jy, sz * 0.8, [[0, G.Jewels.rgba(n.col, 0.55)], [0.5, G.Jewels.rgba(n.col, 0.18)], [1, G.Jewels.rgba(n.col, 0)]]); g.fillRect(jx - sz, jy - sz, sz * 2, sz * 2); if (st === 'me' && !act) g.globalAlpha = al * 0.95; g.drawImage(jewelImg(id), jx - sz / 2, jy - sz / 2, sz, sz); g.restore();
+    }
+    /* espírito do animal */
+    const e = AT.entry(id), ak = cl((rt - 0.8) / 0.5) * (act ? 1 - ease(act.t / 0.4) : 1);
+    if (e && ak > 0) { const w = T * 1.15, R = 104 * u, ax = x + Math.cos(w) * R, ay = by - 120 * u + Math.sin(w) * 46 * u + Math.sin(w * 2.3) * 7 * u, gr = !here; g.save(); if (gr) g.filter = 'grayscale(1)'; if (Math.sin(w) < 0) g.globalAlpha = 0.72; AT.draw(g, e, ax, ay, Math.sin(w) > 0 ? Math.PI : 0, (Math.sin(w) > 0 ? 1.75 : 1.4) * u, ak * (gr ? 0.6 : 1)); g.restore(); if (here && Math.random() < 0.25) sparks.push({ x: ax, y: ay, vx: 0, vy: 12, t: 0, d: 0.7, r: 2.2, c: e.c1 }); }
+  }
+  function loop(ts) {
+    if (!opened) return; const dt = Math.min(0.05, (ts - last) / 1000 || 0.016); last = ts; raf = requestAnimationFrame(loop); if (!measure()) return;
+    const was = T; T += dt; const g = c; g.setTransform(L.d, 0, 0, L.d, 0, 0); g.globalAlpha = 1;
+    if (T < OPEN) { if (was < OPEN * 0.46 && T >= OPEN * 0.46) spark(L.x, L.y, 46, 330, br() ? '#a7f3a0' : '#ffd86b'); opening(g); }
+    else {
+      if (was < OPEN) { el.classList.add('ready'); }
+      if (!cache) { cache = document.createElement('canvas'); cache.width = cv.width; cache.height = cv.height; const q = cache.getContext('2d'); q.setTransform(L.d, 0, 0, L.d, 0, 0); full(q); }
+      if (sel !== null) { rt += dt; if (act) { act.t += dt; if (act.t > 0.62) { const a = act; act = null; a.fn(); if (sel !== null) reveal(g); else g.drawImage(cache || cv, 0, 0, L.w, L.H); } else reveal(g); } else { if (rt - dt < 0.55 && rt >= 0.55 && stat(sel) !== 'no') spark(L.x, L.y + 20, 22, 190, info(sel).col); reveal(g); } }
+      else { g.drawImage(cache, 0, 0, L.w, L.H); const i = Math.floor(T * 1.1) % L.cells.length, d = L.cells[(i * 7) % L.cells.length], q = (T * 1.1) % 1; if (stat(d.id) === 'in') star(g, d.x + d.r * 0.42, d.y - d.r * 0.42, 9 * Math.sin(q * Math.PI), '#fff6d0', 0.9); if (pop && T - pop.t < 0.5) { const pd = L.cells.filter(function (z) { return z.id === pop.id; })[0]; if (pd) { const z = (T - pop.t) / 0.5; hex(g, pd.x, pd.y, pd.r * (1 + z * 0.5), false); g.lineWidth = 3; g.strokeStyle = 'rgba(255,236,170,' + (1 - z) + ')'; g.stroke(); } } }
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.t += dt; if (p.t > p.d) { sparks.splice(i, 1); continue; } p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - dt * 1.6; p.vy = p.vy * (1 - dt * 1.6) + 60 * dt; star(g, p.x, p.y, p.r * (1 - p.t / p.d) * 1.6 + 0.4, p.c, 1 - p.t / p.d); } g.globalAlpha = 1;
+  }
+
+  /* ---------- ações ---------- */
+  function pick(id) { if (T < OPEN || act) return; sel = id; rt = 0; msg = ''; el.classList.add('show'); renderCard(); }
+  function backToBox() { if (act) return; const id = sel; sel = null; msg = ''; el.classList.remove('show'); pop = { id: id, t: T }; refresh(); }
+  let sigWas = '';
+  function sig() { return ids().map(stat).join('') + '|' + G.Jewels.carried().concat(G.JewelsBR.carried()).join() + '|' + G.Jewels.cap(); }
+  function refresh() { sigWas = sig(); cache = null; if (L) placeButtons(); renderSide(); if (sel !== null) renderCard(); }
+  function takeIt() {
+    if (act) return; const id = sel, r = br() ? G.JewelsBR.take(id) : G.Jewels.take(id), n = info(id);
+    if (r.ok) { msg = ''; act = { k: 'take', t: 0, fn: function () { backToBox(); } }; el.classList.add('acting'); G.Dom.toast('💎 ' + n.name + ' agora está com você (' + n.power + ').', 2600); setTimeout(function () { el.classList.remove('acting'); }, 640); return; }
+    if (r.reason === 'full') msg = 'full'; else if (r.reason === 'locked' || r.reason === 'stolen') msg = why(id); else if (r.reason === 'campaign') msg = G.Arc && G.Arc.takeBlocked && G.Arc.takeBlocked() ? 'Durante uma batalha não dá para trocar de joias.' : 'Fale com o Guardião primeiro: ele vai entregar a sua primeira joia.';
+    renderCard();
+  }
+  function giveBack(id) { const b = typeof id === 'string'; if (b ? !G.JewelsBR.give(id) : !G.Jewels.give(id)) return false; const n = info(id); G.Dom.toast('↩️ ' + n.name + ' voltou para a caixa.', 2400); return true; }
+  function returnIt() { if (act) return; const id = sel; if (!giveBack(id)) return; el.classList.add('acting'); act = { k: 'give', t: 0, fn: function () { backToBox(); } }; setTimeout(function () { el.classList.remove('acting'); }, 640); }
+
+  /* ---------- painel ---------- */
+  function slots(compact) {
+    const all = G.Jewels.carried().concat(G.JewelsBR.carried()), cap = G.Jewels.cap(), total = Math.max(cap, G.Phases && G.Phases.on() ? 4 : cap), out = [];
+    for (let i = 0; i < total; i++) {
+      const id = all[i]; if (id === undefined) { if (!compact) out.push(h('div', { class: 'bx-slot off', text: i >= cap ? '🔒 Bloqueada' : 'Vaga livre' })); continue; }
+      const n = info(id), must = typeof id === 'number' && G.Phases && G.Phases.isMandatory(id);
+      out.push(h('div', { class: 'bx-slot' }, [G.Jewels.iconCanvas(id, compact ? 34 : 42), h('div', {}, [h('b', { text: n.power }), must ? h('small', { text: 'Obrigatória' }) : h('button', { type: 'button', text: 'Devolver', onclick: function (e) { e.stopPropagation(); if (giveBack(id)) { msg = ''; refresh(); } } })])]));
+    }
+    return h('div', { class: 'bx-slots' + (compact ? ' mini' : '') }, out);
+  }
+  function renderSide() {
+    const stolen = br() && ids().every(function (id) { return stat(id) === 'no'; });
+    side.replaceChildren(h('h2', { text: br() ? 'Caixa do Brasil' : 'Caixa das Joias' }), h('p', { class: 'bx-lead', text: stolen ? 'As três joias já tinham sido roubadas antes do começo da campanha. O Guardião sabe quais poderes elas guardam: toque em uma gaveta para conhecer.' : 'Toque em uma gaveta para ver a joia que ela guarda.' }), h('h3', { text: 'Com você: ' + used() + ' de ' + G.Jewels.cap() }), slots(false));
+  }
+  function renderCard() {
+    const id = sel, n = info(id), st = stat(id); card.style.setProperty('--j', n.col); const kids = [h('small', { class: 'bx-dr', text: n.drawer + ' · ' + n.kindOf }), h('h2', { text: n.name }), h('div', { class: 'bx-tags' }, [h('span', {}, [h('i', { text: 'Animal' }), h('b', { text: animal(id) })]), h('span', {}, [h('i', { text: 'Poder' }), h('b', { text: n.power })]), n.place ? h('span', {}, [h('i', { text: 'No corpo' }), h('b', { text: n.place.replace(/ \(.*/, '') })]) : null].filter(Boolean)), msg === 'full' ? null : h('p', { class: 'bx-desc', text: n.desc })].filter(Boolean);
+    if (st === 'no') kids.push(h('p', { class: 'bx-warn', text: why(id) })); else if (st === 'me') kids.push(h('p', { class: 'bx-ok', text: 'Esta joia já está com você' + (G.Jewels.isActive(id) ? ', e está ativada.' : '.') }));
+    if (msg === 'full') kids.push(h('div', { class: 'bx-warn', role: 'alert' }, [h('p', { text: 'Você já está com ' + G.Jewels.cap() + (G.Jewels.cap() > 1 ? ' joias' : ' joia') + ', o limite' + (G.Phases && G.Phases.on() ? ' desta fase' : '') + '. Devolva uma para levar esta.' }), slots(true)])); else if (msg) kids.push(h('p', { class: 'bx-warn', role: 'alert', text: msg }));
+    const b = []; if (st === 'in') b.push(h('button', { type: 'button', class: 'bx-go', text: 'Levar esta joia', onclick: takeIt })); if (st === 'me') b.push(h('button', { type: 'button', class: 'bx-go', text: 'Devolver à gaveta', onclick: returnIt })); b.push(h('button', { type: 'button', class: 'bx-alt', text: 'Escolher outra', onclick: backToBox }));
+    card.replaceChildren(h('div', { class: 'bx-scroll' }, kids), h('div', { class: 'bx-btns' }, b));
+  }
+  function init() {
+    el = document.getElementById('menu-box'); cv = h('canvas'); c = cv.getContext('2d'); cells = h('div', { class: 'bx-cells' }); side = h('div', { class: 'bx-side' }); card = h('div', { class: 'bx-card' });
+    el.append(cv, cells, side, card, h('button', { type: 'button', class: 'bx-x', 'aria-label': 'Fechar a caixa', html: I.close, onclick: function (e) { e.stopPropagation(); G.UI.closeMenu(); } }));
+    el.addEventListener('click', function () { if (T > 0.25 && T < OPEN) { T = OPEN - 0.0001; sparks.length = 0; } });
+    G.Events.on('jewels:changed', function () { if (opened && !act && sig() !== sigWas) refresh(); });   // só redesenha se algo mudou mesmo (senão um toque em andamento se perderia)
+    G.Events.on('key:down', function (e) { if (opened && e.code === 'Escape' && sel !== null) backToBox(); });
+  }
+  function mod(k) {
+    return {
+      onOpen: function () { opened = true; kind = k; sel = null; act = null; msg = ''; pop = null; sparks.length = 0; L = null; cache = null; cells.replaceChildren(); el.classList.remove('ready', 'show', 'acting'); el.classList.toggle('br', k === 'br'); el.setAttribute('aria-label', k === 'br' ? 'Caixa do Brasil' : 'Caixa das Joias'); T = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? OPEN - 0.0001 : 0; renderSide(); sigWas = sig(); cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(loop); },
+      onClose: function () { opened = false; cancelAnimationFrame(raf); L = null; cache = null; }
+    };
+  }
+  init();
+  G.BoxUI = { main: mod('main'), br: mod('br'), pick: pick, state: function () { return { t: T, sel: sel, act: !!act }; } };
 })(window.Game = window.Game || {});
 </script>
 </body>
