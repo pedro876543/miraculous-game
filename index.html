@@ -839,6 +839,28 @@ body.ad-aiming #game { cursor: crosshair; }
 .cb-btn span { font-size: 20px; line-height: 1; } .cb-btn small { font-size: 8.5px; font-weight: 800; margin-top: 2px; }
 .cb-btn.atk { width: 62px; height: 62px; border-color: #fb7185; background: radial-gradient(circle at 50% 35%, rgba(244, 63, 94, 0.55), rgba(30, 23, 56, 0.92)); }
 .cb-btn.dge.cool { opacity: 0.45; }
+/* ---------- Batalha por escolhas ---------- */
+#turn-battle { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; background: #17112b; color: #fff; font: inherit; -webkit-user-select: none; user-select: none; touch-action: manipulation; animation: fadeIn 0.35s ease-out; }
+body.tb-on #toast { opacity: 0 !important; }
+.tb-scene { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; } .tb-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tb-top { position: absolute; left: calc(12px + var(--safe-l)); right: calc(12px + var(--safe-r)); top: calc(10px + env(safe-area-inset-top, 0px)); display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.tb-hp { width: min(300px, 38%); padding: 7px 10px 9px; border-radius: 12px; background: rgba(20, 14, 38, 0.86); }
+.tb-hp .nm { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; } .tb-hp .nm b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tb-hp .nm span { font-variant-numeric: tabular-nums; font-weight: 700; color: #ddd6fe; }
+.tb-hp .br { position: relative; height: 10px; margin-top: 5px; border-radius: 9px; overflow: hidden; background: rgba(255, 255, 255, 0.14); } .tb-hp .br i, .tb-hp .br em { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 9px; } .tb-hp .br em { background: #fff; opacity: 0.55; } .tb-hp .br i { background: #4ade80; }
+.tb-mini { display: flex; flex-wrap: wrap; gap: 3px 8px; margin-top: 5px; font-size: 11px; font-weight: 700; color: #ddd6fe; } .tb-mini[hidden] { display: none; } .tb-mini .out { opacity: 0.5; text-decoration: line-through; }
+.tb-run { padding: 7px 11px; border-radius: 99px; font: inherit; font-size: 11.5px; font-weight: 700; color: #fff; background: rgba(20, 14, 38, 0.8); border: 1px solid rgba(255, 255, 255, 0.35); }
+.tb-tag { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 6px 16px; border-radius: 99px; font-weight: 800; font-size: 15px; white-space: nowrap; } .tb-tag[hidden] { display: none; } .tb-tag.q0 { background: #9f1239; } .tb-tag.q1 { background: #1d4ed8; } .tb-tag.q2 { background: #fde047; color: #3b2a02; }
+.tb-panel { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 12px calc(12px + var(--safe-r)) calc(12px + var(--safe-b)) calc(12px + var(--safe-l)); background: #17112b; }
+.tb-say { min-height: 92px; } .tb-who { font-size: 13px; color: #fde68a; } .tb-text { margin: 3px 0 0; font-size: 15.5px; line-height: 1.35; }
+.tb-time { display: flex; align-items: center; gap: 8px; margin-top: 7px; } .tb-time.hide { visibility: hidden; } .tb-time .br { flex: 1; height: 7px; border-radius: 9px; overflow: hidden; background: rgba(255, 255, 255, 0.14); } .tb-time i { display: block; height: 100%; background: #c4b5fd; } .tb-time b { min-width: 22px; text-align: right; font-size: 15px; font-variant-numeric: tabular-nums; } .tb-time.low i { background: #fb7185; } .tb-time.low b { color: #fda4af; }
+.tb-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; height: 172px; overflow-y: auto; }
+.tb-opt { display: flex; align-items: center; gap: 9px; min-height: 80px; padding: 8px 10px; border-radius: 14px; text-align: left; font: inherit; color: #fff; background: #2b2147; border: 2px solid #5b4a8c; } .tb-opt:active { transform: scale(0.97); } .tb-opt:disabled { opacity: 0.45; }
+.tb-opt .ic { flex: none; width: 30px; font-size: 24px; text-align: center; } .tb-opt .ic canvas { display: block; } .tb-opt b { display: block; font-size: 15px; } .tb-opt small { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.25; color: #ddd6fe; }
+.tb-opt.a { border-color: #fb7185; } .tb-opt.b { border-color: #60a5fa; } .tb-opt.c { border-color: #fde047; } .tb-opt.d { border-color: #5eead4; } .tb-opt.pw { min-height: 60px; }
+.tb-opts.one { align-content: stretch; } .tb-run { white-space: nowrap; } .tb-run[hidden] { display: none; }
+.tb-go { grid-column: 1 / -1; height: 100%; min-height: 60px; border-radius: 14px; font: inherit; color: #2a1c08; background: #fde68a; border: 0; } .tb-go.dim { color: #ddd6fe; background: transparent; border: 2px dashed #5b4a8c; }
+@media (orientation: landscape) and (max-height: 560px) { .tb-panel { flex-direction: row; padding-top: 9px; } .tb-say { flex: 0 0 40%; min-height: 0; } .tb-text { font-size: 14px; } .tb-opts { flex: 1; height: 132px; gap: 7px; } .tb-opt { min-height: 62px; padding: 5px 9px; } .tb-opt small { font-size: 11px; } .tb-hp { padding: 5px 9px 7px; } }
+
 /* ---------- Memória Apagada (Parte 5) ---------- */
 #me-throw { position: fixed; left: 50%; bottom: calc(150px + var(--safe-b)); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 99px; font-size: 14px; color: #fff; background: linear-gradient(135deg, #0b0612, #4c1d95); border: 1.5px solid rgba(167, 139, 250, 0.6); box-shadow: 0 0 18px rgba(0, 0, 0, 0.6); z-index: 6; pointer-events: auto; }
 #me-throw[hidden] { display: none; }
@@ -15806,6 +15828,701 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
 })(window.Game = window.Game || {});
 </script>
   <script>
+/* BATALHA POR ESCOLHAS (reestruturação do modo Batalha · Etapas 1 a 3) — só existe no Batalha; o Roleplay não usa nada daqui.
+   Ao chegar ao local da fase, G.Arc abre esta tela: a jogadora de um lado, o adversário do outro, os dois com barra de vida.
+   Cada turno: o adversário ANUNCIA um golpe → a jogadora tem 15 s para escolher Soco, Poder, Talismã ou Esquiva → a cena
+   acontece e o texto mostra o resultado. Cada golpe tem respostas ótimas (2), médias (1) e ruins (0).
+   - Prender o adversário tira só UMA vez dele (depois ele fica alguns turnos imune).
+   - Repetir o mesmo poder em seguida o enfraquece; esquivar sem parar fica previsível.
+   - Com metade da vida o adversário muda de estratégia (golpes com s2: true).
+   - Tempo esgotado = nenhuma reação.
+   Derrota: ninguém morre. O adversário foge; se houver joia extra, leva uma (a Criação nunca). Ela volta quando a
+   jogadora vencer uma próxima batalha (S.battle.turns.loot).
+   CH = quem luta (golpes, falas) · FIGHT[n] = a luta da fase n (quem participa, vida, força, talismã, golpe combinado).
+   Vários adversários: eles se revezam; o seu golpe acerta quem está agindo. Quem cai sai da luta e você recupera um pouco.
+   A fase 13 continua sendo só assistir. Etapa 3: Margot (impostora, máscaras e Borboleta Escura) e aliados em luta. */
+(function (G) {
+  'use strict';
+  const S = G.State, TAU = Math.PI * 2, TIME = 15, HP = 100, h = G.Dom.h;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick(L) { return L[Math.floor(Math.random() * L.length)]; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function on() { return !!(G.Mode && G.Mode.is('batalha') && S.battle); }
+
+  /* ---------- poderes na batalha ----------
+     tag: atk (ataque) · shield (defesa) · trap (prende) · trick (engana) · heal (recupera). max = usos por batalha. */
+  const POW = {
+    1: { name: 'Restauração', tag: 'heal', heal: 35, max: 1, col: '#ff7ab6', tip: 'Recupera bastante vida. Só uma vez por batalha.', t: 'Você lança a energia da Criação para o alto e ela cai sobre você como luz.' },
+    2: { tag: 'atk', dmg: 22, col: '#6b21a8', tip: 'Um disparo muito forte.', t: 'Você junta energia escura na mão e dispara!' },
+    3: { tag: 'trick', dmg: 8, col: '#f97316', tip: 'Uma cópia sua recebe o golpe.', t: 'Uma cópia sua, feita de ilusão, toma o seu lugar.' },
+    4: { tag: 'shield', dmg: 6, col: '#22d3ee', tip: 'Um escudo na sua frente.', t: 'Um escudo de energia se ergue na sua frente.' },
+    5: { tag: 'trap', dmg: 8, col: '#fde047', tip: 'A Ferroada pode paralisar.', t: 'Você lança a Ferroada!' },
+    6: { tag: 'shield', dmg: 10, col: '#3b82f6', tip: 'Um Guardião entra na frente e revida.', t: 'Uma Sentimoção Guardiã aparece e entra na sua frente.' },
+    7: { tag: 'shield', dmg: 5, col: '#1d4ed8', tip: 'Repele o próximo golpe.', t: 'O contorno azul da Determinação envolve você.' },
+    8: { tag: 'atk', dmg: 17, col: '#94a3b8', tip: 'Várias de você atacam juntas.', t: 'Você se multiplica e ataca por todos os lados!' },
+    9: { tag: 'atk', dmg: 20, col: '#38bdf8', tip: 'Dragão elemental.', t: 'O dragão de raio atravessa o campo!' },
+    10: { tag: 'atk', dmg: 15, col: '#a855f7', tip: 'Alguém transformado ajuda você.', t: 'Sua borboleta chama alguém para lutar ao seu lado!' },
+    11: { tag: 'trap', dmg: 5, col: '#f472b6', tip: 'Um presente que faz sonhar.', t: 'Você entrega um presente mágico no meio da luta.' },
+    12: { tag: 'heal', heal: 20, max: 2, col: '#60a5fa', tip: 'Volta de um instante mais calmo. 2 usos.', t: 'Você passa pela Toca e volta com o fôlego de antes.' },
+    13: { tag: 'trap', dmg: 9, col: '#fb7185', tip: 'O violão faz dançar.', t: 'Gênesis: surge um violão, e a música começa!' },
+    14: { tag: 'heal', heal: 18, max: 2, col: '#14b8a6', tip: 'Desfaz parte do dano. 2 usos.', t: 'Você volta ao momento que tinha registrado.' },
+    15: { tag: 'atk', dmg: 24, col: '#a3e635', tip: 'Um único golpe, com toda a força.', t: 'Você concentra tudo no punho e solta a Exaltação!' },
+    16: { tag: 'trap', dmg: 13, col: '#2563eb', tip: 'A esfera azul agarra e derruba.', t: 'A esfera azul da Adoração voa até o alvo.' },
+    17: { tag: 'trick', dmg: 12, col: '#818cf8', tip: 'Some e aparece do outro lado.', t: 'Você entra num portal e aparece do outro lado!' },
+    18: { tag: 'trick', dmg: 12, col: '#facc15', tip: 'Bagunça o golpe do adversário.', t: 'Você joga um pato de borracha, e o poder do adversário fica todo bagunçado.' },
+    19: { tag: 'trick', dmg: 10, col: '#fb923c', tip: 'Supervelocidade por um instante.', t: 'Pretensão: supervelocidade!' },
+    br1: { tag: 'atk', dmg: 20, col: '#ec4899', tip: 'Uma investida em linha reta.', t: 'Você dispara numa Investida!' },
+    br2: { tag: 'trap', dmg: 11, col: '#d97706', tip: 'Domina por um instante.', t: 'Sua rajada âmbar tenta dominar o adversário.' },
+    br3: { tag: 'atk', dmg: 16, col: '#22c55e', tip: 'Um jato d\'água forte.', t: 'Um jato d\'água sai das suas mãos!' }
+  };
+  /* frases genéricas dos poderes, por tipo e qualidade (0 ruim · 1 médio · 2 ótimo) */
+  const SAY = {
+    atk: ['Mas o golpe chega primeiro e estraga a sua mira.', 'Acertou! Só que o golpe também pega em você de raspão.', 'Em cheio! O golpe do adversário nem chega a sair.'],
+    shield: ['A defesa não serve para isso, e você fica sem reação.', 'A defesa segura quase tudo.', 'O golpe bate na defesa e volta!'],
+    trap: ['Não funcionou desta vez, e o golpe acerta você.', 'Atrapalhou, mas não chegou a prender.', 'Pegou! O adversário fica sem conseguir se mexer.'],
+    trick: ['O truque não enganou ninguém, e o golpe pega em você.', 'O truque engana por pouco.', 'O golpe acerta o vazio, e você aproveita!']
+  };
+
+  /* ---------- adversários ----------
+     r: { punch, dodge, talis, atk, shield, trap, trick } — t: textos próprios de cada resposta [ruim, média, ótima] (só a que existir)
+     fx: charge (corre até você) · shots · ground · wall · aura · rest · stomp */
+  const CH = {
+    beija: { kind: 'beija', name: 'Beija-flor', col: '#db2777',
+      half: 'O Beija-flor perde a paciência: “Chega de brincar. Agora é pra valer!”',
+      win: 'O Beija-flor cai no chão, sem fôlego.', lose: 'O Beija-flor dá uma volta no ar: “Rápido demais pra você!”',
+      moves: [
+        { id: 'investida', name: 'Investida', fx: 'charge', dmg: 21, tell: ['Ele abre as asas, mira em você e se inclina para a frente.', 'As asas dele começam a zunir. Os olhos não saem de você.'],
+          r: { punch: 0, dodge: 2, talis: 2, atk: 0, shield: 2, trap: 2, trick: 2 },
+          t: { punch: ['Ele vem rápido demais! Seu soco nem encosta direito.'], dodge: [null, null, 'Você sai da linha, e ele passa direto. Ele ficou de costas!'], talis: [null, null, 'O laço se agita, abre sozinho e enrosca o Beija-flor em pleno voo!'] } },
+        { id: 'penas', name: 'Rajada de Penas', fx: 'shots', dmg: 17, tell: ['Ele se afasta e junta penas brilhantes nas duas mãos.', 'Ele voa para longe do seu alcance. As pontas das penas apontam para você.'],
+          r: { punch: 0, dodge: 2, talis: 0, atk: 2, shield: 2, trap: 1, trick: 1 },
+          t: { punch: ['Ele está longe demais para um soco, e as penas chegam primeiro.'], dodge: [null, null, 'Você rola para o lado, e as penas se cravam no chão.'], talis: ['O laço nem se mexe: ele está parado, longe. As penas acertam você.'] } },
+        { id: 'isca', name: 'Isca', fx: 'charge', dmg: 13, tell: ['Ele voa em círculos devagar, sorrindo. Parece esperar você pular.', 'Ele faz que vai atacar… e para. De novo. Está estudando a sua esquiva.'],
+          r: { punch: 2, dodge: 0, talis: 1, atk: 2, shield: 1, trap: 1, trick: 0 },
+          t: { punch: [null, null, 'Você não cai na isca e acerta um soco no meio do sorriso dele!'], dodge: ['Era isso que ele queria! Ele espera o seu pulo e acerta você no ar.'], talis: [null, 'O laço treme um pouco e só o atrapalha.'] } },
+        { id: 'folego', name: 'Recuperar o Fôlego', fx: 'rest', dmg: 0, heal: 9, tell: ['Ele pousa, com as mãos nos joelhos. Está ofegante.', 'As asas dele param. Ele respira fundo, de olhos fechados.'],
+          r: { punch: 2, dodge: 0, talis: 0, atk: 2, shield: 0, trap: 2, trick: 1 },
+          t: { punch: [null, null, 'Ele estava com a guarda aberta! Soco em cheio.'], dodge: ['Você esquiva… de nada. Ele aproveita e recupera o fôlego.'], talis: ['O laço só reage a coisas rápidas. Ele recupera o fôlego em paz.'] } },
+        { id: 'dupla', name: 'Investida Dupla', fx: 'charge', times: 2, dmg: 25, s2: true, tell: ['Ele recua bastante. As asas brilham em rosa, e ele levanta dois dedos.', 'A joia dele pisca duas vezes. Ele vem com tudo, ida e volta.'],
+          r: { punch: 1, dodge: 1, talis: 2, atk: 1, shield: 2, trap: 2, trick: 1 },
+          t: { punch: [null, 'A primeira passada pega em você, mas na volta ele encontra o seu punho!'], dodge: [null, 'Você escapa da ida, mas a volta pega de raspão.'], talis: [null, null, 'Rápido desse jeito, ele se enrola inteiro no laço!'] } }
+      ] },
+    frost: { type: 'frost', name: 'Transformação Gelada', col: '#38bdf8',
+      half: 'O frio aumenta. {a} parece não ouvir mais ninguém.',
+      win: 'O gelo racha e se desfaz. {a} volta ao normal, sem lembrar de nada.', lose: 'O ar congela em volta, e {a} some no meio da neblina branca.',
+      moves: [
+        { id: 'estacas', name: 'Estacas de Gelo', fx: 'shots', dmg: 20, tell: ['O ar estala. Pontas de gelo se formam e apontam para você.', 'Três estacas de gelo flutuam em volta de {a}, prontas para voar.'],
+          r: { punch: 0, dodge: 2, talis: 1, atk: 1, shield: 2, trap: 1, trick: 2 },
+          t: { punch: ['Você corre para socar, mas as estacas chegam antes.'], dodge: [null, null, 'Você passa entre as estacas, e elas se quebram atrás de você.'], talis: [null, 'O calor da lamparina derrete parte das estacas no ar.'] } },
+        { id: 'chao', name: 'Chão Congelado', fx: 'ground', dmg: 17, tell: ['Uma camada de gelo corre pelo chão na sua direção.', '{a} encosta a mão no asfalto, e tudo em volta fica liso e branco.'],
+          r: { punch: 1, dodge: 0, talis: 2, atk: 1, shield: 1, trap: 1, trick: 2 },
+          t: { punch: [null, 'Você firma os pés e dá um soco sem sair do lugar. O frio incomoda, mas você não cai.'], dodge: ['Você pula… e escorrega! Queda feia no gelo.'], talis: [null, null, 'A lamparina derrete o gelo sob os seus pés, e o vapor quente vai direto em {a}!'] } },
+        { id: 'muro', name: 'Muro de Gelo', fx: 'wall', dmg: 6, tell: ['{a} ergue uma parede de gelo grossa e se esconde atrás dela.', 'Blocos de gelo sobem do chão. Não dá para ver {a} direito.'],
+          r: { punch: 0, dodge: 1, talis: 2, atk: 2, shield: 1, trap: 0, trick: 2 },
+          t: { punch: ['Soco no gelo maciço. Ai! Quem se machucou foi você.'], dodge: [null, 'Você se afasta e espera. Nada acontece, mas você também não perde quase nada.'], talis: [null, null, 'A brasa atravessa o muro, que desaba em cima de {a}!'] } },
+        { id: 'abraco', name: 'Abraço Gelado', fx: 'charge', dmg: 21, tell: ['{a} abre os braços cobertos de geada e corre até você.', 'Passos pesados, braços abertos: {a} quer agarrar você.'],
+          r: { punch: 1, dodge: 2, talis: 1, atk: 2, shield: 1, trap: 2, trick: 2 },
+          t: { punch: [null, 'Seu soco acerta, mas os braços gelados ainda encostam em você.'], dodge: [null, null, 'Você se abaixa, e {a} abraça o vento.'], talis: [null, 'O calor faz {a} hesitar, e o abraço sai fraco.'] } },
+        { id: 'sopro', name: 'Sopro Congelante', fx: 'aura', dmg: 28, s2: true, tell: ['{a} enche o peito devagar. O ar em volta fica branco.', '{a} puxa o ar por muito tempo. Demora bastante para ficar pronto.'],
+          r: { punch: 2, dodge: 1, talis: 2, atk: 2, shield: 1, trap: 2, trick: 1 },
+          t: { punch: [null, null, 'Você chega antes e acerta a barriga. O sopro sai todo de uma vez, para cima!'], dodge: [null, 'O sopro é largo demais: você escapa só de uma parte.'], talis: [null, null, 'O frio bate no calor da lamparina e vira só uma brisa.'] } }
+      ] },
+    capi: { kind: 'capi', name: 'Capivara Raivosa', col: '#d97706',
+      half: 'A Capivara Raivosa bate o pé: “AGORA eu fiquei brava!”',
+      win: 'A Capivara Raivosa tomba no chão, bufando.', lose: 'A Capivara Raivosa ri: “Quem manda aqui sou eu!”',
+      moves: [
+        { id: 'dominacao', name: 'Dominação', fx: 'shots', dmg: 12, lock: true, tell: ['A pulseira âmbar brilha, e ela aponta a palma da mão para você.', 'Uma luz âmbar gira na mão dela. “Você vai fazer o que eu mandar.”'],
+          r: { punch: 0, dodge: 2, talis: 2, atk: 1, shield: 2, trap: 1, trick: 2 },
+          t: { punch: ['Você corre direto para a rajada. Sua cabeça fica pesada…'], dodge: [null, null, 'A rajada passa ao seu lado e se perde na rua.'], talis: [null, null, 'O espelho devolve a rajada! Por um instante, ela obedece a você.'] } },
+        { id: 'cabecada', name: 'Cabeçada', fx: 'charge', dmg: 25, tell: ['Ela abaixa a cabeça e raspa o pé no chão.', 'Ela bufa, abaixa os ombros e mede a distância até você.'],
+          r: { punch: 0, dodge: 2, talis: 0, atk: 1, shield: 1, trap: 2, trick: 2 },
+          t: { punch: ['Seu punho contra aquela testa? Péssima ideia.'], dodge: [null, null, 'Você sai na hora certa, e ela só para lá no poste.'], talis: ['Espelho não segura cabeçada. Você voa longe.'] } },
+        { id: 'pisao', name: 'Pisão', fx: 'stomp', dmg: 18, tell: ['Ela levanta bem alto uma perna. O chão já treme.', 'Ela se equilibra num pé só e prepara um pisão enorme.'],
+          r: { punch: 2, dodge: 0, talis: 0, atk: 2, shield: 1, trap: 2, trick: 1 },
+          t: { punch: [null, null, 'Num pé só, ela não aguenta o empurrão e cai sentada!'], dodge: ['O tremor pega a rua inteira. Você cai junto com a esquiva.'], talis: ['O espelho treme na sua mão e não reflete nada.'] } },
+        { id: 'furia', name: 'Fúria', fx: 'rest', dmg: 0, charge: true, tell: ['Ela fecha os punhos e grita. A pele parece soltar vapor.', 'Ela não ataca. Só respira cada vez mais forte, juntando raiva.'],
+          r: { punch: 2, dodge: 0, talis: 0, atk: 2, shield: 0, trap: 2, trick: 1 },
+          t: { punch: [null, null, 'Você acerta antes que ela junte toda a raiva. Fúria interrompida!'], dodge: ['Você se afasta, e ela termina de juntar raiva. O próximo golpe vai doer.'], talis: ['Não há rajada para refletir. Ela termina de juntar raiva.'] } },
+        { id: 'multidao', name: 'Multidão Dominada', fx: 'aura', dmg: 21, s2: true, tell: ['Ela estala os dedos, e uma luz âmbar chama as pessoas da rua contra você.', '“Peguem!” Gente inocente, de olhos âmbar, avança na sua direção.'],
+          r: { punch: 0, dodge: 1, talis: 2, atk: 0, shield: 2, trap: 1, trick: 2 },
+          t: { punch: ['Você não consegue bater em gente inocente, e eles seguram você.'], dodge: [null, 'Você se esquiva de quase todos, mas alguém ainda agarra seu braço.'], talis: [null, null, 'A luz âmbar bate no espelho e volta. Todos acordam e se afastam!'] } }
+      ] }
+  };
+
+  /* demais personagens: r = [soco, esquiva, ataque, escudo, prender, enganar] · p/d = textos de soco e esquiva */
+  function mv(id, name, fx, dmg, tell, r, p, d, x) {
+    const o = { id: id, name: name, fx: fx, dmg: dmg, tell: tell, r: { punch: r[0], dodge: r[1], atk: r[2], shield: r[3], trap: r[4], trick: r[5] }, t: { punch: [null, null, null], dodge: [null, null, null] } };
+    o.t.punch[r[0]] = p; o.t.dodge[r[1]] = d; return Object.assign(o, x || {});
+  }
+  Object.assign(CH, {
+    storm: { type: 'storm', name: 'Tempestade', col: '#eab308', half: 'O vento uiva. {a} flutua alguns palmos acima do chão.', win: 'As nuvens se abrem. {a} volta ao normal, com o cabelo todo em pé.', lose: 'Um redemoinho leva {a} embora.',
+      moves: [
+        mv('raio', 'Descarga Elétrica', 'bolt', 21, ['O céu escurece bem em cima da sua cabeça. Seu cabelo se arrepia.', 'Uma nuvem pequena para exatamente sobre você e começa a estalar.'], [0, 2, 1, 2, 1, 2], 'Você corre para socar, e o raio cai no caminho.', 'Você pula para longe, e o raio queima só o asfalto.'),
+        mv('vento', 'Rajada de Vento', 'pushw', 16, ['{a} gira os braços, e um vento forte empurra você para trás.', 'Folhas e papéis voam na sua cara. Qualquer pulo agora vira voo.'], [2, 0, 1, 2, 1, 1], 'Você abaixa o corpo, avança contra o vento e acerta!', 'Seus pés saem do chão, e o vento joga você contra um poste.'),
+        mv('granizo', 'Granizo', 'shots', 18, ['Pedras de gelo do tamanho de bolinhas giram em volta de {a}.', '{a} aponta para você, e o granizo muda de direção.'], [0, 2, 1, 2, 1, 1], 'Correr para o meio do granizo não foi boa ideia.', 'Você se joga para trás de um banco, e o granizo passa.', { shot: 'hail', n: 4 }),
+        mv('carga', 'Carregar Nuvens', 'rest', 0, ['{a} fecha os olhos e puxa as nuvens para perto. Ainda não ataca.', 'Faíscas sobem pelos braços de {a}, cada vez mais fortes.'], [2, 0, 2, 0, 2, 1], 'Você interrompe a carga com um soco, e as faíscas se apagam.', 'Você se afasta, e {a} termina de se carregar. Cuidado agora.', { charge: true }),
+        mv('olho', 'Olho da Tempestade', 'aura', 27, ['Um redemoinho cerca a rua. Só no centro, junto de {a}, o ar está parado.', 'Tudo gira, menos o pedacinho de chão onde {a} está.'], [2, 0, 1, 1, 1, 1], 'Você corre para o centro parado da tempestade e ataca de lá!', 'Você pula para longe do centro, direto para o vento mais forte.', { s2: true })
+      ] },
+    specter: { type: 'specter', name: 'Espectro', col: '#2dd4bf', half: 'As luzes da rua piscam. {a} agora quase não toca o chão.', win: 'A névoa some, e {a} volta ao normal, sem entender por que está ali.', lose: '{a} desaparece, e só sobra um riso no ar.',
+      moves: [
+        mv('sumir', 'Sumir', 'vanish', 20, ['{a} some no ar. Um círculo claro aparece no chão, bem atrás de você.', 'Onde estava {a}, não há mais ninguém. Você sente um frio na nuca.'], [0, 2, 0, 1, 0, 2], 'Você soca o vazio, e o golpe vem pelas costas.', 'Você sai de cima do círculo na hora certa!'),
+        mv('susto', 'Aparição', 'charge', 15, ['{a} aparece bem na sua frente e fica só olhando. Não tem pressa nenhuma.', '{a} inclina a cabeça e espera você se assustar.'], [2, 0, 2, 1, 1, 0], 'Você não se assusta. Quem leva o susto é {a}!', 'Você pula de susto, e era só isso que {a} queria.', { bait: true }),
+        mv('maos', 'Mãos Fantasmas', 'shots', 17, ['Mãos transparentes saem das paredes e flutuam na sua direção.', 'Várias mãos brilhantes se viram para você ao mesmo tempo.'], [0, 2, 2, 1, 1, 1], 'Seu punho atravessa as mãos, mas elas agarram você.', 'Você passa por baixo, e as mãos se fecham no ar.', { shot: 'hand', n: 3 }),
+        mv('atravessar', 'Corpo de Névoa', 'mist', 6, ['O corpo de {a} fica transparente, metade dentro do chão.', 'Dá para ver a rua através de {a}.'], [0, 1, 1, 1, 0, 1], 'Seu punho atravessa {a} como se fosse fumaça.', 'Você se afasta e espera {a} ficar sólido de novo.'),
+        mv('grito', 'Grito do Além', 'aura', 26, ['{a} abre a boca, mas o som ainda não saiu. O ar começa a tremer.', '{a} puxa o ar, puxa mais… e nada de som ainda.'], [2, 1, 2, 1, 2, 1], 'Você chega antes do som, e o grito vira um soluço!', 'Você tapa os ouvidos e se afasta, mas ainda sente o grito.', { s2: true })
+      ] },
+    magnetic: { type: 'magnetic', name: 'Magnético', col: '#ef4444', half: 'Placas e grades se dobram. {a} puxa tudo com mais força.', win: 'Todo o metal cai no chão de uma vez. {a} volta ao normal.', lose: '{a} vai embora em pé sobre uma tampa de bueiro voadora.',
+      moves: [
+        mv('atrair', 'Atrair', 'pull', 17, ['Tudo que é de metal desliza na direção de {a}. Suas joias puxam você junto.', 'Seus pés escorregam sozinhos para perto de {a}.'], [2, 0, 2, 1, 1, 1], 'Você aproveita o puxão e chega com o soco pronto!', 'Você tenta pular, mas as joias puxam você no ar.'),
+        mv('sucata', 'Arremesso de Sucata', 'shots', 20, ['Placas, latas e uma bicicleta giram no ar, apontadas para você.', 'Um monte de ferro velho flutua acima de {a}.'], [0, 2, 1, 2, 1, 1], 'Você corre e dá de cara com uma placa de trânsito.', 'Você desvia das latas, das placas e até da bicicleta!', { shot: 'junk', n: 3 }),
+        mv('armadura', 'Armadura de Metal', 'wall', 6, ['Pedaços de metal grudam em {a} e formam uma casca.', '{a} se cobre de tampas e grades e não ataca.'], [0, 1, 2, 1, 1, 2], 'Soco em ferro puro. Sua mão está doendo.', 'Você espera de longe. Nada acontece.', { col: '#94a3b8' }),
+        mv('pulso', 'Pulso Magnético', 'aura', 25, ['As luzes da rua piscam. {a} aproxima as mãos devagar, com faíscas entre os dedos.', '{a} junta as mãos com esforço. Falta pouco para elas se tocarem.'], [2, 1, 1, 1, 2, 1], 'Você acerta antes que as mãos se toquem, e o pulso falha!', 'Você se afasta, mas o pulso ainda alcança você.', { s2: true })
+      ] },
+    speedster: { type: 'speedster', name: 'Velocista', col: '#eab308', half: '{a} está tão rápido que deixa rastros de luz.', win: '{a} tropeça, rola e para. Volta ao normal, sem fôlego.', lose: '{a} passa por você como um raio e some na avenida.',
+      moves: [
+        mv('disparada', 'Disparada', 'charge', 23, ['{a} se agacha, uma mão no chão, e começa a brilhar.', 'Posição de largada. Os olhos de {a} estão fixos em você.'], [0, 2, 0, 1, 2, 2], 'Seu soco sai, mas {a} já passou por você.', 'Você sai da frente, e {a} só consegue frear duas ruas depois.'),
+        mv('circulo', 'Corrida em Círculos', 'circle', 18, ['Um risco de luz gira em volta de você. Não dá para sair sem bater nele.', 'Você está no meio de um círculo de vento e luz, cada vez mais apertado.'], [2, 0, 1, 2, 2, 1], 'Você estica o braço, espera… e {a} bate direto no seu punho!', 'Você pula para fora bem quando {a} está passando.'),
+        mv('socos', 'Mil Socos', 'charge', 19, ['{a} para na sua frente. Os braços viram um borrão.', 'Você ouve o ar estalar: são os punhos de {a}, rápidos demais.'], [0, 2, 1, 2, 1, 1], 'Um soco seu contra mil. Não deu.', 'Você rola para o lado, e os socos acertam só o ar.'),
+        mv('cansaco', 'Tomar Ar', 'rest', 0, ['{a} para, apoia as mãos nos joelhos e respira com dificuldade.', 'O brilho de {a} pisca e enfraquece.'], [2, 0, 2, 0, 2, 1], 'Sem fôlego para correr, {a} recebe o soco em cheio.', 'Você esquiva à toa, e {a} recupera o ar.', { heal: 12 }),
+        mv('estrondo', 'Estrondo', 'charge', 28, ['{a} corre para longe até virar um pontinho. Então se vira para você.', 'Lá no fim da avenida, uma luz se acende e começa a crescer.'], [0, 1, 0, 1, 2, 2], 'O impacto levanta você do chão.', 'Você escapa da batida, mas o estrondo ainda derruba você.', { s2: true, times: 2 })
+      ] },
+    rooter: { type: 'rooter', name: 'Enraizador', col: '#84cc16', half: 'Flores se abrem por toda a roupa de {a}.', win: 'As raízes secam, e {a} volta ao normal, com folhas no cabelo.', lose: 'As raízes se fecham e escondem {a}.',
+      moves: [
+        mv('raizes', 'Raízes', 'roots', 15, ['O asfalto racha bem embaixo dos seus pés.', 'Alguma coisa se mexe debaixo da rua, vindo até você.'], [0, 2, 1, 1, 1, 2], 'As raízes agarram seus pés antes do soco.', 'Você pula, e as raízes se fecham no vazio.'),
+        mv('esporos', 'Pólen do Sono', 'aura', 13, ['As flores nos ombros de {a} soltam um pó amarelo que vem flutuando.', 'Um cheiro doce toma a rua. Seus olhos pesam.'], [0, 2, 1, 1, 1, 2], 'Você corre para dentro do pó e fica com a cabeça girando.', 'Você prende a respiração e sai da nuvem de pólen.', { lock: true }),
+        mv('cipo', 'Chicote de Cipó', 'charge', 15, ['{a} joga o braço bem para trás, com um cipó comprido. De perto, ele não alcança.', 'Um cipó enorme gira longe. {a} precisa de espaço para acertar.'], [2, 0, 1, 1, 2, 1], 'Você gruda em {a}, e o cipó não tem espaço para acertar!', 'Você se afasta, exatamente na distância do chicote.', { bait: true }),
+        mv('seiva', 'Beber da Terra', 'rest', 0, ['{a} finca os pés no chão e respira fundo. As folhas ficam mais verdes.'], [2, 0, 2, 0, 1, 1], 'Com os pés presos no chão, {a} não tem como desviar!', 'Você espera, e {a} recupera as forças.', { heal: 8 })
+      ] },
+    colossus: { type: 'colossus', name: 'Colosso', col: '#ea580c', half: 'A energia escura em volta de {a} dobra de tamanho.', win: 'O gigante cai de joelhos e encolhe. {a} volta ao normal.', lose: 'O gigante passa por cima de tudo e vai embora, fazendo a rua tremer.',
+      moves: [
+        mv('soco', 'Punho Gigante', 'charge', 25, ['O punho dele, do tamanho de um carro, vai bem para trás.', 'Ele fecha a mão enorme e mira em você.'], [0, 2, 0, 1, 1, 2], 'Seu punho contra aquele punho. Adivinha quem voou.', 'Você se joga para o lado, e o punho abre um buraco na rua.'),
+        mv('terremoto', 'Terremoto', 'stomp', 22, ['Ele ergue os dois braços acima da cabeça, com a barriga desprotegida.', 'Os braços sobem, sobem… e o chão já começa a rachar.'], [2, 0, 2, 1, 1, 1], 'Você corre por baixo dos braços e acerta a barriga dele!', 'Você pula, mas cai bem no meio do tremor.'),
+        mv('entulho', 'Chuva de Entulho', 'shots', 21, ['Ele arranca um pedaço da calçada e levanta acima da cabeça.', 'Pedras enormes estão na mão dele, e ele olha para você.'], [0, 2, 1, 2, 1, 1], 'Você tenta chegar perto e leva uma pedra no caminho.', 'As pedras caem onde você estava um segundo atrás.', { shot: 'rock', n: 2 }),
+        mv('tropeco', 'Passo em Falso', 'rest', 0, ['Ele pisa num buraco e abre os braços para não cair.', 'O gigante balança para um lado, para o outro… sem equilíbrio.'], [2, 0, 2, 0, 2, 2], 'Um empurrão na hora certa, e o gigante quase desaba!', 'Você se afasta, e ele consegue se equilibrar.', { heal: 6 }),
+        mv('rugido', 'Onda Escura', 'aura', 29, ['Ele respira fundo. A energia escura sobe pelo corpo, dos pés até o peito.', 'O ar em volta dele fica preto e pesado. A onda está quase saindo.'], [1, 1, 2, 2, 1, 1], 'Você acerta, mas parte da onda ainda sai.', 'A onda é grande demais: você escapa só de uma parte.', { s2: true })
+      ] },
+    sapo: { kind: 'sapo', name: 'Sapo Verde', col: '#16a34a', half: 'O Sapo Verde arregaça as mangas: “A maré vai subir!”', win: 'O Sapo Verde escorrega na própria poça e cai.', lose: 'O Sapo Verde dá um salto enorme: “Volte quando souber nadar!”',
+      moves: [
+        mv('esfera', 'Subjugação', 'shots', 14, ['Uma bolha de água cresce entre as mãos dele e vem devagar até você.', 'A bolha flutua lenta, brilhante e muito, muito fina.'], [2, 0, 2, 1, 1, 1], 'Ploc! Você estoura a bolha com um soco.', 'Você desvia, mas a bolha faz a curva e envolve você.', { shot: 'bubble', n: 1, lock: true }),
+        mv('jato', 'Jato d\'Água', 'shots', 18, ['Ele infla as bochechas e aponta para você.', 'A água da poça sobe até as mãos dele, com muita pressão.'], [0, 2, 1, 2, 1, 1], 'O jato pega você no meio do caminho.', 'O jato passa e só molha a parede.', { shot: 'water', n: 3 }),
+        mv('salto', 'Salto do Sapo', 'leap', 22, ['Ele se encolhe todo. Uma sombra redonda aparece em cima de você.', 'Ele dobra os joelhos até encostar no chão e olha para o alto.'], [0, 2, 0, 1, 1, 2], 'Você corre para onde ele estava, e ele cai em cima de você.', 'Você sai da sombra, e ele cai sentado no chão duro.'),
+        mv('provoca', 'Provocação', 'charge', 14, ['Ele fica parado na poça, sorrindo: “Pula, vai! Quero ver você pular.”', 'Ele espalha água em volta de você e cruza os braços, esperando.'], [2, 0, 2, 1, 1, 0], 'Você anda firme pela poça e acerta o sorriso dele.', 'Você pula, escorrega na poça e cai de costas.', { bait: true }),
+        mv('mare', 'Maré Alta', 'wave', 26, ['A água dos bueiros sobe e se junta atrás dele como um muro.', 'Um muro de água cresce às costas dele. A rua inteira vai molhar.'], [0, 1, 1, 2, 1, 2], 'A onda passa por cima de você e do seu soco.', 'Você sobe num banco, e a onda pega só as suas pernas.', { s2: true })
+      ] },
+    illusionist: { type: 'illusionist', name: 'Ilusionista', col: '#a855f7', half: 'As cores da rua se invertem. {a} ri em vários lugares ao mesmo tempo.', win: 'As ilusões se quebram como vidro. {a} volta ao normal.', lose: '{a} vira fumaça colorida e some.',
+      moves: [
+        mv('copias', 'Muitas Cópias', 'copies', 16, ['De repente há várias cópias de {a}. Só uma tem sombra no chão.', 'Todas as cópias se mexem igual, mas só uma faz barulho ao pisar.'], [2, 0, 2, 1, 1, 0], 'Você procura a sombra e acerta {a} de verdade!', 'Você foge das falsas e esbarra na verdadeira.'),
+        mv('rua', 'Rua Falsa', 'mirage', 16, ['A rua entorta, e um buraco enorme parece se abrir na sua frente.', 'O chão some embaixo de você. Mas seus pés ainda sentem o asfalto.'], [2, 0, 1, 1, 1, 2], 'Você confia nos seus pés, atravessa a ilusão e acerta!', 'Você pula o buraco que não existe e bate num poste que existe.'),
+        mv('cartas', 'Chuva de Cartas', 'shots', 18, ['Cartas brilhantes saem das mangas de {a} e apontam para você.', '{a} embaralha o ar, e as cartas ficam afiadas.'], [0, 2, 1, 2, 1, 1], 'As cartas chegam antes do seu soco.', 'Você desvia, e as cartas se cravam na árvore.', { shot: 'card', n: 4 }),
+        mv('espelho', 'Reflexo', 'aura', 25, ['{a} fica com o seu rosto e copia tudo o que você faz, uma fração de segundo depois.', 'É como olhar para você no espelho. E o espelho prepara um golpe.'], [1, 1, 1, 2, 2, 2], 'Os dois socos se cruzam. Doeu nos dois.', 'As duas esquivam, mas o reflexo ainda alcança você.', { s2: true })
+      ] }
+  });
+
+  /* Etapa 3 */
+  function as(who, i) { return Object.assign({}, CH[who].moves[i], { as: who, t: Object.assign({}, CH[who].moves[i].t) }); }
+  Object.assign(CH, {
+    puppeteer: { type: 'puppeteer', name: 'Marionetista', col: '#f87171', half: 'Fios vermelhos descem de todas as janelas. {a} sorri sem mexer a boca.', win: 'Os fios se arrebentam, e {a} volta ao normal.', lose: 'Um puxão nos fios, e {a} sobe até os telhados.',
+      moves: [
+        mv('fios', 'Fios de Marionete', 'shots', 16, ['Fios vermelhos saem dos dedos de {a} e procuram os seus braços.', 'Alguma coisa fina brilha no ar, vindo devagar na sua direção.'], [0, 2, 1, 2, 1, 2], 'Seu braço para no meio do soco: tem um fio nele.', 'Você passa por baixo, e os fios se enrolam num poste.', { shot: 'thread', n: 3, lock: true }),
+        mv('boneco', 'Boneco Vivo', 'pull', 17, ['Suas pernas começam a andar sozinhas na direção de {a}.', '{a} puxa um fio, e o seu corpo dá um passo para a frente.'], [2, 0, 2, 1, 1, 1], 'Você deixa o fio puxar, e chega com o punho pronto!', 'Você tenta pular para trás, e o fio traz você de volta com força.'),
+        mv('plateia', 'Plateia', 'aura', 17, ['Pessoas de olhos vazios são empurradas na sua frente, como bonecos.', '{a} levanta as mãos, e quem está em volta levanta também.'], [0, 2, 0, 2, 1, 1], 'Você não consegue bater nelas, e os bonecos empurram você.', 'Você passa entre as pessoas sem encostar em ninguém.'),
+        mv('no', 'Nó nos Dedos', 'rest', 0, ['Os fios se embolaram. {a} olha para as próprias mãos, tentando soltar.'], [2, 0, 2, 0, 2, 2], 'Com as mãos presas nos próprios fios, {a} não se defende!', 'Você espera, e {a} desfaz o nó.', { heal: 10 }),
+        mv('espetaculo', 'Grande Espetáculo', 'aura', 26, ['{a} abre os dez dedos, e todos os fios da rua se esticam ao mesmo tempo.', 'Um silêncio de teatro. Todos os fios apontam para você.'], [1, 1, 2, 2, 1, 1], 'Você acerta, mas metade dos fios já pegou você.', 'São fios demais: você escapa só de uma parte.', { s2: true })
+      ] },
+    disintegrator: { type: 'disintegrator', name: 'Desintegrador', col: '#4ade80', half: 'O chão em volta de {a} vira areia fina.', win: 'O brilho se apaga, e {a} volta ao normal, no meio da poeira.', lose: 'A rua vira pó em volta de {a}, que some na nuvem.',
+      moves: [
+        mv('onda', 'Onda Rasteira', 'ground', 19, ['Uma onda verde corre rente ao chão, baixinha, desfazendo o asfalto.', 'O chão se desfaz numa linha que vem direto para os seus pés.'], [0, 2, 1, 1, 1, 2], 'A onda chega nos seus pés antes do soco.', 'Você pula por cima, e a onda passa por baixo.'),
+        mv('toque', 'Toque do Pó', 'charge', 20, ['{a} estica a palma aberta. Um banco encosta nela e vira poeira.', 'A mão de {a} brilha em verde e vem na sua direção.'], [0, 2, 0, 1, 2, 2], 'Encostar naquela mão foi uma péssima ideia.', 'Você desvia da mão, que encosta num muro. Coitado do muro.'),
+        mv('poeira', 'Nuvem de Poeira', 'mist', 15, ['A poeira esconde {a}. Você só ouve passos lentos, cada vez mais perto.', 'Não dá para ver nada. Mas {a} tosse bem na sua frente.'], [2, 0, 1, 1, 1, 0], 'Você segue o som e acerta em cheio no meio da nuvem!', 'Você pula sem enxergar e tropeça num pedaço de calçada.', { bait: true }),
+        mv('foco', 'Juntar Ondas', 'rest', 0, ['{a} fecha os olhos e junta o brilho verde nas mãos. Ainda não terminou.'], [2, 0, 2, 0, 2, 1], 'O soco espalha todo o brilho antes da hora!', 'Você se afasta, e o brilho fica completo. Cuidado!', { charge: true }),
+        mv('vazio', 'Ponto Vazio', 'pull', 26, ['Um ponto escuro aparece entre as mãos de {a} e puxa tudo para dentro. Até você.', 'Folhas, latas, poeira: tudo voa para o ponto escuro. Correr para longe não adianta.'], [2, 0, 1, 1, 1, 1], 'Você vai junto com o puxão e acerta as mãos. O ponto se fecha!', 'Quanto mais você foge, mais forte ele puxa.', { s2: true })
+      ] },
+    copia: { mg: 'copia', name: 'Impostora', col: '#c026d3', half: 'A peruca escorrega um pouco. “Ninguém vai acreditar em você mesmo…”', win: 'A maquiagem escorre, e a Impostora cobre o rosto com as mãos.', lose: 'A Impostora acena para a multidão, com o SEU sorriso.',
+      moves: [
+        mv('ensaiado', 'Soco Ensaiado', 'charge', 20, ['Ela copia o seu jeito de lutar, com a guarda toda fechada, e avança.', 'É o seu próprio golpe, treinado na frente do espelho. E vem rápido.'], [0, 2, 1, 2, 2, 1], 'Os dois socos são iguais, mas o dela saiu antes.', 'Você conhece esse golpe melhor do que ninguém. Desviou fácil!'),
+        mv('pose', 'Pose Copiada', 'charge', 16, ['Ela imita a sua esquiva e espera você fazer igual.', 'Ela fica na ponta dos pés, olhando para onde você costuma pular.'], [2, 0, 2, 1, 1, 0], 'Você faz o que ela não esperava: vai direto!', 'Ela sabia exatamente para onde você ia pular.', { bait: true }),
+        mv('po', 'Pó Brilhante', 'shots', 15, ['Ela tira um estojo de maquiagem da bolsa e enche o peito de ar.', 'Um pó dourado cobre a palma da mão dela, bem na altura dos seus olhos.'], [0, 2, 1, 2, 1, 1], 'Você corre de olhos abertos para dentro do pó.', 'Você sai da frente, e o pó cai todo no chão.', { shot: 'glitter', n: 4, lock: true }),
+        mv('discurso', 'Discurso', 'rest', 0, ['Ela se vira para a multidão: “Viram? Quem salva vocês sou EU!”', 'Ela dá autógrafos no meio da luta, de costas para você.'], [2, 0, 2, 0, 2, 2], 'De costas para você? Que falta de atenção!', 'Você espera, e os aplausos deixam ela mais confiante.', { heal: 11 }),
+        mv('falsa', 'Joia Falsa', 'aura', 26, ['A joia no peito dela pisca cada vez mais rápido. É falsa… e vai estourar.', '“Ops.” A joia falsa começa a soltar fumaça.'], [1, 1, 1, 2, 1, 2], 'Você arranca a joia, mas ela estoura na sua mão.', 'Você corre, mas a explosão de purpurina ainda pega você.', { s2: true })
+      ] },
+    mascara: { mg: 'mascara', name: 'Margot', col: '#be123c', half: 'As máscaras começam a rachar. “Qual delas você prefere? NENHUMA é a certa!”', win: 'A última máscara cai no chão e se parte em duas.', lose: 'Margot troca de rosto e desaparece no meio das pessoas.',
+      moves: [as('beija', 0), as('capi', 0), as('capi', 2), as('sapo', 0), as('sapo', 2),
+        mv('troca', 'Trocar de Rosto', 'rest', 0, ['Ela passa a mão no rosto. A máscara nova ainda não encaixou.', 'Por um segundo não há rosto nenhum, só uma peruca torta.'], [2, 0, 2, 0, 2, 1], 'Você acerta no meio da troca, e a máscara voa longe!', 'Você espera, e o rosto novo fica perfeito.', { heal: 9 }),
+        mv('todas', 'Todos os Rostos', 'copies', 26, ['Os rostos trocam sem parar: ele, ela, você. Só os olhos dourados não mudam.', 'Quatro pessoas em volta de você, e todas são Margot. Uma delas treme.'], [2, 1, 1, 1, 1, 0], 'Você olha nos olhos certos e acerta a Margot de verdade!', 'Você escapa de três. A quarta alcança você.', { s2: true })
+      ] },
+    rainha: { mg: 'rainha', name: 'Borboleta Escura', col: '#7c3aed', half: 'A joia racha mais um pouco. A voz de Margot sai fraquinha: “Eu não consigo… parar…”', win: 'As asas se desfazem em luz.', lose: 'A Borboleta Escura fecha as asas, e o céu inteiro escurece.',
+      moves: [
+        mv('enxame', 'Enxame', 'shots', 19, ['Dezenas de borboletas escuras se juntam nas mãos dela e se viram para você.', 'O enxame para no ar. Todas as asas batem ao mesmo tempo.'], [0, 2, 1, 2, 1, 1], 'São borboletas demais entre você e ela.', 'Você rola para o lado, e o enxame passa como um trem.', { shot: 'moth', n: 5 }),
+        mv('convite', 'Convite', 'aura', 18, ['Uma borboleta pousa no seu ombro: “Aceite. Ninguém mais vai ignorar você.” Fugir da voz não adianta.', 'A voz dela está dentro da sua cabeça: “Você também se sente só, não é?”'], [2, 0, 1, 1, 1, 2], 'Você respira fundo, diz NÃO e vai em frente!', 'Você corre, mas a voz corre junto.', { lock: true, bait: true }),
+        mv('rasante', 'Voo Rasante', 'charge', 23, ['Ela sobe bem alto. A sombra das asas corre pelo chão até você.', 'As asas se fecham como as de um falcão. Ela mergulha.'], [0, 2, 0, 1, 2, 2], 'Contra aquela velocidade, seu soco só encontra vento.', 'Você sai da sombra, e ela arranha o chão com as asas.'),
+        mv('casulo', 'Casulo', 'mist', 7, ['Ela fecha as asas em volta do corpo, como um casulo.', 'Fios escuros cobrem as asas fechadas. Lá dentro, alguém soluça.'], [0, 1, 2, 1, 0, 1], 'O casulo é duro como pedra.', 'Você espera o casulo abrir. Quase nada acontece.'),
+        mv('duvida', 'Hesitação', 'rest', 0, ['Por um instante, o rosto de Margot aparece por trás da máscara. Ela hesita.', 'As asas param. “O que eu estou fazendo?”, sussurra uma voz conhecida.'], [2, 0, 1, 1, 1, 2], 'Você aproveita a brecha, e a máscara racha. Margot respira.', 'Você se afasta, e a máscara se fecha de novo.', { heal: 12 }),
+        mv('vendaval', 'Vendaval de Asas', 'pushw', 25, ['As asas crescem até cobrir a torre. O vento arranca as folhas das árvores.', 'Ela bate as asas uma vez só, e a cidade inteira balança.'], [1, 1, 1, 2, 1, 2], 'Você avança contra o vento, mas paga caro por isso.', 'Você se agarra num poste e aguenta quase tudo.', { s2: true }),
+        mv('rachadura', 'Rachadura', 'aura', 29, ['Todas as borboletas voltam para ela. A joia no peito brilha forte demais.', 'A joia pulsa, com uma luz vazando pela rachadura. Falta pouco.'], [2, 1, 2, 1, 1, 1], 'Você alcança a joia antes do estouro, e a luz se acalma!', 'Você se protege atrás da torre, mas a luz ainda queima.', { s2: true })
+      ] }
+  });
+  function ally(key, name, t) { return { key: key, name: name, t: t }; }
+
+  /* golpe combinado, quando há dois ou mais de pé */
+  function combo(tell, p, d) { return mv('combinado', 'Golpe Combinado', 'charge', 25, tell, [0, 1, 1, 2, 1, 2], p, d, { combo: true, times: 2 }); }
+  /* quem: [personagem, vida] · k: força · tal: golpes a que o talismã responde bem (2) ou mais ou menos (1) */
+  const DUSK = ['#3b1f5e', '#f472b6', '#fcd9b6'], AMBER = ['#4a2511', '#f59e0b', '#fde68a'], ICE = ['#1e3a5f', '#7dd3fc', '#e0f2fe'], STORM = ['#1f2937', '#64748b', '#cbd5e1'], NIGHT = ['#0f172a', '#4338ca', '#a5b4fc'], GREEN = ['#052e2b', '#0d9488', '#a7f3d0'], DARK = ['#1e1033', '#9a3412', '#fdba74'], DAWN = ['#312e81', '#db2777', '#fde047'];
+  const FIGHT = {
+    1: { who: [['beija', 88]], k: 1, bg: DUSK, tip: 'Laço: reage a coisas muito rápidas' },
+    2: { who: [['frost', 100]], k: 1, bg: ICE, tip: 'Lamparina: calor que não se apaga' },
+    3: { who: [['capi', 125]], k: 1, bg: AMBER, tip: 'Espelho: devolve o que recebe' },
+    4: { who: [['beija', 58], ['capi', 68]], k: 0.95, bg: DUSK, tip: 'Sino: um susto para quem está se preparando', win: 'O Beija-flor e a Capivara Raivosa caem, um por cima do outro.',
+      tal: { good: { investida: 'Dong! O Beija-flor perde o embalo e bate de cara no chão.', dupla: 'Dong! As duas passadas viram dois tombos.', cabecada: 'Dong! Ela perde o passo e tropeça nos próprios pés.', furia: 'Dong! Toda a raiva dela vai embora com o som.', multidao: 'Dong! As pessoas acordam e se afastam, confusas.', combinado: 'Dong! Os dois se assustam e batem um no outro!' }, mid: { pisao: 'A badalada atrapalha o pisão, mas o chão ainda treme.', isca: 'Dong! Ele para no ar, sem entender.' } },
+      combo: combo(['A Capivara aponta a rajada, e o Beija-flor abre as asas ao mesmo tempo.', '“Eu prendo, você ataca!” Os dois olham para você.'], 'Você escolhe um, e o outro acerta você.', 'Você escapa da investida, mas a rajada ainda pega de raspão.') },
+    6: { who: [['storm', 118]], k: 1.15, bg: STORM, tip: 'Para-raios: chama a energia do ar',
+      tal: { good: { raio: 'O raio faz a curva, entra na haste e volta para {a}!', carga: 'O para-raios puxa toda a carga das nuvens. {a} fica sem nada!', olho: 'A haste bebe a tempestade inteira, e o vento morre.' }, mid: { granizo: 'O granizo bate na haste, e parte dele se desvia.' } } },
+    7: { who: [['specter', 108]], k: 1, bg: NIGHT, tip: 'Lanterna: mostra o que se esconde',
+      tal: { good: { sumir: 'A luz violeta revela {a} bem atrás de você. Pego no flagra!', atravessar: 'Sob a luz violeta, a névoa fica sólida, e você acerta!' }, mid: { maos: 'A luz desfaz algumas das mãos.', grito: 'A luz ofusca {a}, e o grito sai mais fraco.' } } },
+    8: { who: [['capi', 64], ['magnetic', 60]], k: 0.92, bg: AMBER, tip: 'Âncora: firma o chão em volta', win: 'O metal cai de um lado, a Capivara Raivosa cai do outro.',
+      tal: { good: { atrair: 'A âncora firma você no chão, e {a} se puxa sozinho até o seu punho!', pisao: 'O chão nem treme, e o pisão volta todo para o pé dela.', pulso: 'A borracha encantada engole o pulso inteiro.', armadura: 'A âncora atrai as placas, e a armadura desmonta!' }, mid: { cabecada: 'Com os pés firmes, você aguenta parte da cabeçada.', combinado: 'Você fica firme e aguenta parte do golpe.' } },
+      combo: combo(['Placas de metal voam até a Capivara, que abaixa a cabeça atrás delas.', 'Um puxa você, a outra corre na sua direção.'], 'Você soca a placa de metal e leva a cabeçada junto.', 'Você sai do caminho, mas o puxão ainda desequilibra você.') },
+    9: { who: [['beija', 72], ['capi', 80]], k: 1.05, bg: DUSK, tip: 'Rede: se abre sozinha no ar', win: 'Os dois caem. “Treinamos tanto…”, resmunga o Beija-flor.',
+      tal: { good: { investida: 'A rede se abre, e o Beija-flor entra nela sozinho!', dupla: 'Na ida ele escapa. Na volta, rede!', cabecada: 'A Capivara enrola a cabeça na rede e cai.', isca: 'Ele só queria provocar. Ganhou uma rede de presente!', combinado: 'A rede pega os dois de uma vez!' }, mid: { pisao: 'A rede enrosca no pé dela e enfraquece o pisão.', multidao: 'A rede separa você de parte da multidão.' } },
+      combo: combo(['Os dois giram em volta de você, em sentidos contrários.', 'Eles nem se falam mais: só trocam um olhar e atacam juntos.'], 'Enquanto você soca um, o outro chega.', 'Você passa entre os dois, quase sem se machucar.') },
+    10: { who: [['speedster', 118]], k: 1.05, bg: DAWN, tip: 'Mel: gruda em tudo que toca',
+      tal: { good: { disparada: 'O pé de {a} encontra o mel. Fim da corrida!', circulo: 'O mel se espalha no caminho, e {a} gruda no meio da volta!', estrondo: 'Tanta velocidade… e o mel segura tudo.' }, mid: { socos: 'As mãos de {a} grudam no pote, e quase nenhum soco sai.' } } },
+    11: { who: [['beija', 58], ['capi', 62], ['rooter', 42]], k: 1, bg: DUSK, tip: 'Pião: sopra tudo para longe', win: 'Três adversários no chão. Ninguém esperava por essa!',
+      tal: { good: { penas: 'O vento do pião devolve todas as penas!', dominacao: 'A rajada âmbar é soprada de volta para ela.', esporos: 'O pólen volta inteiro para {a}, que começa a bocejar.', investida: 'O Beija-flor entra no vento do pião e sai rodando.', multidao: 'O vento abre caminho, e as pessoas acordam com a poeira.', combinado: 'O pião gira e joga todos para longe!' }, mid: { cabecada: 'O vento segura parte da corrida dela.', cipo: 'O cipó se enrola no pião.' } },
+      combo: combo(['Raízes seguram seus pés, enquanto os outros dois se preparam.', 'Os três trocam um sinal e avançam juntos.'], 'São golpes demais para um soco só.', 'Você se solta a tempo de evitar a pior parte.') },
+    12: { who: [['colossus', 152]], k: 0.94, half: { colossus: 'O Beija-flor e a Capivara Raivosa recuam: “Ele é todo seu!” A energia escura em volta de {a} dobra de tamanho.' }, bg: DARK, tip: 'Pluma: deixa os pés firmes como raízes',
+      tal: { good: { terremoto: 'O chão se parte, mas você nem balança. Ele é que perde o equilíbrio!', rugido: 'Leve e firme, você atravessa a onda e acerta o peito dele!', tropeco: 'Você corre pelo braço dele, leve como uma pluma, e ele desaba!' }, mid: { soco: 'O punho empurra você, mas seus pés seguram.' } } },
+    15: { who: [['sapo', 128]], k: 1.05, bg: GREEN, tip: 'Concha: o som dela faz a água tremer',
+      tal: { good: { esfera: 'O som faz a bolha explodir na cara dele!', jato: 'A água treme e cai toda no chão antes de chegar.', mare: 'O muro de água treme, racha e desaba em cima dele!' }, mid: { salto: 'O som atrapalha a mira do salto.', provoca: 'A poça treme, e ele quase escorrega.' } } },
+    16: { who: [['sapo', 76], ['beija', 70]], k: 0.98, bg: GREEN, tip: 'Guarda-chuva: penas e gotas batem e voltam', win: 'O Sapo Verde e o Beija-flor caem na mesma poça.',
+      tal: { good: { penas: 'As penas batem no guarda-chuva e voltam!', jato: 'O jato escorre pelo guarda-chuva e molha só ele.', investida: 'O Beija-flor bate no guarda-chuva e cai sentado.', mare: 'Você vira o guarda-chuva, sobe nele e surfa a onda até ele!', combinado: 'Água de um lado, asas do outro. O guarda-chuva segura tudo!' }, mid: { esfera: 'A bolha encosta no guarda-chuva e perde força.', dupla: 'A primeira passada bate no guarda-chuva.', salto: 'Ele cai em cima do guarda-chuva, que amortece.' } },
+      combo: combo(['A água sobe pelas suas pernas, e o Beija-flor mira do alto.', '“A água prende, eu derrubo!”, grita o Beija-flor.'], 'Com água até o joelho, seu soco sai devagar demais.', 'Você se solta da água, mas ainda é pego de raspão.') },
+    17: { who: [['beija', 52], ['capi', 56], ['sapo', 53]], k: 0.88, bg: DAWN, tip: 'Prisma: divide a luz em três', win: 'As três joias brasileiras piscam e se apagam por um instante.',
+      tal: { good: { dominacao: 'A luz âmbar entra no prisma e sai contra ela.', esfera: 'O prisma acende dentro da bolha, que estoura.', multidao: 'A luz do prisma acorda todo mundo.', combinado: 'Três luzes entram no prisma e voltam, uma para cada um!', dupla: 'O brilho rosa volta nos olhos dele, e ele erra as duas.' }, mid: { investida: 'A luz ofusca o Beija-flor, que passa torto.', penas: 'As penas brilham e perdem a direção.', jato: 'A água vira arco-íris e perde força.' } },
+      combo: combo(['As três joias brilham juntas: rosa, âmbar e verde.', '“Investida, Dominação e Subjugação!” As três ao mesmo tempo.'], 'Você acerta um, mas são três.', 'Você evita o pior, mas uma das três luzes pega você.') },
+    19: { who: [['sapo', 78], ['illusionist', 72]], k: 1, bg: NIGHT, tip: 'Ampulheta: o tempo cai devagar', win: 'A última ilusão se desfaz, e o Sapo Verde cai sentado.',
+      tal: { good: { salto: 'Ele fica parado no ar, devagarinho. Você escolhe onde bater!', cartas: 'As cartas flutuam tão devagar que você pega uma e devolve.', jato: 'O jato vira uma fila de gotas paradas. Você passa entre elas.', espelho: 'O reflexo se atrasa, e você acerta primeiro!', combinado: 'Tudo fica lento, menos você.' }, mid: { copias: 'Devagar, dá para reparar melhor em quem é de verdade.', mare: 'A onda demora, e você sobe mais alto.' } },
+      combo: combo(['Vários Sapos Verdes saltam ao mesmo tempo. Quase todos são ilusão.', 'A rua falsa se enche de água de verdade.'], 'Você acerta uma ilusão. O verdadeiro acerta você.', 'Você desvia de quase todos.') },
+    20: { who: [['beija', 47], ['capi', 51], ['sapo', 49], ['storm', 47]], k: 0.8, bg: DAWN, tip: 'Estandarte: ninguém é controlado perto dele', win: 'Os quatro caem. A rua fica em silêncio, e o sol começa a nascer.',
+      tal: { good: { multidao: 'As pessoas olham para o estandarte e acordam na hora!', dominacao: 'A luz da aurora desfaz a rajada âmbar.', esfera: 'A bolha encosta na luz do estandarte e some.', raio: 'O raio bate na ponta do estandarte e se espalha no céu.', combinado: 'O estandarte brilha como o amanhecer, e todos recuam!', olho: 'A aurora atravessa a tempestade, e o vento para.' }, mid: { granizo: 'O granizo derrete perto da luz.', penas: 'As penas perdem o brilho.', jato: 'A água evapora em parte.' } },
+      combo: combo(['Os quatro formam um círculo em volta de você.', 'Rosa, âmbar, verde e um raio: tudo brilha ao mesmo tempo.'], 'Um soco contra quatro.', 'Você encontra uma brecha, mas não sai sem um arranhão.') },
+    14: { who: [['copia', 135]], k: 1.25, bg: DUSK, tip: 'Lenço: tira qualquer maquiagem',
+      tal: { good: { po: 'O lenço molhado pega todo o pó no ar. E ainda sobra para limpar o rosto dela!', discurso: 'Você passa o lenço no rosto dela na frente de todos. A multidão faz “oooh”.', pose: 'O lenço acerta a testa dela, e a maquiagem escorre nos olhos.' }, mid: { ensaiado: 'O lenço molhado atrapalha a visão dela.', falsa: 'O lenço úmido abafa parte da explosão.' } } },
+    18: { who: [['puppeteer', 138]], k: 1.12, bg: NIGHT, tip: 'Tesoura: corta até o que não se vê',
+      tal: { good: { fios: 'Tec, tec, tec! Os fios caem cortados aos seus pés.', boneco: 'Você corta o fio, e {a} cai para trás com o próprio puxão!', espetaculo: 'Um corte só, e todos os fios da rua se soltam de uma vez!', plateia: 'Você corta os fios das pessoas, e elas acordam.' }, mid: { no: 'Você corta o nó, e os fios chicoteiam as mãos de {a}.' } } },
+    21: { who: [['puppeteer', 72], ['disintegrator', 76]], k: 0.98, bg: DARK, tip: 'Novelo: conserta o que se desfaz', win: 'As duas borboletas viram pó. A rua inteira respira aliviada.',
+      tal: { good: { onda: 'O novelo se desenrola, e a linha dourada costura o chão de volta!', vazio: 'A linha dourada amarra o ponto escuro e puxa até fechar!', fios: 'A linha dourada se enrola nos fios vermelhos e puxa {a} junto.', combinado: 'A linha dourada dá um laço nos dois ao mesmo tempo!' }, mid: { toque: 'O novelo se refaz tão rápido quanto se desfaz.', espetaculo: 'A linha segura parte dos fios.', boneco: 'A linha dourada segura você no lugar, quase inteira.' } },
+      combo: combo(['Fios seguram os seus braços, enquanto a mão verde se aproxima.', 'Um prende, o outro desfaz. Os dois avançam.'], 'Com os braços presos, o soco nem sai direito.', 'Você solta um braço a tempo de evitar o pior.') },
+    22: { who: [['colossus', 88], ['storm', 78]], k: 0.9, bg: STORM, tip: 'Apito: chama todo mundo de uma vez', win: 'O gigante encolhe, as nuvens se abrem, e os três do Brasil comemoram com você.',
+      allies: [ally('beija', 'Beija-flor', ['“Olha a investida!” Ele acerta em cheio.', '“Essa foi por sua conta, heroína!” Penas voam para todo lado.']), ally('capi', 'Capivara Raivosa', ['“SAI DA FRENTE!” Cabeçada certeira.', 'Ela nem avisa: só abaixa a cabeça e vai.']), ally('sapo', 'Sapo Verde', ['“Cuidado, vai molhar!” Um jato acerta o alvo.', 'Ele cai do céu, bem em cima do adversário.'])],
+      tal: { good: { terremoto: 'Piiii! Os três chegam juntos e derrubam o gigante antes do golpe!', tropeco: 'Piiii! Quatro empurrões ao mesmo tempo, e o gigante desaba!', carga: 'Piiii! O Sapo Verde molha as nuvens, e a carga se perde.', olho: 'Piiii! O Beija-flor leva você no colo até o centro da tempestade!', combinado: 'Piiii! Quatro contra dois. Adivinha quem ganhou.' }, mid: { soco: 'O apito distrai o gigante por um segundo.', raio: 'O Beija-flor empurra você, e o raio pega de raspão.' } },
+      combo: combo(['O gigante levanta uma pedra, e a tempestade a enche de raios.', 'Trovão de um lado, passos enormes do outro.'], 'Seu soco acerta a pedra. A pedra acerta você.', 'Você escapa da pedra, mas não de todas as faíscas.') },
+    23: { who: [['mascara', 156]], k: 1.13, bg: DUSK, tip: 'Espelho: só mostra rostos de verdade',
+      tal: { good: { troca: 'O espelho mostra Margot sem máscara nenhuma. Ela congela, olhando para si mesma.', todas: 'No espelho só aparece uma pessoa. Você já sabe quem é!', pisao: 'Diante do espelho, ela perde a pose e o equilíbrio.', dominacao: 'A rajada falsa bate no espelho e se desfaz em purpurina.' }, mid: { investida: 'Ela se vê no espelho e desacelera.', esfera: 'A bolha falsa reflete no espelho e perde a força.', salto: 'Ela se distrai com o próprio reflexo no ar.' } } },
+    24: { who: [['specter', 82], ['magnetic', 84]], k: 1.02, bg: NIGHT, tip: 'Chave: tranca qualquer coisa', win: 'A última borboleta cai. A porta da Casa do Guardião continua fechada.',
+      tal: { good: { sumir: 'Você tranca o ar! {a} bate de cara numa porta invisível.', atravessar: 'Clec. O corpo de névoa fica trancado do lado de cá!', atrair: 'Clec. O ímã fica trancado, e o puxão some.', armadura: 'Clec. {a} fica sem sair da própria armadura!', combinado: 'Clec, clec. Os dois ficam trancados no mesmo lugar!' }, mid: { grito: 'Você tranca metade do grito.', pulso: 'O pulso perde força ao passar pela chave.', maos: 'Algumas mãos ficam presas na fechadura.' } },
+      combo: combo(['O metal da rua flutua, e mãos fantasmas agarram cada pedaço.', 'Um some, o outro puxa você para onde ele sumiu.'], 'Você soca o vazio, e o metal vem por trás.', 'Você se abaixa a tempo de evitar quase tudo.') },
+    25: { who: [['rainha', 200]], k: 1, bg: ['#0b0618', '#5b21b6', '#c026d3'], tip: 'Lampião: luz que acalma borboletas', win: 'As asas se desfazem em luz, e as borboletas ficam brancas, uma por uma.',
+      allies: [ally('beija', 'Beija-flor', ['“Ei, Margot! Volta pra gente!” Ele abre caminho no enxame.', 'Ele passa voando e corta uma nuvem de borboletas.']), ally('capi', 'Capivara Raivosa', ['“ACORDA, MENINA!” A cabeçada faz as asas tremerem.', 'Ela finca os pés e segura o vento com o próprio corpo.']), ally('sapo', 'Sapo Verde', ['Um jato d\'água apaga parte da energia escura.', '“Respira, Margot!” Uma bolha protege você por um instante.'])],
+      tal: { good: { enxame: 'As borboletas veem a luz, se acalmam e pousam no lampião.', convite: 'A luz é mais calma que a voz. A borboleta do seu ombro fica branca.', rachadura: 'A luz do lampião entra pela rachadura, e a joia para de tremer!', duvida: 'A luz ilumina o rosto dela. “Eu… eu estou aqui”, diz Margot.' }, mid: { casulo: 'A luz esquenta o casulo, que se abre um pouco.', vendaval: 'A chama quase apaga, mas segura parte do vento.' } } }
+  };
+  const STUCK = { id: 'preso', name: 'Sem reação', fx: 'rest', dmg: 0, stuck: true, tell: ['O adversário ainda não consegue se mexer. A vez é toda sua!'],
+    r: { punch: 2, dodge: 1, talis: 1, atk: 2, shield: 0, trap: 1, trick: 2 },
+    t: { punch: [null, null, 'Sem ninguém para revidar, você acerta com vontade!'], dodge: [null, 'Você usa o momento para respirar.'], talis: [null, 'O talismã brilha, mas não há golpe para responder.'] } };
+
+  /* ---------- estado ---------- */
+  let B = null, el = null, cv = null, cx = null, ui = {};
+  function covers(n) { return on() && !!FIGHT[n]; }
+  function store() { const b = S.battle; if (!b.turns || typeof b.turns !== 'object') b.turns = { loot: [] }; if (!Array.isArray(b.turns.loot)) b.turns.loot = []; return b.turns; }
+  function T(s) { return String(s).replace(/\{a\}/g, B.f.name); }
+
+  /* o: { n, npc: função(personagem) → NPC do mundo, done(win, reason) } */
+  function start(o) {
+    if (B || !covers(o.n)) return false;
+    const F = FIGHT[o.n];
+    const list = F.who.map(function (w) { const C = CH[w[0]], npc = o.npc(w[0]); return npc ? { key: w[0], C: C, npc: npc, name: C.kind || C.mg ? C.name : npc.name || C.name, hp: w[1], max: w[1], shown: w[1], half: false, stuck: 0, imm: 0, charged: false, hist: [] } : null; }).filter(Boolean);
+    if (!list.length) return false;
+    B = { n: o.n, F: F, L: list, ac: 0, A: (F.allies || []).map(function (a) { return { key: a.key, name: a.name, t: a.t, C: CH[a.key], hp: 1, npc: { villain: a.key, look: vlook(a.key), ai: {} } }; }), f: list[0], done: o.done, hp: HP, turn: 0, ph: 'intro', t: 0, left: TIME, mv: null, last: null, row: 0, uses: {}, talis: 2,
+      lock: null, open: false, sinceCombo: 0, fx: [], shake: 0, clock: 0, act: null, res: null, view: 'main', shownP: HP };
+    S.busy = true; S.menu = null; G.Input.clear();
+    build(); const f = B.f; say('Batalha', list.length > 1 ? list.length + ' adversários de uma vez! Eles se revezam, e o seu golpe acerta quem estiver agindo.' : T(f.C.mg ? f.name + ' olha direto para você.' : f.C.kind ? f.name + ' quer briga!' : '{a} sofreu uma transformação e não reconhece você!')); document.body.classList.add('tb-on');
+    return true;
+  }
+  function vlook(k) { const c = G.Campaign && G.Campaign.character({ beija: 'beija-flor', capi: 'capivara-raivosa', sapo: 'sapo-verde' }[k]); return c ? c.look : S.displayLook; }
+  function alive() { return B.L.filter(function (f) { return f.hp > 0; }); }
+  function close(win, reason) {
+    const d = B.done; B = null; S.busy = false; G.Input.clear();
+    if (el) { el.remove(); el = null; } document.body.classList.remove('tb-on');
+    if (d) d(win, reason);
+  }
+
+  /* ---------- turnos ---------- */
+  function nextTurn() {
+    B.turn++; B.helper = null; B.view = 'main'; B.res = null; B.act = null;
+    const L0 = alive();
+    if (B.turn > 1 && L0.length) { let i = B.L.indexOf(B.f); do { i = (i + 1) % B.L.length; } while (B.L[i].hp <= 0); B.f = B.L[i]; }   // revezamento
+    const f = B.f; f.imm = Math.max(0, f.imm - 1);
+    if (f.stuck > 0) { f.stuck--; B.mv = STUCK; }
+    else if (B.F.combo && L0.length > 1 && ++B.sinceCombo > 3 && !f.charged && Math.random() < 0.45) { B.sinceCombo = 0; B.mv = B.F.combo; }
+    else {
+      let L = f.C.moves.filter(function (m) { return !m.s2 || f.half; });
+      const h1 = f.hist[f.hist.length - 1];
+      L = L.filter(function (m) { return m.id !== h1 && !(f.charged && !(m.dmg > 6)) && !(m.heal && f.hp >= f.max) && !(B.turn === 1 && m.dmg < 7); });   // sem golpe repetido em seguida; depois de se carregar vem sempre um ataque
+      if (f.half && Math.random() < 0.45) { const q = L.filter(function (m) { return m.s2; }); if (q.length) L = q; }
+      B.mv = pick(L); f.hist.push(B.mv.id);
+    }
+    B.ph = 'tell'; B.t = 0; B.left = TIME; paint();
+    say(B.mv.stuck ? 'Sua chance' : B.mv.combo ? 'Golpe combinado!' : f.name + (f.charged ? ' · com força total' : ''), T(pick(B.mv.tell)));
+  }
+  function choose(kind, id) {   // kind: punch · dodge · talis · power · none
+    if (!B || B.ph !== 'choose') return false;
+    if (kind === 'talis' && B.talis <= 0) return false;
+    if (kind === 'power' && !powOk(id)) return false;
+    if (B.lock === kind) return false;
+    B.act = { kind: kind, id: id };
+    B.res = resolve(B.act);
+    B.ph = 'act'; B.t = 0; B.did = false; B.lock = null; render();
+    say(B.res.title, B.res.pre);
+    return true;
+  }
+  function talq(m) {   // resposta do talismã da fase a este golpe
+    const t = B.F.tal; if (m.stuck || !t) return { q: m.r.talis, tx: m.t.talis && m.t.talis[m.r.talis] };
+    return t.good[m.id] ? { q: 2, tx: t.good[m.id] } : t.mid[m.id] ? { q: 1, tx: t.mid[m.id] } : { q: 0, tx: 'O talismã não reage a isto' + (m.dmg ? ', e o golpe pega em você.' : '.') };
+  }
+  function resolve(a) {
+    const m = B.mv, P = a.kind === 'power' ? POW[a.id] : null, key = P ? P.tag : a.kind, v = rnd(0.9, 1.1);
+    const same = !!B.last && B.last.kind === a.kind && B.last.id === a.id; B.row = same ? B.row + 1 : 0; B.last = { kind: a.kind, id: a.id };
+    const F = B.f, tl = a.kind === 'talis' ? talq(m) : null;
+    let q = a.kind === 'none' ? 0 : key === 'heal' ? 1 : tl ? tl.q : m.r[key], dmg = 0, heal = 0, trap = false, own = null, weak = false;
+    if (a.kind === 'dodge' && B.row >= 2 && q === 2 && Math.random() < 0.5) { q = 1; own = 'O adversário já conhece a sua esquiva: desta vez pega de raspão.'; }   // esquivar sem parar fica previsível
+    const mul = [0.4, 1, 1.5][q] * v * (B.open ? 1.4 : 1);
+    if (a.kind === 'punch') dmg = 11 * mul * (q ? 1 : 0.6);
+    else if (a.kind === 'talis') { B.talis--; dmg = [0, 12, 26][q] * v; trap = q === 2; }
+    else if (P) {
+      B.uses[a.id] = (B.uses[a.id] || 0) + 1;
+      const w = Math.pow(0.6, B.row); weak = B.row > 0;
+      if (P.heal) heal = P.heal; else dmg = P.dmg * mul * w;
+      if (P.tag === 'trap' && q === 2) trap = !weak;
+      if (a.id === 18 && q === 2) dmg = Math.max(dmg, m.dmg * 0.9);   // Zombaria: o próprio golpe volta contra ele
+    }
+    let taken = m.dmg * B.F.k * (F.charged ? 1.5 : 1) * rnd(0.9, 1.1) * (key === 'heal' ? 0.6 : a.kind === 'dodge' ? [1, 0.4, 0][q] : [1, 0.35, 0][q]);
+    if (a.kind === 'punch' && q === 1) taken = Math.min(taken, m.dmg * 0.5);
+    dmg = Math.round(dmg); taken = Math.round(taken);
+    if (trap && (F.imm > 0 || m.stuck)) trap = false;
+    /* textos */
+    const lab = a.kind === 'none' ? 'O tempo acabou!' : key === 'heal' ? 'Recuperação' : ['Má escolha', 'Boa escolha', 'Ótima escolha!'][q];
+    const tx = tl ? tl.tx : m.t[a.kind] && m.t[a.kind][q];
+    let post = own || (a.kind === 'none' ? (m.dmg ? 'Você não reagiu, e o golpe acerta em cheio.' : 'Você não fez nada, e o adversário aproveitou o momento.') : tx || (P && P.tag === 'heal' ? (taken ? 'O golpe ainda pega em você, mas a energia fica.' : 'Você respira melhor.') : P && m.stuck ? 'Sem defesa nenhuma, o adversário recebe tudo.' : P && !m.dmg && q === 0 ? 'Não era hora disso. O adversário aproveita o momento.' : P ? SAY[P.tag][q] : ''));
+    if (weak && !P.heal) post += ' (Poder repetido: saiu mais fraco.)';
+    const pre = a.kind === 'punch' ? 'Você parte para o soco!' : a.kind === 'dodge' ? 'Você se joga para o lado!' : a.kind === 'talis' ? 'Você ergue o talismã: ' + tal().name + '!' : P ? P.t : 'Você hesita…';
+    return { q: q, key: key, dmg: dmg, taken: taken, heal: heal, trap: trap, lab: lab, title: 'Você', pre: T(pre), post: T(post), open: a.kind === 'dodge' && q === 2 };
+  }
+  function apply() {   // o resultado acontece no meio da cena
+    const r = B.res, m = B.mv, f = B.f;
+    if (r.dmg) { f.hp = Math.max(0, f.hp - r.dmg); num(1, '-' + r.dmg, '#fde047'); B.fhit = 0.35; burst(1, 16, [f.C.col, '#ffffff', '#fde047']); B.shake = Math.max(B.shake, 5); }
+    if (m.combo && r.q === 2 && r.dmg) { const o = alive().filter(function (x) { return x !== f; })[0]; if (o) { const d = Math.round(r.dmg * 0.5); o.hp = Math.max(1, o.hp - d); r.post += ' ' + o.name + ' também se machuca!'; } }
+    if (r.taken && !(f.hp <= 0 && alive().length === 0)) { B.hp = Math.max(0, B.hp - r.taken); num(0, '-' + r.taken, '#fb7185'); B.phit = 0.35; burst(0, 14, ['#ffffff', f.C.col]); B.shake = Math.max(B.shake, r.taken > 16 ? 9 : 5); }
+    if (r.heal && B.hp > 0) { const a = Math.min(r.heal, HP - B.hp); B.hp += a; if (a > 0) setTimeout(function () { if (B) num(0, '+' + a, '#86efac'); }, 350); }
+    if (m.heal && r.q === 0 && f.hp > 0) { f.hp = Math.min(f.max, f.hp + m.heal); num(1, '+' + m.heal, '#86efac'); }
+    if (m.dmg > 6 || r.q === 2) f.charged = false;
+    if (m.charge && r.q < 2) f.charged = true;
+    if (r.trap && f.hp > 0) { f.stuck = 1; f.imm = 4; }
+    if (m.lock && r.taken >= m.dmg * 0.8) B.lock = pick(['punch', 'dodge']);   // uma ação fica travada no próximo turno
+    B.open = r.open; paint();
+  }
+  function after() {   // fim da cena: alguém caiu? metade da vida? próximo turno
+    const f = B.f;
+    if (B.hp <= 0) return finish(false);
+    if (!alive().length) return finish(true);
+    if (f.hp <= 0) { const a = Math.min(15, HP - B.hp); B.hp += a; if (a) num(0, '+' + a, '#86efac'); B.ph = 'half'; B.t = 0; say(f.name + ' está fora da luta!', T(f.C.win) + ' Você recupera o fôlego.'); paint(); render(); return; }
+    if (!f.half && f.hp <= f.max / 2) { f.half = true; B.ph = 'half'; B.t = 0; B.shake = 6; burst(1, 26, [f.C.col, '#ffffff']); say(f.name, T((B.F.half && B.F.half[f.key]) || f.C.half)); render(); return; }
+    if (B.A.length && ++B.ac % 3 === 0) {   // um aliado ajuda a cada três turnos (nunca dá o golpe final)
+      const a = B.A[(B.ac / 3 - 1) % B.A.length], d = Math.min(f.hp - 1, Math.round(rnd(7, 10)));
+      if (d > 0) { f.hp -= d; B.helper = a; num(1, '-' + d, '#fde047'); B.fhit = 0.35; burst(1, 14, [a.C.col, '#ffffff']); B.shake = 4; B.ph = 'half'; B.t = 0; say(a.name, pick(a.t)); paint(); render(); return; }
+    }
+    nextTurn(); render();
+  }
+  function finish(win) {
+    B.win = win; B.ph = 'end'; B.t = 0; let extra = '';
+    if (win) { const L = returnLoot(); extra = L.length ? ' 💎 Você recuperou: ' + L.join(', ') + '.' : ''; }
+    else { const nm = steal(); extra = nm ? ' 💔 Na fuga, levou a joia ' + nm + '. Vença uma próxima batalha para recuperá-la.' : ' Você não tinha joia extra, então nada foi roubado. A Criação continua com você.'; }
+    say(win ? '🏆 Vitória!' : '💫 Você perdeu esta luta', T(win ? B.F.win || B.f.C.win : B.f.C.lose) + extra); render();
+  }
+
+  /* ---------- roubo e recuperação ---------- */
+  function jname(id) { return String(id).indexOf('br') === 0 ? G.JewelsBR.label(id) : G.Jewels.get(id).name; }
+  function holder() { return ({ beija: 'beija-flor', capi: 'capivara-raivosa', sapo: 'sapo-verde' })[B && B.f.C.kind] || 'fugitivo'; }
+  function steal() {
+    const L = G.Jewels.carried().filter(function (id) { return id !== 1; }).concat(G.JewelsBR ? G.JewelsBR.carried() : []);
+    if (!L.length) return '';
+    const id = pick(L), br = String(id).indexOf('br') === 0, J = S.battle.jewels, who = holder();
+    if (br ? !G.JewelsBR.lose(id) : !G.Jewels.lose(id)) return '';
+    if (br) J.brazil.status[id] = 'stolen'; else J.status[id] = 'stolen';
+    J.owners = J.owners || {}; J.holders = J.holders || {}; J.owners[id] = who; J.holders[who] = (J.holders[who] || []).filter(function (x) { return x !== id; }).concat([id]);
+    J.recovered = (J.recovered || []).filter(function (x) { return x !== id; });
+    store().loot.push({ id: id, by: who, n: B.n });
+    if (G.Campaign) G.Campaign.record('joia roubada:' + id, { by: who });
+    G.Events.emit('jewels:changed', {}); G.Events.emit('battle:changed', {});
+    return jname(id);
+  }
+  function returnLoot() {   // qualquer vitória devolve o que foi levado nas derrotas
+    if (!on()) return []; const s = store(), L = s.loot.slice(); s.loot = [];
+    const J = S.battle.jewels, out = [];
+    L.forEach(function (x) { const st = String(x.id).indexOf('br') === 0 ? J.brazil.status[x.id] : J.status[x.id]; if (st !== 'stolen') return; G.Combat.recover(x.id); out.push(jname(x.id)); });
+    G.Events.emit('battle:changed', {}); return out;
+  }
+
+  /* ---------- opções ---------- */
+  function tal() { return (G.Talisman && G.Talisman.forPhase(B.n)) || { name: 'Talismã', desc: '', color: '#ffe27a', draw: function () {} }; }
+  function powers() { return G.Jewels.carried().filter(function (id) { return POW[id] && G.Jewels.isActive(id); }).concat(G.JewelsBR ? G.JewelsBR.carried().filter(function (id) { return POW[id]; }) : []); }
+  function powName(id) { return POW[id].name || (String(id).indexOf('br') === 0 ? G.JewelsBR.label(id) : G.Jewels.powerName(id)); }
+  function powOk(id) { const P = POW[id]; return !!P && powers().indexOf(id) >= 0 && !(P.max && (B.uses[id] || 0) >= P.max); }
+  function opt(k, ico, title, sub, fn, dis, cls) {
+    const b = h('button', { type: 'button', class: 'tb-opt ' + (cls || ''), onclick: fn }, [typeof ico === 'string' ? h('span', { class: 'ic', text: ico }) : h('span', { class: 'ic' }, [ico]), h('span', { class: 'tx' }, [h('b', { text: title }), h('small', { text: sub })])]);
+    b.disabled = !!dis; b.dataset.k = k; return b;
+  }
+  function render() {
+    if (!el) return; const c = ui.opts, choosing = B.ph === 'choose';
+    ui.time.classList.toggle('hide', !choosing); c.classList.toggle('one', !choosing); ui.run.hidden = B.ph === 'end';
+    ui.tag.hidden = true;
+    if (B.ph === 'end') { c.replaceChildren(h('button', { type: 'button', class: 'tb-go', onclick: function () { close(B.win, B.win ? 'win' : 'lose'); } }, [h('b', { text: 'Continuar ▸' })])); return; }
+    if (B.ph !== 'choose') { c.replaceChildren(h('button', { type: 'button', class: 'tb-go dim', onclick: skip }, [h('b', { text: 'Toque para avançar ▸' })])); if (B.ph === 'result') { ui.tag.hidden = false; ui.tag.textContent = B.res.lab; ui.tag.className = 'tb-tag q' + (B.res.key === 'heal' ? 1 : B.res.q); } return; }
+    if (B.view === 'power') {
+      const L = powers().map(function (id) { const P = POW[id], ok = powOk(id), again = B.last && B.last.kind === 'power' && B.last.id === id && !P.heal; return opt('p' + id, G.Jewels.iconCanvas(id, 26), powName(id), ok ? (again ? 'Repetido agora: sai mais fraco.' : P.tip) : 'Já foi usado nesta batalha', function () { choose('power', id); }, !ok, 'pw'); });
+      c.replaceChildren.apply(c, L.concat([opt('back', '↩', 'Voltar', 'Ver as outras opções', function () { B.view = 'main'; render(); })])); return;
+    }
+    const d = tal(), n = powers().filter(powOk).length;
+    c.replaceChildren(
+      opt('punch', '👊', 'Soco', B.lock === 'punch' ? 'Você não consegue usar neste turno' : 'Dano pequeno, mas confiável', function () { choose('punch'); }, B.lock === 'punch', 'a'),
+      opt('power', '💎', 'Poder', n ? 'Usar uma das suas joias (' + n + ')' : 'Nenhum poder disponível agora', function () { B.view = 'power'; render(); }, !n, 'b'),
+      opt('talis', '✨', 'Talismã (' + B.talis + ')', B.talis > 0 ? B.F.tip || d.desc : 'Os usos desta batalha acabaram', function () { choose('talis'); }, B.talis <= 0, 'c'),
+      opt('dodge', '💨', 'Esquiva', B.lock === 'dodge' ? 'Você não consegue usar neste turno' : 'Evita o golpe, sem causar dano', function () { choose('dodge'); }, B.lock === 'dodge', 'd'));
+  }
+  function skip() { if (!B) return; if (B.t < 0.25) return; if (B.ph === 'intro' || B.ph === 'half') { nextTurn(); render(); } else if (B.ph === 'tell') { B.ph = 'choose'; B.t = 0; render(); } else if (B.ph === 'result') after(); }
+  function say(who, text) { if (!ui.who) return; ui.who.textContent = who; ui.text.textContent = text; }
+
+  /* ---------- tela ---------- */
+  function build() {
+    const bar = function (cls, name) { const i = h('i'), g = h('em'), v = h('span'); const w = h('div', { class: 'tb-hp ' + cls }, [h('div', { class: 'nm' }, [h('b', { text: name }), v]), h('div', { class: 'br' }, [g, i])]); return { w: w, i: i, g: g, v: v }; };
+    cv = h('canvas'); cx = cv.getContext('2d');
+    ui = { p: bar('me', S.name || 'Você'), f: bar('foe', B.f.name), mini: h('div', { class: 'tb-mini' }), who: h('b', { class: 'tb-who' }), text: h('p', { class: 'tb-text', 'aria-live': 'polite' }), opts: h('div', { class: 'tb-opts' }), tag: h('span', { class: 'tb-tag', hidden: true }), sec: h('b', { text: '15' }), ti: h('i') };
+    ui.time = h('div', { class: 'tb-time hide' }, [h('div', { class: 'br' }, [ui.ti]), ui.sec]);
+    ui.f.nm = ui.f.w.querySelector('.nm b'); ui.f.w.append(ui.mini);
+    let sure = 0;
+    const run = h('button', { type: 'button', class: 'tb-run', text: 'Sair da luta', onclick: function () { if (B.ph === 'end') return; if (Date.now() - sure > 3000) { sure = Date.now(); run.textContent = 'Toque de novo para sair'; setTimeout(function () { run.textContent = 'Sair da luta'; }, 3000); return; } close(false, 'run'); } });
+    ui.run = run;
+    el = h('div', { id: 'turn-battle' }, [h('div', { class: 'tb-scene' }, [cv, h('div', { class: 'tb-top' }, [ui.p.w, run, ui.f.w]), ui.tag]), h('div', { class: 'tb-panel' }, [h('div', { class: 'tb-say' }, [ui.who, ui.text, ui.time]), ui.opts])]);
+    ['pointerdown', 'touchstart'].forEach(function (e) { el.addEventListener(e, function (x) { x.stopPropagation(); }); });
+    document.body.append(el); paint(); render();
+  }
+  function paint() {   // nome, cor e lista dos outros adversários
+    if (!ui.f) return; const f = B.f; ui.f.nm.textContent = f.name; ui.f.i.style.background = f.C.col;
+    ui.mini.hidden = B.L.length < 2; ui.mini.replaceChildren.apply(ui.mini, B.L.filter(function (x) { return x !== f; }).map(function (x) { return h('span', { class: x.hp > 0 ? '' : 'out', text: x.name + ' ' + (x.hp > 0 ? x.hp : '✕') }); }));
+  }
+  function num(side, text, col) { B.fx.push({ k: 'num', s: side, text: text, col: col, t: 0, d: 1.1 }); }
+  function burst(side, n, cols) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = rnd(40, 130); B.fx.push({ k: 'dot', s: side, x: 0, y: -42, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, t: 0, d: rnd(0.35, 0.7), r: rnd(1.4, 3.2), col: cols[i % cols.length] }); } }
+
+  const ACT = 0.75, HIT = 0.45;   // duração da cena e momento do impacto
+  function frame(dt) {
+    if (!B) return; B.clock += dt; B.t += dt; B.shake = Math.max(0, B.shake - dt * 18); B.phit = Math.max(0, (B.phit || 0) - dt); B.fhit = Math.max(0, (B.fhit || 0) - dt);
+    for (let i = B.fx.length - 1; i >= 0; i--) { const f = B.fx[i]; f.t += dt; if (f.k === 'dot') { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 200 * dt; } if (f.t >= f.d) B.fx.splice(i, 1); }
+    if (B.ph === 'intro' && B.t > 2.2) { nextTurn(); render(); }
+    else if (B.ph === 'tell' && B.t > 1.1) { B.ph = 'choose'; B.t = 0; render(); }
+    else if (B.ph === 'choose') { B.left -= dt; if (B.left <= 0) { B.left = 0; choose('none'); } }
+    else if (B.ph === 'act') { if (!B.did && B.t >= HIT) { B.did = true; apply(); } if (B.t >= ACT) { B.ph = 'result'; B.t = 0; say(B.res.title, B.res.post); render(); } }
+    else if (B.ph === 'result' && B.t > 4.5) after();
+    else if (B.ph === 'half' && B.t > 3) { nextTurn(); render(); }
+    if (!B || !el) return;
+    B.shownP += (B.hp - B.shownP) * Math.min(1, dt * 4); const f = B.f; f.shown += (f.hp - f.shown) * Math.min(1, dt * 4);
+    ui.p.i.style.width = B.hp / HP * 100 + '%'; ui.p.g.style.width = B.shownP / HP * 100 + '%'; ui.p.v.textContent = B.hp + '/' + HP;
+    ui.f.i.style.width = f.hp / f.max * 100 + '%'; ui.f.g.style.width = f.shown / f.max * 100 + '%'; ui.f.v.textContent = f.hp + '/' + f.max;
+    if (B.ph === 'choose') { const s = String(Math.ceil(B.left)); if (ui.sec.textContent !== s) ui.sec.textContent = s; ui.ti.style.width = B.left / TIME * 100 + '%'; ui.time.classList.toggle('low', B.left <= 5); }
+    draw();
+  }
+  function ease(k) { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); }
+  function draw() {
+    const w = cv.clientWidth, H = cv.clientHeight, d = Math.min(2, window.devicePixelRatio || 1); if (!w || !H) return;
+    if (cv.width !== Math.round(w * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(w * d); cv.height = Math.round(H * d); }
+    const c = cx, t = B.clock, gy = H * 0.86; c.setTransform(d, 0, 0, d, 0, 0);
+    if (B.shake) c.translate(rnd(-1, 1) * B.shake * 0.6, rnd(-1, 1) * B.shake * 0.4);
+    /* fundo: céu, telhados de Paris e rua */
+    const g = c.createLinearGradient(0, 0, 0, gy); g.addColorStop(0, B.F.bg[0]); g.addColorStop(0.75, B.F.bg[1]); g.addColorStop(1, B.F.bg[2]); c.fillStyle = g; c.fillRect(-20, -20, w + 40, H + 40);
+    const base = gy - H * 0.14; c.fillStyle = B.F.bg[0]; c.globalAlpha = 0.55;
+    for (let x = -30, i = 0; x < w + 60; i++) { const bw = 46 + (i * 37) % 40, bh = H * (0.16 + ((i * 53) % 30) / 100); c.fillRect(x, base - bh, bw, bh + H * 0.14); c.beginPath(); c.moveTo(x - 3, base - bh); c.lineTo(x + 8, base - bh - 12); c.lineTo(x + bw - 8, base - bh - 12); c.lineTo(x + bw + 3, base - bh); c.fill(); x += bw; }
+    const ex = w / 2, eh = H * 0.62; c.beginPath(); c.moveTo(ex, base - eh); c.quadraticCurveTo(ex + 5, base - eh * 0.4, ex + eh * 0.2, base); c.lineTo(ex + eh * 0.1, base); c.quadraticCurveTo(ex, base - eh * 0.2, ex - eh * 0.1, base); c.lineTo(ex - eh * 0.2, base); c.quadraticCurveTo(ex - 5, base - eh * 0.4, ex, base - eh); c.fill();
+    c.globalAlpha = 1; c.fillStyle = '#3f3b52'; c.fillRect(-20, base, w + 40, H); c.fillStyle = '#57526e'; c.fillRect(-20, base, w + 40, 5);
+    c.fillStyle = 'rgba(253,230,138,.5)'; for (let x = 10; x < w; x += 70) c.fillRect(x, H * 0.95, 34, 3);
+    /* personagens */
+    const k = Math.min(H * 0.53 / 88, w / 300), W = w / k, py = gy / k, X = [W * 0.27, W * 0.73], m = B.mv || {}, a = B.act, r = B.res;
+    c.scale(k, k);
+    let po = 0, fo = 0, ang = 0, fang = 0, raise = 0, fl = 0, gap = X[1] - X[0] - 26;
+    const act = B.ph === 'act' ? B.t : -1, go = act >= 0 ? Math.sin(clamp(act / ACT, 0, 1) * Math.PI) : 0;
+    const strikes = act >= 0 && m.dmg > 0 && !(r.q === 2 && (r.key === 'punch' || r.key === 'atk')), wait = B.ph === 'choose' || B.ph === 'tell', kd = m.as || B.f.C.kind || (B.f.C.mg === 'rainha' ? 'beija' : ''), near = !(r && r.q === 2 && r.key !== 'dodge');
+    let lift = 0, fa = 1;
+    if (act >= 0 && a.kind === 'punch') po = go * gap * (m.fx === 'charge' && strikes ? 0.45 : 0.92);
+    if (act >= 0 && a.kind === 'dodge') { po = -go * 34; fl = go * 8; }
+    if (act >= 0 && a.kind === 'power' && (a.id === 17 || a.id === 'br1' || a.id === 15 || a.id === 8)) po = go * gap * 0.9;
+    if (act >= 0 && (a.kind === 'power' || a.kind === 'talis')) raise = Math.min(1, act * 5);
+    if (strikes && m.fx === 'charge') fo = -go * gap * (a.kind === 'punch' ? 0.45 : r.q === 2 && r.key !== 'dodge' ? 0.55 : 0.95);
+    if (m.fx === 'leap' && strikes) { fo = -go * gap * 0.95; lift = Math.sin(clamp(act / ACT, 0, 1) * TAU) > 0 ? Math.sin(clamp(act / ACT, 0, 1) * TAU) * 60 : 0; }
+    if (m.fx === 'vanish') { if (wait) fa = 0.1; else if (strikes && act < ACT * 0.9) fo = X[0] - X[1] - 30; }
+    if (m.fx === 'circle' && (wait || strikes)) fa = wait ? 0.15 : 0.5;
+    if (m.fx === 'mist' && m.id !== 'casulo' && (wait || act >= 0)) fa = 0.35;
+    if (m.fx === 'pull' && wait) po = 5 + Math.sin(t * 8) * 2;
+    if (m.fx === 'pushw' && wait) po = -5 + Math.sin(t * 9) * 2;
+    if (m.fx === 'circle' && strikes) { fo = -go * gap * 0.9; }
+    if (m.fx === 'pull' && strikes && a.kind !== 'punch') po = go * gap * 0.7 * (near ? 1 : 0.3);
+    if (B.ph === 'choose' || B.ph === 'tell') { if (m.bait) fo = -10 + Math.sin(t * 3) * 4; else if (m.fx === 'charge') fo = 6 + Math.sin(t * 9) * 1.5; else if (m.fx === 'aura' || m.fx === 'shots') fo = Math.sin(t * 14) * 0.8; }
+    if (B.phit > 0) po -= B.phit * 22; if (B.fhit > 0) fo += B.fhit * 22;
+    if (B.ph === 'end') { const q = ease(B.t / 0.6); if (B.win) fang = q * 1.35; else ang = -q * 1.35; }
+    const pu = X[0] + po, fu = X[1] + fo, hop = (kd === 'beija' ? 5 + Math.sin(t * 4) * 3 : 0) + lift;
+    B.L.filter(function (f) { return f !== B.f && f.hp > 0; }).forEach(function (f, i) { c.save(); c.globalAlpha = 0.85; c.translate(X[1] + 32 + i * 25, py - 5 - i * 3); c.scale(0.76, 0.76); foe(c, f, {}, t, false); c.restore(); });   // quem espera a vez
+    B.A.forEach(function (f, i) { const go2 = B.helper === f ? Math.sin(clamp(B.t / 0.7, 0, 1) * Math.PI) * (X[1] - X[0]) : 0; c.save(); c.globalAlpha = 0.9; c.translate(X[0] - 24 - i * 17 + go2, py - 5 - i * 3); c.scale(-0.72, 0.72); foe(c, f, {}, t, false); c.restore(); });   // aliados atrás de você
+    if (m.combo && (wait || strikes)) { const o = B.L.filter(function (f) { return f !== B.f && f.hp > 0; })[0]; if (o) shot(c, { shot: o.C.kind === 'capi' ? 'amber' : o.C.kind === 'sapo' ? 'bubble' : o.C.kind === 'beija' ? 'feather' : 'card' }, X[1] + 8 + Math.sin(t * 6) * 3, py - 62, 0, t); }
+    if (B.ph === 'choose' || B.ph === 'tell' || strikes) back(c, m, X[1] + fo, py, t);
+    who(c, pu, py - fl, ang, function () { const st = { facing: 'right', moving: act >= 0 && Math.abs(po) > 4, phase: t * 9 }, fx = { raise: raise, glow: raise * 0.5, whiten: B.phit > 0 ? 0.6 : 0 }; if (G.Jewels) G.Character.wear(G.Jewels.onBody()); G.Character.draw(c, 0, 0, G.Unify ? G.Unify.look(S.displayLook) : S.displayLook, st, fx); });
+    who(c, fu, py - (B.ph === 'end' && B.win ? 0 : hop), fang, function () { c.globalAlpha = fa; foe(c, B.f, m, t, strikes); c.globalAlpha = 1; });
+    front(c, m, a, r, act, pu, fu, py, t, strikes, X);
+    if (B.f.stuck > 0 || m.stuck) { c.strokeStyle = '#fde047'; c.lineWidth = 2; for (let i = 0; i < 3; i++) { c.beginPath(); c.ellipse(fu, py - 16 - i * 20, 17, 6, Math.sin(t * 3 + i) * 0.2, 0, TAU); c.stroke(); } }
+    if (B.lock && B.ph === 'choose') { c.strokeStyle = '#f59e0b'; c.lineWidth = 2; c.setLineDash([4, 3]); c.lineDashOffset = t * 18; c.beginPath(); c.ellipse(pu, py + 1, 20, 7, 0, 0, TAU); c.stroke(); c.setLineDash([]); }
+    B.fx.forEach(function (f) { let x = f.s ? fu : pu; if (f.k === 'dot') { c.globalAlpha = 1 - f.t / f.d; c.fillStyle = f.col; c.beginPath(); c.arc(x + f.x, py + f.y, f.r, 0, TAU); c.fill(); c.globalAlpha = 1; } else { const y = py - 46 - ease(f.t / 0.5) * 14; x += f.s ? 36 : -36; c.globalAlpha = Math.min(1, (f.d - f.t) * 3); c.font = '900 17px system-ui'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = 'rgba(20,10,30,.85)'; c.strokeText(f.text, x, y); c.fillStyle = f.col; c.fillText(f.text, x, y); c.globalAlpha = 1; } });
+  }
+  function who(c, x, y, ang, fn) { const s0 = S.time; c.save(); c.translate(x, y); if (ang) c.rotate(ang); S.time = B.clock; try { fn(); } finally { S.time = s0; c.restore(); } }
+  function wings(c, t, m) {   // asas da Borboleta Escura
+    const fl = 0.86 + Math.sin(t * (m.id === 'vendaval' ? 14 : 4)) * 0.14, big = m.id === 'vendaval' ? 1.35 : 1;
+    [-1, 1].forEach(function (q) { c.save(); c.translate(q * 3, -44); c.scale(q * fl * big, big); const g = c.createLinearGradient(0, -40, 50, 20); g.addColorStop(0, '#2e1065'); g.addColorStop(0.6, '#6d28d9'); g.addColorStop(1, '#c026d3'); c.fillStyle = g; c.strokeStyle = '#0b0618'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(8, -46, 48, -50, 46, -18); c.bezierCurveTo(44, 0, 20, 6, 0, 4); c.fill(); c.stroke(); c.beginPath(); c.moveTo(0, 4); c.bezierCurveTo(24, 6, 38, 18, 28, 32); c.bezierCurveTo(16, 42, 4, 22, 0, 8); c.fill(); c.stroke();
+      c.fillStyle = 'rgba(233,213,255,.85)'; [[33, -28, 4.5], [38, -16, 2.6], [22, 22, 3.2]].forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], p[2], 0, TAU); c.fill(); }); c.restore(); });
+  }
+  function foe(c, f, m, t, strikes) {
+    const me = f === B.f, wait = B.ph === 'choose' || B.ph === 'tell', C = f.C;
+    const n = Object.assign({}, f.npc, { x: 0, y: 0, facing: 'left', moving: strikes && m.fx === 'charge', phase: t * 9, lift: 0, foe: null, pas: null, arcCtl: null }), wh = me && B.fhit > 0 ? 0.7 : me && wait && (m.fx === 'aura' || m.charge) ? 0.12 + 0.12 * Math.sin(t * 12) : 0;
+    const fx = { whiten: wh, raise: me && (m.fx === 'shots' || m.fx === 'aura' || m.fx === 'bolt' || m.fx === 'stomp' || m.fx === 'pull' || m.fx === 'pushw' || m.fx === 'wave') && B.ph !== 'end' ? 0.7 : 0 };
+    if (C.type) {
+      const sc = G.Config.CHAR_SCALE * (f.key === 'colossus' ? 1.28 : 1);
+      if (me && m.fx === 'copies' && (wait || strikes)) [-26, 26, 46].forEach(function (x, i) { c.save(); c.globalAlpha *= 0.55; c.translate(x, -3 - i * 2); G.Transmission.drawAs(c, n, C.type, fx, sc); c.restore(); });
+      G.Transmission.drawAs(c, n, C.type, fx, sc); return;
+    }
+    if (C.mg) {
+      let lk = f.npc.look;
+      if (C.mg === 'copia') { lk = S.displayLook; if (G.Jewels) G.Character.wear(G.Jewels.onBody()); }
+      else if (C.mg === 'mascara' && m.as) { n.villain = m.as; lk = vlook(m.as); }
+      else if (C.mg === 'rainha') { lk = Object.assign({}, lk, { top: { style: 'biker', color: '#1e1033', inner: '#7c3aed', trim: '#e9d5ff' }, bottom: { style: 'pants', color: '#1e1033' }, shoes: { style: 'boots', color: '#4c1d95' } }); wings(c, t, m); }
+      if (C.mg === 'copia') { const g = c.createRadialGradient(0, -38, 6, 0, -38, 46); g.addColorStop(0, 'rgba(192,38,211,.55)'); g.addColorStop(1, 'rgba(192,38,211,0)'); c.fillStyle = g; c.fillRect(-46, -84, 92, 92); }
+      if (me && m.fx === 'copies' && (wait || strikes)) ['beija', 'capi', 'sapo'].forEach(function (k, i) { c.save(); c.globalAlpha *= 0.7; c.translate([-27, 27, 50][i], -4 - i * 2); G.Character.draw(c, 0, 0, vlook(k), Object.assign({}, n, { villain: null }), fx); c.restore(); });
+      G.Character.draw(c, 0, 0, lk, n, fx);
+      if (C.mg === 'mascara' && m.as) { n.ai = { mode: 'fight', alpha: 1 }; c.save(); c.translate(m.as === 'capi' ? 2 : 1, m.as === 'beija' ? 12 : m.as === 'capi' ? 9 : 0); G.Arc.drawOn(c, n); c.restore(); }
+      if (C.mg === 'rainha') { c.strokeStyle = '#c4b5fd'; c.lineWidth = 1.6; [-1, 1].forEach(function (q) { c.beginPath(); c.moveTo(q * 3, -78); c.quadraticCurveTo(q * 5 - 4, -92, q * 9 - 5, -95); c.stroke(); }); const p = 3 + Math.sin(t * 7) * 1.2 + (f.half ? 2 : 0), g = c.createRadialGradient(-3, -44, 0.5, -3, -44, p * 3); g.addColorStop(0, '#fff'); g.addColorStop(0.35, '#e879f9'); g.addColorStop(1, 'rgba(232,121,249,0)'); c.fillStyle = g; c.beginPath(); c.arc(-3, -44, p * 3, 0, TAU); c.fill(); if (m.id === 'casulo' && (wait || strikes)) { c.fillStyle = 'rgba(30,16,51,.92)'; c.strokeStyle = '#7c3aed'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(0, -40, 21, 45, 0, 0, TAU); c.fill(); c.stroke(); for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(0, -72 + i * 13, 20 - Math.abs(i - 2.5) * 3, 4, 0.2, 0, Math.PI); c.stroke(); } } }
+      return;
+    }
+    n.ai = Object.assign({}, f.npc.ai, { mode: 'fight', alpha: 1, tele: 0, leap: null, cast: 0, dash: strikes && m.fx === 'charge' ? {} : null, charge: m.id === 'dominacao' ? 1 : 0 });
+    G.Arc.drawUnder(c, n); G.Character.draw(c, 0, 0, n.look, n, fx); c.save(); c.translate(C.kind === 'capi' ? 2 : 1, C.kind === 'beija' ? 12 : C.kind === 'capi' ? 9 : 0); G.Arc.drawOn(c, n); c.restore();
+  }
+  /* sinais do golpe anunciado, atrás do adversário */
+  function back(c, m, x, y, t) {
+    if (m.fx === 'aura' || m.charge || B.f.charged) { const r = 40 + Math.sin(t * 6) * 5, g = c.createRadialGradient(x, y - 38, 4, x, y - 38, r); g.addColorStop(0, B.f.charged || m.charge ? 'rgba(239,68,68,.65)' : m.id === 'multidao' ? 'rgba(245,158,11,.65)' : m.id === 'rugido' ? 'rgba(30,16,51,.9)' : m.id === 'esporos' || m.id === 'falsa' ? 'rgba(250,204,21,.7)' : m.id === 'convite' || m.id === 'rachadura' ? 'rgba(192,38,211,.75)' : m.id === 'espetaculo' || m.id === 'plateia' ? 'rgba(248,113,113,.65)' : 'rgba(224,242,254,.85)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(x - 60, y - 98, 120, 120); }
+    if (m.fx === 'charge' && !m.bait) { c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 2; for (let i = 0; i < 4; i++) { const o = (t * 40 + i * 13) % 30; c.beginPath(); c.moveTo(x + 22 + o, y - 16 - i * 15); c.lineTo(x + 36 + o, y - 16 - i * 15); c.stroke(); } }
+    if (m.fx === 'wave' && B.ph !== 'act') { const q = 50 + Math.sin(t * 3) * 4; c.fillStyle = 'rgba(14,165,233,.75)'; c.beginPath(); c.moveTo(x - 18, y + 4); c.quadraticCurveTo(x - 30, y - q - 30, x + 16, y - q - 34); c.lineTo(x + 90, y - q - 20); c.lineTo(x + 90, y + 4); c.fill(); c.strokeStyle = '#e0f2fe'; c.lineWidth = 3; c.beginPath(); c.moveTo(x - 24, y - q); c.quadraticCurveTo(x - 10, y - q - 34, x + 20, y - q - 34); c.stroke(); }
+    if (m.id === 'multidao' || m.id === 'plateia') for (let i = 0; i < 4; i++) { const q = x + 24 + i * 11, b = Math.sin(t * 6 + i) * 2; c.fillStyle = 'rgba(40,24,12,.8)'; c.beginPath(); c.arc(q, y - 44 + b - (i % 2) * 6, 6, 0, TAU); c.fill(); c.fillRect(q - 6, y - 38 + b - (i % 2) * 6, 12, 36); c.fillStyle = '#f59e0b'; c.fillRect(q - 3.5, y - 46 + b - (i % 2) * 6, 2.4, 2); c.fillRect(q + 1, y - 46 + b - (i % 2) * 6, 2.4, 2); }
+  }
+  function ice(c, x, y, s, rot) { c.save(); c.translate(x, y); c.rotate(rot); c.fillStyle = '#e0f2fe'; c.strokeStyle = '#0ea5e9'; c.lineWidth = 1; c.beginPath(); c.moveTo(-14 * s, 0); c.lineTo(6 * s, -4 * s); c.lineTo(9 * s, 0); c.lineTo(6 * s, 4 * s); c.closePath(); c.fill(); c.stroke(); c.restore(); }
+  function shot(c, m, x, y, i, t) {
+    const k = m.shot || (m.id === 'estacas' ? 'ice' : m.id === 'dominacao' ? 'amber' : 'feather');
+    if (k === 'ice') return ice(c, x, y, 1, 0);
+    if (k === 'amber') { const g = c.createRadialGradient(x, y, 1, x, y, 14); g.addColorStop(0, '#fff7d6'); g.addColorStop(0.5, 'rgba(245,158,11,.85)'); g.addColorStop(1, 'rgba(194,65,12,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 14, 0, TAU); c.fill(); return; }
+    c.save(); c.translate(x, y); c.lineWidth = 1; c.strokeStyle = 'rgba(20,10,30,.6)';
+    if (k === 'hail') { c.fillStyle = '#e0f2fe'; c.beginPath(); c.arc(0, 0, 4.5, 0, TAU); c.fill(); c.stroke(); }
+    else if (k === 'rock') { c.rotate(t * 3 + i); c.fillStyle = '#78716c'; c.beginPath(); [[-12, -4], [-4, -12], [9, -8], [12, 5], [1, 12], [-10, 7]].forEach(function (q) { c.lineTo(q[0], q[1]); }); c.closePath(); c.fill(); c.stroke(); }
+    else if (k === 'junk') { c.rotate(t * 2 + i * 2); if (i % 3 === 0) { c.fillStyle = '#ef4444'; c.beginPath(); for (let q = 0; q < 8; q++) c.lineTo(Math.cos(q * TAU / 8 + 0.39) * 9, Math.sin(q * TAU / 8 + 0.39) * 9); c.closePath(); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.fillRect(-5, -1.4, 10, 2.8); } else if (i % 3 === 1) { c.fillStyle = '#94a3b8'; c.fillRect(-5, -7, 10, 14); c.strokeRect(-5, -7, 10, 14); c.fillStyle = '#2563eb'; c.fillRect(-5, -3, 10, 6); } else { c.strokeStyle = '#334155'; c.lineWidth = 1.8; [-7, 7].forEach(function (q) { c.beginPath(); c.arc(q, 3, 5, 0, TAU); c.stroke(); }); c.beginPath(); c.moveTo(-7, 3); c.lineTo(-1, -5); c.lineTo(5, -5); c.lineTo(7, 3); c.stroke(); } }
+    else if (k === 'hand') { c.fillStyle = 'rgba(153,246,228,.75)'; c.beginPath(); c.arc(0, 0, 6, 0, TAU); c.fill(); for (let q = 0; q < 4; q++) c.fillRect(-13, -6 + q * 3.2, 9, 2.2); }
+    else if (k === 'thread') { c.strokeStyle = '#ef4444'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(60, Math.sin(t * 6 + i) * 6); c.quadraticCurveTo(24, Math.sin(t * 8 + i) * 12, -6, 0); c.stroke(); c.beginPath(); c.arc(-8, 0, 3, 0, TAU); c.stroke(); }
+    else if (k === 'glitter') { for (let q = 0; q < 5; q++) { c.fillStyle = q % 2 ? '#fde047' : '#f0abfc'; c.beginPath(); c.arc(Math.sin(q * 2.3 + t * 4 + i) * 9, Math.cos(q * 1.7 + t * 5) * 7, 2, 0, TAU); c.fill(); } }
+    else if (k === 'moth') { const w = 0.5 + Math.abs(Math.sin(t * 16 + i)) * 0.6; [-1, 1].forEach(function (q) { c.fillStyle = '#4c1d95'; c.beginPath(); c.ellipse(0, q * 5 * w, 6, 5 * w, q * 0.4, 0, TAU); c.fill(); c.stroke(); }); c.fillStyle = '#e9d5ff'; c.fillRect(-4, -1, 8, 2); }
+    else if (k === 'card') { c.rotate(Math.sin(t * 5 + i) * 0.4); c.fillStyle = '#faf5ff'; c.fillRect(-5, -7, 10, 14); c.strokeRect(-5, -7, 10, 14); c.fillStyle = i % 2 ? '#a855f7' : '#e11d48'; c.beginPath(); c.moveTo(0, -4); c.lineTo(3, 0); c.lineTo(0, 4); c.lineTo(-3, 0); c.fill(); }
+    else if (k === 'water') { c.fillStyle = '#38bdf8'; c.beginPath(); c.moveTo(-9, 0); c.quadraticCurveTo(2, -6, 7, 0); c.quadraticCurveTo(2, 6, -9, 0); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(2, -1.5, 1.4, 0, TAU); c.fill(); }
+    else if (k === 'bubble') { c.fillStyle = 'rgba(45,212,191,.45)'; c.strokeStyle = '#a7f3d0'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 15 + Math.sin(t * 5), 0, TAU); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(-5, -6, 3, 4.5, 0.6, 0, TAU); c.fill(); }
+    else { c.fillStyle = i % 2 ? '#34d399' : '#f472b6'; c.strokeStyle = '#fff'; c.lineWidth = 0.8; c.beginPath(); c.ellipse(0, 0, 10, 3, 0, 0, TAU); c.fill(); c.stroke(); }
+    c.restore();
+  }
+  /* golpes, poderes e talismã em cena */
+  function front(c, m, a, r, act, pu, fu, py, t, strikes, X) {
+    const wait = B.ph === 'choose' || B.ph === 'tell';
+    if (m.fx === 'shots') {
+      const n = m.n || (m.id === 'dominacao' ? 1 : 3);
+      for (let i = 0; i < n; i++) { const yy = py - 46 - (i - (n - 1) / 2) * 15; if (wait) shot(c, m, fu - 24 + Math.sin(t * 5 + i) * 2, yy, i, t); else if (strikes) { const k = clamp(act / HIT - i * 0.08, 0, 1.6), end = r.q === 2 && r.key !== 'dodge' ? 0.72 : 1.6; if (k < Math.min(end, r.q < 2 ? 1 : end)) shot(c, m, X[1] - 24 + (X[0] - X[1] + 24) * k, yy, i, t); } }
+    }
+    if (m.fx === 'ground' && (wait || strikes)) { const q = wait ? 0.35 + 0.05 * Math.sin(t * 4) : clamp(act / HIT, 0.35, 1); c.fillStyle = m.id === 'onda' ? 'rgba(74,222,128,.8)' : 'rgba(186,230,253,.9)'; c.beginPath(); c.ellipse(X[1] + (X[0] - X[1]) * q * 0.5, py + 2, 24 + (X[1] - X[0]) * q * 0.62, 8, 0, 0, TAU); c.fill(); c.strokeStyle = '#fff'; c.stroke(); }
+    if (m.fx === 'wall' && (wait || (act >= 0 && !(r.q === 2 && B.did)))) for (let i = 0; i < 3; i++) { c.fillStyle = m.col ? (i % 2 ? '#64748b' : '#94a3b8') : i % 2 ? 'rgba(186,230,253,.88)' : 'rgba(224,242,254,.9)'; c.strokeStyle = m.col ? '#334155' : '#38bdf8'; c.lineWidth = 1.2; c.beginPath(); c.rect(X[1] - 40, py - 26 * (i + 1), 24, 25); c.fill(); c.stroke(); }
+    if (m.fx === 'bolt') {
+      c.fillStyle = 'rgba(51,65,85,.92)'; if (wait || strikes) { [[-15, 2, 10], [0, -3, 13], [16, 2, 10]].forEach(function (q) { c.beginPath(); c.arc(X[0] + q[0], py - 104 + q[1], q[2], 0, TAU); c.fill(); }); if (wait && Math.sin(t * 17) > 0.7) { c.fillStyle = '#fde047'; c.fillRect(X[0] - 1, py - 94, 2, 9); } }
+      if (strikes && act > HIT * 0.6 && act < HIT * 1.35) { c.strokeStyle = '#fef9c3'; c.lineWidth = 4; c.beginPath(); c.moveTo(X[0], py - 94); [[-9, -78], [6, -62], [-7, -34], [0, 0]].forEach(function (q) { c.lineTo(X[0] + q[0], py + q[1]); }); c.stroke(); }
+    }
+    if (m.fx === 'vanish' && wait) { c.strokeStyle = '#99f6e4'; c.lineWidth = 2.5; c.beginPath(); c.ellipse(X[0] - 30, py + 1, 17 + Math.sin(t * 6) * 2, 6, 0, 0, TAU); c.stroke(); }
+    if (m.fx === 'circle' && (wait || strikes)) { c.lineWidth = 4; for (let i = 0; i < 3; i++) { c.strokeStyle = i % 2 ? 'rgba(253,224,71,.9)' : 'rgba(255,255,255,.8)'; const q = t * 11 + i * 2; c.beginPath(); c.ellipse(X[0], py - 12 - i * 18, 36, 10, 0, q, q + 2.4); c.stroke(); } }
+    if (m.fx === 'leap' && wait) { c.fillStyle = 'rgba(15,10,30,.45)'; c.beginPath(); c.ellipse(X[0], py + 2, 26 + Math.sin(t * 5) * 3, 8, 0, 0, TAU); c.fill(); }
+    if (m.fx === 'pull' && (wait || strikes)) { c.strokeStyle = 'rgba(248,113,113,.85)'; c.lineWidth = 2.5; for (let i = 0; i < 4; i++) { const q = (t * 0.9 + i / 4) % 1, x = X[0] + 26 + (X[1] - X[0] - 52) * q; c.beginPath(); c.arc(x, py - 40, 14, -0.8, 0.8); c.stroke(); } }
+    if (m.fx === 'pushw' && (wait || strikes)) { c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2; for (let i = 0; i < 6; i++) { const q = (t * 1.3 + i * 0.17) % 1, x = X[1] - 20 - (X[1] - X[0] + 30) * q, y = py - 12 - i * 14; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - 14, y - 5, x - 28, y); c.stroke(); } }
+    if (m.fx === 'roots' && (wait || strikes)) { c.strokeStyle = '#4d7c0f'; c.lineWidth = 3.5; c.lineCap = 'round'; const u = wait ? 6 + Math.sin(t * 7) * 2 : 6 + 34 * clamp(act / HIT, 0, 1); [-14, -5, 5, 14].forEach(function (q, i) { c.beginPath(); c.moveTo(X[0] + q, py + 3); c.quadraticCurveTo(X[0] + q + (i % 2 ? 7 : -7), py - u * 0.5, X[0] + q * 0.6, py - u); c.stroke(); }); }
+    if (m.fx === 'mirage' && (wait || strikes)) { c.save(); c.globalAlpha = 0.7 + 0.15 * Math.sin(t * 5); c.fillStyle = '#2e1065'; c.beginPath(); c.ellipse((X[0] + X[1]) / 2, py + 3, 52, 11, 0, 0, TAU); c.fill(); c.strokeStyle = '#c084fc'; c.lineWidth = 2; c.stroke(); c.restore(); }
+    if (m.fx === 'wave' && strikes) { const x = X[1] + (X[0] - X[1] - 30) * clamp(act / ACT * 1.3, 0, 1); c.fillStyle = 'rgba(14,165,233,.7)'; c.beginPath(); c.moveTo(x - 24, py + 4); c.quadraticCurveTo(x - 34, py - 70, x + 10, py - 74); c.quadraticCurveTo(x + 40, py - 40, x + 70, py + 4); c.fill(); }
+    if (m.fx === 'stomp') { if (wait) { c.strokeStyle = 'rgba(253,230,138,.8)'; c.lineWidth = 2; c.beginPath(); c.ellipse(fu, py + 2, 24 + Math.sin(t * 10) * 3, 6, 0, 0, TAU); c.stroke(); } else if (strikes && act > HIT * 0.7) { const k = (act - HIT * 0.7) / 0.5; c.strokeStyle = 'rgba(245,158,11,' + clamp(1 - k, 0, 1) + ')'; c.lineWidth = 5; c.beginPath(); c.ellipse(fu, py + 2, 20 + k * 200, 6 + k * 16, 0, 0, TAU); c.stroke(); } }
+    if ((m.id === 'sopro' || m.id === 'olho' || m.id === 'grito' || m.id === 'pulso' || m.id === 'rugido' || m.id === 'esporos' || m.id === 'espetaculo' || m.id === 'falsa' || m.id === 'rachadura') && strikes && act > 0.1) { const k = clamp((act - 0.1) / HIT, 0, 1), g = c.createLinearGradient(X[1], 0, X[0], 0); g.addColorStop(0, 'rgba(224,242,254,.9)'); g.addColorStop(1, 'rgba(224,242,254,.1)'); c.fillStyle = g; c.beginPath(); c.moveTo(fu - 10, py - 60); c.lineTo(fu - 10 + (X[0] - X[1]) * k, py - 84); c.lineTo(fu - 10 + (X[0] - X[1]) * k, py - 6); c.closePath(); c.fill(); }
+    if (m.id === 'multidao' && strikes) { const k = clamp(act / HIT, 0, 1); c.fillStyle = 'rgba(245,158,11,' + 0.4 * (1 - k * 0.5) + ')'; c.beginPath(); c.arc(X[1] + (X[0] - X[1]) * k, py - 34, 26, 0, TAU); c.fill(); }
+    if (act < 0 || !a) return;
+    if (a.kind === 'power') {
+      const P = POW[a.id];
+      if (P.tag === 'shield') { c.save(); c.globalAlpha = Math.min(1, act * 6) * 0.75; c.strokeStyle = P.col; c.fillStyle = P.col + '33'; c.lineWidth = 3; c.beginPath(); c.ellipse(pu + 4, py - 38, 30, 48, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); }
+      else if (P.tag === 'heal') { c.save(); c.globalAlpha = 0.5 * Math.sin(clamp(act / ACT, 0, 1) * Math.PI); const g = c.createLinearGradient(0, py - 120, 0, py); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, P.col); c.fillStyle = g; c.fillRect(pu - 24, py - 120, 48, 120); c.restore(); }
+      else if (P.tag === 'trick' && a.id !== 18) { c.save(); c.globalAlpha = 0.4; c.fillStyle = P.col; c.beginPath(); c.ellipse(X[0], py - 36, 16, 40, 0, 0, TAU); c.fill(); c.restore(); }
+      else if (a.id !== 15 && a.id !== 8 && a.id !== 'br1') orb(c, pu + 18 + (fu - pu - 18) * clamp(act / HIT, 0, 1), py - 44, P.col, act < HIT);
+    }
+    if (a.kind === 'talis') { const d = tal(), k = clamp(act / HIT, 0, 1), x = pu + (fu - pu) * ease((k - 0.45) / 0.55), y = py - 92 + ease((k - 0.45) / 0.55) * 46, s = 0.42 + 0.12 * Math.sin(k * Math.PI); if (act < HIT + 0.2) { c.save(); c.translate(x, y); const g = c.createRadialGradient(0, 0, 2, 0, 0, 34); g.addColorStop(0, 'rgba(255,255,255,.8)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(-36, -36, 72, 72); c.scale(s, s); d.draw(c); c.restore(); } }
+  }
+  function orb(c, x, y, col, vis) { if (!vis) return; const g = c.createRadialGradient(x, y, 1, x, y, 16); g.addColorStop(0, '#fff'); g.addColorStop(0.4, col); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, 16, 0, TAU); c.fill(); }
+
+  document.addEventListener('keydown', function (e) {   // teclado: 1–4 escolhem, Enter/Espaço avançam
+    if (!B) return; e.stopPropagation(); const i = /^(Digit|Numpad)([1-9])$/.exec(e.code);
+    if (i && B.ph === 'choose') { const L = ui.opts.querySelectorAll('.tb-opt'); if (L[i[2] - 1]) L[i[2] - 1].click(); e.preventDefault(); }
+    else if ((e.code === 'Enter' || e.code === 'Space') && B.ph !== 'choose') { const b = ui.opts.querySelector('.tb-go'); if (b && document.activeElement !== b) { b.click(); e.preventDefault(); } }
+  }, true);
+
+  G.Turns = {
+    CH: CH, FIGHT: FIGHT, POW: POW, covers: covers, start: start, frame: frame, active: function () { return !!B; }, choose: choose, state: function () { return B; }, returnLoot: returnLoot, _skip: skip, _finish: finish,
+    phaseOn: on   // Etapa 2: em todo o modo Batalha, sem os comandos Atacar / Esquiva / Alvo
+  };
+})(window.Game = window.Game || {});
+</script>
+  <script>
+/* INDICATIVO DA CASA DO GUARDIÃO — só no Roleplay. Uma seta ao lado da jogadora (com a distância) e um balão sobre a porta
+   mostram o caminho até a primeira conversa com o Guardião. Depois disso somem (S.progress.guardianMet, salvo). */
+(function (G) {
+  'use strict';
+  const S = G.State, TAU = Math.PI * 2, T = G.Config.TILE;
+  function on() { return !!(G.Mode && G.Mode.is('roleplay') && S.progress && !S.progress.guardianMet && !(G.Evolution && G.Evolution.era() !== 'present')); }
+  const base = G.Guardian.update;
+  G.Guardian.update = function (dt) {
+    base(dt);
+    if (S.menu === 'guardian' && G.Mode && G.Mode.is('roleplay') && S.progress && !S.progress.guardianMet) { S.progress.guardianMet = true; G.Events.emit('progress:changed', {}); }
+  };
+  function label(ctx, s, x, y, size) { ctx.font = '800 ' + size + 'px system-ui'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(30,16,8,.8)'; ctx.strokeText(s, x, y); ctx.fillStyle = '#fff'; ctx.fillText(s, x, y); }
+  const baseOv = G.Guardian.drawOverlay;
+  G.Guardian.drawOverlay = function (ctx) {
+    baseOv(ctx);
+    if (!on() || S.menu) return;
+    const p = S.player, t = S.time, inn = G.Guardian.playerInside(), gd = G.Guardian.npc, d0 = G.Guardian.house.door;
+    const tx = inn ? gd.x : d0.x, ty = inn ? gd.y - 62 : d0.y - 34, by = ty - 14 + Math.sin(t * 4) * 3;   // balão: sobre a porta; dentro da casa, sobre o Guardião
+    if (!(inn && gd.bubble)) {
+      ctx.save(); ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(tx, by - 10, 12, 0, TAU); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(tx - 5, by); ctx.lineTo(tx + 5, by); ctx.lineTo(tx, by + 8); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#7c2d12'; [-5, 0, 5].forEach(function (x) { ctx.beginPath(); ctx.arc(tx + x, by - 10, 1.8, 0, TAU); ctx.fill(); }); ctx.restore();
+    }
+    if (inn) return;
+    const gx = d0.x, gy = d0.y + 14, dx = gx - p.x, dy = gy - p.y, d = Math.hypot(dx, dy); if (d < 200) return;
+    const ux = dx / d, uy = dy / d, x = p.x + ux * 62, y = p.y - 30 + uy * 62;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(uy, ux)); ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-8, -11); ctx.lineTo(-3, 0); ctx.lineTo(-8, 11); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    const lx = p.x + ux * 104, ly = p.y - 28 + uy * 90; ctx.save(); label(ctx, 'Fale com o Guardião', lx, ly - 5, 11.5); label(ctx, Math.round(d / T) + ' m', lx, ly + 8, 11); ctx.restore();
+  };
+})(window.Game = window.Game || {});
+</script>
+  <script>
 /* CICLO DE DIA E NOITE (Atualização Pretensão). Ciclo contínuo de 6 min de jogo:
    dia 3 min · entardecer 1 min · noite 1 min · amanhecer 1 min — transições suaves.
    A escuridão é uma camada desenhada por cima do mundo (não altera o mapa); postes acendem à noite.
@@ -18290,7 +19007,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     else { aim.x = aim.ref.x; aim.y = aim.ref.y; }
   }
   function cycle() {   // personagens próximos → local vazio → você mesma → ...
-    if (!on()) return;
+    if (!on() || (G.Turns && G.Turns.phaseOn())) return;
     const L = candidates(), opts = L.map(function (c) { return c.ref; }).concat(['local', 'self']);
     const cur = aim.kind === 'char' ? aim.ref : aim.kind;
     aim.pick = opts[(opts.indexOf(cur) + 1) % opts.length];
@@ -18337,7 +19054,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     return r;
   };
   function dodge() {
-    if (!on() || S.busy || S.menu || G.Dodge.state || dodgeCd > 0 || recovering()) return false;
+    if (!on() || S.busy || S.menu || G.Dodge.state || dodgeCd > 0 || recovering() || (G.Turns && G.Turns.phaseOn())) return false;
     const p = S.player, v = G.Input.vector(); let dx = v.x, dy = v.y;
     if (!dx && !dy) { const f = dirOf(p.facing); dx = f.x; dy = f.y; }
     const l = Math.hypot(dx, dy) || 1, sp = DODGE.dist / DODGE.dur;
@@ -18357,7 +19074,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
   let atk = null, queued = false, comboStep = 0, comboWin = 0;
   function attack() {
     if (G.PowersBR && G.PowersBR.controlling()) return G.PowersBR.jet();   // Subjugação: o ataque é o Jato d'água do transformado
-    if (!on() || S.busy || S.menu || G.Dodge.state || recovering()) return false;
+    if (!on() || S.busy || S.menu || G.Dodge.state || recovering() || (G.Turns && G.Turns.phaseOn())) return false;
     if (atk) { if (atk.t > atk.m.hit) queued = true; return true; }
     startAttack(comboWin > 0 ? comboStep : 0);
     return true;
@@ -18678,7 +19395,8 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
   let hud = null, bA, bD, bT;
   function syncHud() {
     if (!hud) return;
-    const free = !S.menu && !S.busy;
+    const free = !S.menu && !S.busy, turns = !!(G.Turns && G.Turns.phaseOn());   // fases por escolhas: sem Atacar/Esquiva/Alvo
+    hud.hidden = turns; hud.style.display = turns ? 'none' : '';
     hud.classList.toggle('off', !free);
     bD.classList.toggle('cool', dodgeCd > 0);
     bT.hidden = S.identity !== 'hero';   // sem a transformação não há alvo para escolher
@@ -18968,16 +19686,18 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
    (configurável; por padrão a 19) e está sempre garantida a partir da fase 20. */
 (function (G) {
   'use strict';
-  const S = G.State, TOTAL = 25, READY = 20;
-  const CONTENT = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 19, 20], RESERVED = [14, 18];
+  const S = G.State, TOTAL = 25, READY = 25;
+  const CONTENT = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], RESERVED = [];   // Etapa 3: campanha completa
   const FOURTH_AFTER = 19;   // fase cuja conclusão libera a 4ª vaga (ajustável; precisa ser antes da fase 20)
   const TITLES = [null, 'O Primeiro Poder', 'Primeiro Inimigo Transformado', 'Segundo Antagonista Brasileiro', 'Confronto Duplo', 'A Invasão e o Roubo',
     'Primeiro Inimigo da Transmissão', 'Segundo Inimigo da Transmissão', 'Ameaça Combinada', 'Os Dois Antagonistas Brasileiros', 'Mais um Inimigo da Transmissão', 'Confronto Triplo e Terceira Joia',
-    'Uma Ameaça Superior', 'O Confronto entre os Antagonistas', null, 'O Portador do Sapo Verde', 'Sapo Verde e Beija-flor', 'As Três Joias Brasileiras', null, 'Transmissão e Sapo Verde', 'Confronto de Todos os Antagonistas'];
+    'Uma Ameaça Superior', 'O Confronto entre os Antagonistas', 'O Seu Rosto', 'O Portador do Sapo Verde', 'Sapo Verde e Beija-flor', 'As Três Joias Brasileiras', 'A Máscara Cai', 'Transmissão e Sapo Verde', 'Confronto de Todos os Antagonistas',
+    'Duas Borboletas', 'Aliança Improvável', 'Todos os Rostos', 'O Cerco à Casa do Guardião', 'A Borboleta Escura'];
   const WHO = { 1: ['Guardião', 'Beija-flor'], 2: ['Pessoa transformada'], 3: ['Capivara Raivosa'], 4: ['Beija-flor', 'Capivara Raivosa'], 5: ['Guardião', 'Alguém desconhecido'],
     6: ['Inimigo da Transmissão'], 7: ['Inimigo da Transmissão'], 8: ['Capivara Raivosa', 'Inimigo da Transmissão'], 9: ['Beija-flor', 'Capivara Raivosa'],
     10: ['Inimigo da Transmissão'], 11: ['Beija-flor', 'Capivara Raivosa', 'Inimigo da Transmissão'],
     12: ['Beija-flor', 'Capivara Raivosa', 'Transformado superior'], 13: ['Beija-flor', 'Capivara Raivosa'], 15: ['Sapo Verde'], 16: ['Sapo Verde', 'Beija-flor'],
+    14: ['Impostora'], 18: ['Margot', 'Marionetista'], 21: ['Margot', 'Inimigos da Transmissão'], 22: ['Beija-flor, Capivara Raivosa e Sapo Verde (aliados)', 'Inimigos da Transmissão'], 23: ['Margot'], 24: ['Guardião', 'Inimigos da Transmissão'], 25: ['Margot'],
     17: ['Beija-flor', 'Capivara Raivosa', 'Sapo Verde'], 19: ['Sapo Verde', 'Inimigo da Transmissão'], 20: ['Beija-flor', 'Capivara Raivosa', 'Sapo Verde', 'Inimigo da Transmissão'] };
   const REC = [[4], [5], [3], [7], [2], [4, 5], [3, 6], [7, 8], [2, 15], [4, 19], [6, 16]];   // sugestões (Parte 6) — só exibidas
   const UNLOCK = { 6: 2, 11: 3 };   // fase concluída → total de vagas
@@ -19003,6 +19723,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     if (!(b.phases.current >= 1 && b.phases.current <= READY)) b.phases.current = Math.max(1, Math.min(READY, b.phases.current | 0 || 1));
     if (!PHASES[b.phases.current - 1].ready) b.phases.current = nextReady(b.phases.current - 1) || 1;   // nunca para numa fase reservada
     while (b.phases.replay !== b.phases.current && b.phases.done.indexOf(b.phases.current) >= 0 && nextReady(b.phases.current)) b.phases.current = nextReady(b.phases.current);   // save antigo parado na fase 11: segue para a 12
+    if (b.phases.replay == null) for (const q of [14, 18]) if (q < b.phases.current && b.phases.done.indexOf(q) < 0) { b.phases.current = q; break; }   // save anterior à Etapa 3: joga primeiro as fases que estavam vazias e depois volta para onde parou
     let sl = 1; Object.keys(UNLOCK).forEach(function (k) { if (b.phases.done.indexOf(+k) >= 0) sl = Math.max(sl, UNLOCK[k]); });
     if (b.phases.current >= 20) sl = 4;   // a 4ª vaga está sempre garantida antes da fase 20
     b.phases.slots = Math.max(sl, Math.min(4, b.phases.slots | 0 || 1));
@@ -19087,7 +19808,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     G.Dom.toast('🔁 Fase ' + n + ' reiniciada. Vá até o local da batalha.', 3600);
     apply(); save(); return true;
   }
-  let slotNote = 0;
+  let slotNote = 0, againN = 0, againT = 0;
   function showEnd(n) {
     if (!on()) return; closeEnd();
     const h = G.Dom.h, ps = st(), nx = ps.current, hasNext = nx !== n && PHASES[nx - 1] && PHASES[nx - 1].ready && !ps.replay;
@@ -19099,7 +19820,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       G.Damage && G.Damage.count() > 0 ? h('div', { class: 'pe-warn', text: '🌀 Paris ficou danificada: use a Restauração (Criação) antes da próxima batalha.' }) : null,
       h('div', { class: 'pe-opts' }, [
         hasNext ? btn('➡️', 'Próxima fase', 'Fase ' + nx + (PHASES[nx - 1].title ? ' — ' + PHASES[nx - 1].title : ''), function () { closeEnd(); }, 'main')
-          : btn('🔒', 'Próxima fase', 'Ainda não há uma próxima fase disponível', function () {}, 'off'),
+          : n === TOTAL ? btn('🏆', 'Campanha concluída', 'Explore Paris com as joias que voltaram', function () { closeEnd(); }, 'main') : btn('🔒', 'Próxima fase', 'Ainda não há uma próxima fase disponível', function () {}, 'off'),
         btn('🔁', 'Repetir fase', 'Jogar a Fase ' + n + ' de novo (seu progresso é mantido)', function () { closeEnd(); repeat(n); }),
         btn('🔀', 'Mudar de modo', 'Salva e volta à seleção de modo', function () { closeEnd(); G.Mode.backToMenu(); })])])]);
     document.body.append(endBox); slotNote = 0;
@@ -19126,14 +19847,20 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     const freeRows = []; for (let i = 0; i < freeN; i++) { const id = free[i]; freeRows.push(h('li', { class: id ? 'next' : '' }, [h('span', { text: '◇' }), h('span', { text: id ? G.Jewels.get(id).name + ' — ' + G.Jewels.powerName(id) : 'Vaga livre: escolha na caixa do Guardião' })])); }
     const chips = PHASES.map(function (q) {
       const done = ps.done.indexOf(q.n) >= 0, cur = q.n === p.n && !done;
-      return h('span', { class: 'cp-ph' + (done ? ' done' : cur ? ' cur' : q.ready ? ' lock' : ' none') + (q.reserved ? ' res' : ''), title: q.ready ? 'Fase ' + q.n + ' — ' + q.title : 'Fase ' + q.n + (q.reserved ? ' — reservada (conteúdo futuro)' : ' — bloqueada'), text: done ? '✓' + q.n : cur ? String(q.n) : q.reserved ? '…' + q.n : '🔒' + q.n });
+      return h('span', { class: 'cp-ph' + (done ? ' done' : cur ? ' cur' : q.ready ? ' lock' : ' none') + (q.reserved ? ' res' : ''), title: q.ready ? 'Fase ' + q.n + ' — ' + q.title : 'Fase ' + q.n + (q.reserved ? ' — reservada (conteúdo futuro)' : ' — bloqueada'), text: done ? '✓' + q.n : cur ? String(q.n) : q.reserved ? '…' + q.n : '🔒' + q.n,
+        onclick: done ? function () {   // fase concluída: tocar duas vezes repete
+          if (G.Arc && G.Arc.fighting()) return;
+          if (againN !== q.n || Date.now() - againT > 3500) { againN = q.n; againT = Date.now(); G.Dom.toast('🔁 Toque de novo para repetir a Fase ' + q.n + '. Seu progresso é mantido.', 3000); return; }
+          againN = 0; G.UI.closeMenu(); repeat(q.n);
+        } : function () {} });
     });
     return h('div', { class: 'cp-chapter cp-phase' }, [
       h('small', { text: 'Fase atual · ' + ps.done.length + ' de ' + TOTAL + ' concluídas' }),
       h('b', { text: p.name + ' de ' + TOTAL + (p.title ? ' — ' + p.title : '') + (fin ? ' ✓' : '') }),
       (function () { const i = h('i'); i.style.width = (ps.done.length / TOTAL * 100) + '%'; return h('div', { class: 'cp-bar' }, [i]); })(),
       h('div', { class: 'cp-phs' }, chips),
-      fin && !nextReady(p.n) ? h('small', { text: '🔒 A Fase ' + (p.n + 1) + ' ainda está bloqueada — o conteúdo será definido numa próxima atualização.' }) : null,
+      fin && p.n === TOTAL ? h('small', { text: '🏆 Campanha concluída! Toque duas vezes em uma fase para repetir.' }) : null,
+      fin && !nextReady(p.n) && p.n < TOTAL ? h('small', { text: '🔒 A Fase ' + (p.n + 1) + ' ainda está bloqueada — o conteúdo será definido numa próxima atualização.' }) : null,
       h('small', { text: 'Dificuldade ' + p.difficulty + '/' + TOTAL + ' · Joias: ' + lim + ' de 4 vagas desbloqueadas' }),
       h('div', { class: 'sec-title', text: 'Joia obrigatória' }), h('ul', { class: 'cp-steps' }, mand),
       freeN ? h('div', { class: 'sec-title', text: 'Escolha livre' }) : null, freeN ? h('ul', { class: 'cp-steps' }, freeRows) : null,
@@ -19225,7 +19952,8 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
    Margot (antagonista dos disfarces): observa a jogadora e às vezes acompanha batalhas de longe; na fase 5 se
    disfarça da protagonista, engana o Guardião e rouba a Transmissão (registrado no save; nunca antes da fase 5).
    Estado salvo em S.battle.arc (primeira joia, primeiro uso, roubo).
-   PARTE 9 — fases 12 a 20 (14 e 18 reservadas, sem conteúdo):
+   ETAPA 3 — 14 O Seu Rosto · 18 A Máscara Cai (Margot revelada) · 21 a 25: Margot, a aliança com os brasileiros e o final.
+   PARTE 9 — fases 12 a 20:
      12 Uma Ameaça Superior: um transformado muito poderoso (Transmissão) enfrenta o Beija-flor e a Capivara Raivosa.
      13 O Confronto entre os Antagonistas: os dois brasileiros lutam entre si; a protagonista só assiste.
      15 O Portador do Sapo Verde (Subjugação) · 16 Sapo Verde + Beija-flor · 17 as três joias brasileiras ·
@@ -19252,10 +19980,11 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
 
   /* ---------- locais das batalhas (cruzamentos das avenidas) ---------- */
   const SPOT = { 1: [46, 46], 2: [24, 24], 3: [68, 46], 4: [46, 24], 5: [68, 2], 6: [24, 68], 7: [68, 68], 8: [46, 68], 9: [24, 46], 10: [68, 24], 11: [46, 46],
-    12: [46, 2], 13: [24, 2], 15: [2, 46], 16: [2, 24], 17: [2, 68], 19: [68, 46], 20: [46, 46] };   // Parte 9 (14 e 18: reservadas)
-  const MISSION = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 19, 20];   // fases com conteúdo
+    12: [46, 2], 13: [24, 2], 15: [2, 46], 16: [2, 24], 17: [2, 68], 19: [68, 46], 20: [46, 46],
+    14: [90, 24], 18: [68, 90], 21: [90, 68], 22: [90, 46], 23: [46, 90], 24: [24, 90], 25: [101, 18] };   // Etapa 3   // Parte 9 (14 e 18: reservadas)
+  const MISSION = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25];   // fases com conteúdo
   function spot(n) { const s = SPOT[n]; return s ? { x: s[0] * T, y: s[1] * T } : null; }
-  function placeName(n) { const s = SPOT[n]; if (!s) return ''; const r = G.World.regionAt((s[0] + 5) * T, (s[1] + 5) * T); return r && r !== 'Avenidas' ? 'cruzamento perto de ' + r : 'cruzamento das avenidas'; }
+  function placeName(n) { const s = SPOT[n]; if (!s) return ''; if (n === 25) return 'Champ de Mars, em frente à Torre Eiffel'; if (n === 24) return 'cruzamento perto da Casa do Guardião'; const r = G.World.regionAt((s[0] + 5) * T, (s[1] + 5) * T); return r && r !== 'Avenidas' ? 'cruzamento perto de ' + r : 'cruzamento das avenidas'; }
 
   /* ---------- antagonistas brasileiros ---------- */
   const VIL = {
@@ -19378,31 +20107,54 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     16: { vill: ['sapo', 'beija'], lvl: 2, team: true },
     17: { vill: ['beija', 'capi', 'sapo'], lvl: 3, team: true },
     19: { vill: ['sapo'], lvl: 3, foes: [{ type: 'illusionist', holder: 'disfarces', mul: 1.05 }] },
-    20: { vill: ['beija', 'capi', 'sapo'], lvl: 4, team: true, foes: [{ type: 'storm', holder: 'disfarces', mul: 1.15, bar: 1.2 }] }
+    20: { vill: ['beija', 'capi', 'sapo'], lvl: 4, team: true, foes: [{ type: 'storm', holder: 'disfarces', mul: 1.15, bar: 1.2 }] },
+    // Etapa 3 — mg: Margot em cena com este disfarce; ally: os brasileiros estão do lado da jogadora
+    14: { mg: 'protagonista' },
+    18: { mg: 'true', foes: [{ type: 'puppeteer', holder: 'disfarces' }] },
+    21: { mg: 'true', foes: [{ type: 'puppeteer', holder: 'disfarces' }, { type: 'disintegrator', holder: 'disfarces' }] },
+    22: { vill: ['beija', 'capi', 'sapo'], lvl: 1, ally: true, foes: [{ type: 'colossus', holder: 'disfarces' }, { type: 'storm', holder: 'disfarces' }] },
+    23: { mg: 'true' },
+    24: { foes: [{ type: 'specter', holder: 'disfarces' }, { type: 'magnetic', holder: 'disfarces' }] },
+    25: { mg: 'true', vill: ['beija', 'capi', 'sapo'], lvl: 1, ally: true }
   };
   const INTRO = {
-    1: [['Beija-flor', 'Rápida? Nem tanto quanto eu. Muito prazer: Beija-flor!'], ['Beija-flor', 'Esta joia veio de uma caixa do Brasil. Com a Investida, ninguém me alcança.'], ['', 'Ele carrega uma das joias brasileiras. Desvie das investidas (Shift) e contra-ataque (K) — e use o seu poder!']],
-    2: [['', '{alvo} foi envolvido(a) por uma energia estranha e se transformou! Ninguém sabe de onde veio esse poder.'], ['', 'Derrote a pessoa transformada para que ela volte ao normal: combo (K), esquiva (Shift), alvo (Tab) e o seu poder.']],
-    3: [['Capivara Raivosa', 'Então é você que espantou o Beija-flor? Comigo vai ser diferente.'], ['Capivara Raivosa', 'Com a Joia da Capivara, as pessoas fazem o que eu mando. Dominação!'], ['', 'As rajadas âmbar dominam quem elas atingem. Desvie delas e liberte as pessoas dominadas com alguns golpes.']],
+    1: [['Beija-flor', 'Rápida? Nem tanto quanto eu. Muito prazer: Beija-flor!'], ['Beija-flor', 'Esta joia veio de uma caixa do Brasil. Com a Investida, ninguém me alcança.'], ['', 'Ele carrega uma das joias brasileiras. A cada vez, ele mostra o que vai fazer. Observe bem: você tem 15 segundos para escolher a sua resposta!']],
+    2: [['', '{alvo} foi envolvido(a) por uma energia estranha e se transformou! Ninguém sabe de onde veio esse poder.'], ['', 'Vença a luta para que a pessoa volte ao normal. Leia cada movimento antes de escolher.']],
+    3: [['Capivara Raivosa', 'Então é você que espantou o Beija-flor? Comigo vai ser diferente.'], ['Capivara Raivosa', 'Com a Joia da Capivara, as pessoas fazem o que eu mando. Dominação!'], ['', 'As rajadas âmbar dominam quem elas atingem: se uma pegar você, uma das suas opções pode ficar travada no turno seguinte.']],
     4: [['Beija-flor', 'Desta vez eu não vim sozinho.'], ['Capivara Raivosa', 'Eu prendo, ele ataca. Vamos ver quanto tempo você aguenta.']],
     6: [['', 'Uma borboleta de asas escuras pousa em {alvo}… Quem roubou a Transmissão está usando o poder contra você!']],
-    7: [['', 'Outra borboleta escura: {alvo} vira o Espectro — some e reaparece de repente. Observe o anel no chão antes de ele voltar.']],
+    7: [['', 'Outra borboleta escura: {alvo} vira o Espectro — some e reaparece de repente. Observe o chão quando isso acontecer.']],
     8: [['Capivara Raivosa', 'Parece que tem mais alguém querendo você fora do caminho. Vamos aproveitar!'], ['', 'Uma borboleta escura transforma {alvo}. Dois estilos de luta ao mesmo tempo!']],
     9: [['Beija-flor', 'Treinamos desde a última vez.'], ['Capivara Raivosa', 'E desta vez não vamos fugir tão cedo.']],
-    10: [['', '{alvo} vira o Velocista! Quando ele se agachar e brilhar, a corrida está chegando — esquive.']],
+    10: [['', '{alvo} vira o Velocista! Quando ele se agachar e brilhar, a corrida está chegando.']],
     11: [['Beija-flor', 'Os dois de novo… e trouxemos companhia.'], ['', 'Uma borboleta escura transforma {alvo} — um transformado mais fraco que os anteriores, mas são três adversários de uma vez.']],
     12: [['', 'O Beija-flor e a Capivara Raivosa estão aqui — mas não estão esperando por você.'], ['', 'Uma borboleta de asas escuras pousa em {alvo}. Desta vez a transformação é diferente: enorme, cercada de energia escura.'],
       ['Beija-flor', 'Quem é esse?! Ele não é dos nossos!'], ['Capivara Raivosa', 'A minha rajada não pega nele… Ele é forte demais!'],
-      ['', 'Pela primeira vez, os antagonistas brasileiros estão em apuros. Você pode entrar na luta contra o transformado — mas eles continuam não sendo seus aliados.']],
+      ['', 'Pela primeira vez, os antagonistas brasileiros estão em apuros. Agora é você contra o gigante. Mas eles continuam não sendo seus aliados.']],
+    14: [['', 'Uma multidão cerca alguém que acena e sorri. Tem o seu rosto, o seu cabelo e o seu jeito de andar.'], ['Impostora', 'Pessoal, cuidado! A verdadeira sou eu. ESSA aí é uma farsa!'],
+      ['', 'É ela: quem entrou na Casa do Guardião com o seu rosto. Desta vez, não vai sair andando.']],
+    18: [['', 'A chave da etiqueta abre uma casinha. Lá dentro há perucas, lentes, roupas de meio bairro… e fotos suas em todas as paredes.'], ['Margot', 'Você demorou. Achei que você ia descobrir bem antes.'],
+      ['Margot', 'Sim, fui eu. A invasão, as borboletas, tudo. A primeira borboleta eu encontrei presa num livro velho. Depois dela, eu precisava da joia.'], ['Margot', 'Meu nome é Margot. E aposto que você nunca reparou em mim.'],
+      ['Margot', 'Eu sei ser qualquer pessoa desta cidade. Só que ninguém nunca quis saber quem EU sou.'], ['', 'Uma borboleta escura sai da mão dela e pousa em {alvo}. Fios vermelhos caem do céu.']],
+    21: [['Margot', 'Eu achava que a joia só aguentava uma borboleta por vez. Eu estava errada.'], ['', 'Duas borboletas escuras descem ao mesmo tempo e pousam em {alvo} e em {alvo2}.'],
+      ['', 'A Transmissão nunca foi feita para isso. Dá para ouvir um estalo, bem baixinho, vindo do peito de Margot.']],
+    22: [['Beija-flor', 'Calma, calma! Hoje eu não vim brigar. A Margot tentou pegar as NOSSAS joias também!'], ['Capivara Raivosa', 'Ninguém domina a Capivara. Quem domina aqui sou eu.'],
+      ['Sapo Verde', 'Proposta: hoje a gente luta do seu lado. Amanhã… amanhã a gente vê.'], ['', 'Duas borboletas escuras pousam ali perto. Só que, desta vez, você não está lutando só.']],
+    23: [['Beija-flor', 'Ei! Vem cá, preciso te contar uma coisa. É segredo.'], ['', 'O sorriso está certo. A voz também. Mas a sombra no chão tem cabelo curto.'], ['Margot', 'Droga. Eu sempre esqueço a sombra.'],
+      ['Margot', 'Vamos ver se você reconhece alguém quando todos os rostos são MEUS!']],
+    24: [['Guardião', 'Vieram de todos os lados, {eu}! Tranquei as portas, mas elas não vão aguentar muito.'], ['', 'Um enxame escuro cobre a Casa do Guardião. {alvo} e {alvo2}, com os olhos vazios, forçam a entrada.'],
+      ['Guardião', 'Enquanto a caixa estiver fechada, ainda há esperança. Segure a rua!']],
+    25: [['', 'Milhares de borboletas escuras giram em volta da Torre Eiffel. No centro, de asas abertas, está Margot.'], ['Margot', 'Olha só: todo mundo está olhando para mim agora. TODO MUNDO!'],
+      ['', 'A joia no peito dela está rachada. A cada batida das asas, a rachadura cresce.'], ['Beija-flor', 'A gente veio. Não se acostuma.'], ['', 'Você não veio só para vencer. Veio para trazer Margot de volta.']],
     13: [['Beija-flor', 'Você fugiu! Me deixou sozinho com aquele monstro!'], ['Capivara Raivosa', 'Eu salvei a minha joia. Se você não sabe a hora de correr, o problema é seu.'],
       ['Beija-flor', 'Então acabou a parceria. Vamos ver quem manda!'], ['', 'Você chegou a tempo de ver tudo — mas esta luta não é sua. Apenas assista.']],
     15: [['Sapo Verde', 'Então você é a heroína de quem os outros dois tanto reclamam.'], ['Sapo Verde', 'A terceira joia do Brasil é minha. Com a Subjugação, ninguém resiste à água.'],
       ['', 'Observe a esfera de água que ele cria: ela procura uma pessoa e se move devagar. Se alcançar alguém, envolve a pessoa e a transforma — e ela fica sob o controle total dele.'],
-      ['', 'Golpeie a esfera (K) para estourá-la antes que ela chegue, ou derrote quem for transformado para que volte ao normal. Fique de olho também nos saltos: um círculo no chão mostra onde ele vai cair.']],
+      ['', 'Repare bem na água: nem toda bolha é perigosa de perto, e uma sombra no chão mostra onde ele vai cair.']],
     16: [['Sapo Verde', 'Desta vez eu trouxe alguém que corre mais do que você.'], ['Beija-flor', 'A água prende, a investida derruba. Boa sorte!']],
     17: [['Beija-flor', 'As três joias do Brasil juntas, pela primeira vez.'], ['Capivara Raivosa', 'Investida, Dominação e Subjugação.'], ['Sapo Verde', 'Vamos ver quanto tempo você aguenta.']],
-    19: [['Sapo Verde', 'Parece que não sou o único interessado em você hoje.'], ['', 'Uma borboleta escura transforma {alvo}. A pessoa transformada pela Transmissão e quem for controlado pela água são ameaças diferentes — cada uma com as suas regras.']],
-    20: [['Beija-flor', 'Chega de brincadeira.'], ['Capivara Raivosa', 'Todos juntos, desta vez.'], ['Sapo Verde', 'E com reforço.'], ['', 'Uma borboleta escura transforma {alvo}. Quatro adversários de uma vez — use tudo o que aprendeu.']]
+    19: [['Sapo Verde', 'Parece que não sou o único interessado em você hoje.'], ['', 'Uma borboleta escura transforma {alvo}. A pessoa transformada pela Transmissão e quem for controlado pela água são ameaças diferentes — cada uma com as suas regras. E você já sabe quem mandou a borboleta.']],
+    20: [['Beija-flor', 'Chega de brincadeira.'], ['Capivara Raivosa', 'Todos juntos, desta vez.'], ['Sapo Verde', 'E com reforço.'], ['', 'Uma borboleta escura transforma {alvo}. Quatro adversários de uma vez. No telhado mais alto, Margot assiste a tudo, sorrindo.']]
   };
   function eligibleCiv(n) { return n && !n.villain && !n.disguiser && !n.foe && !n.brCtl && !n.arcCtl && !n.paralyzed && !n.adore && !n.exalt && !n.arcScript && !n.arcWatch && !(G.Jubilation && G.Jubilation.holds(n)) && !(G.Transmission && G.Transmission.lookOf && G.Transmission.lookOf(n)); }
   function pickCiv(x, y, avoid) {
@@ -19425,10 +20177,12 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     });
     if (cfg.duel && enc.vill.length === 2) { const b = enc.vill[0], c = enc.vill[1]; c.x = b.x + (b.x < p.x ? -110 : 110); c.y = b.y; if (G.World.collidesBox(c.x - 8, c.y - 8, 16, 8)) { c.x = b.x; c.y = b.y + 90; } b.ai.foeRef = c; c.ai.foeRef = b; }
     const civ = (cfg.foes || []).concat(cfg.boss ? [cfg.boss] : []).map(function () { const c = pickCiv(p.x, p.y, enc.civ); if (c) enc.civ.push(c); return c; });
-    const lines = (INTRO[n] || []).map(function (l) { return [l[0], l[1].replace('{alvo}', civ[0] ? civ[0].name : 'alguém')]; });
+    const lines = (INTRO[n] || []).map(function (l) { return [l[0], l[1].replace('{alvo}', civ[0] ? civ[0].name : 'alguém').replace('{alvo2}', civ[1] ? civ[1].name : 'mais alguém').replace('{eu}', pname())]; });
+    if (cfg.mg) stageMargot(cfg.mg, s, p);
     if (G.Campaign) G.Campaign.completeStep('arc-' + n, 'chegar');
     talk(lines, function () {
       if (!enc) return;
+      if (G.Turns && G.Turns.covers(n)) { startTurns(n, civ); return; }   // batalha por escolhas
       enc.started = true;
       enc.vill.forEach(function (v) { v.ai.mode = 'fight'; });
       (cfg.foes || []).forEach(function (f, i) {
@@ -19451,16 +20205,58 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       if (!cfg.duel && G.Jewels && G.Jewels.has(1) && Tal.forPhase(n)) toast('✨ A Criação sente quem está aqui. Um objeto criado agora será feito para esta luta.', 3400);
       if (G.Campaign) G.Campaign.record('batalha:fase ' + n);
     });
-    margotWatch(s);
+    if (!cfg.mg) margotWatch(s);
+  }
+  /* Etapa 3: Margot em pessoa no local da fase (e volta para casa no fim) */
+  function stageMargot(key, s, p) {
+    const m = G.Disguise && G.Disguise.entity(); if (!m) return;
+    margotRelease(); m.paralyzed = false; m.adore = null; m.exalt = null; m.pas = null; m.arcHidden = false;
+    const a = Math.atan2(p.y - s.y, p.x - s.x) + Math.PI, q = watchSpot(s, { x: s.x + Math.cos(a) * 90, y: s.y + Math.sin(a) * 90 }, 80) || { x: s.x - 60, y: s.y };
+    G.Disguise._apply(key); m.x = q.x; m.y = q.y; m.target = null; m.detour = null; m.route = null; m.arcHold = true;
+    m.arcWatch = { kind: 'watch', to: q, look: p, t: 0, max: 999 };
+    sparks(q.x, q.y - 34, 18, ['#1e1b4b', '#7c3aed', '#ffffff'], 110);
+  }
+  function unstageMargot() {
+    const m = G.Disguise && G.Disguise.entity(); if (!m) return;
+    sparks(m.x, m.y - 34, 20, ['#1e1b4b', '#7c3aed', '#ffffff'], 120); margotRelease();
+    if (m.disguise === 'protagonista') G.Disguise._apply('true');
+    const d = G.Disguise.residence.door; m.x = d.x; m.y = d.y + 14; m.target = null; m.detour = null; m.route = null; m.goal = null;
+  }
+  /* fim da campanha: a Transmissão e as três joias brasileiras voltam para as caixas */
+  function finale() {
+    const a = A(), J = S.battle.jewels; if (a.ended) return; a.ended = true; a.stolen = false; J.transmissionHolder = 'player';
+    const back = function (id, br) { if (br) J.brazil.status[id] = 'available'; else J.status[id] = 'available'; if (J.owners) delete J.owners[id]; if (J.transit) delete J.transit[id]; Object.keys(J.holders || {}).forEach(function (h) { J.holders[h] = J.holders[h].filter(function (x) { return String(x) !== String(id); }); }); if (J.recovered.indexOf(id) < 0) J.recovered.push(id); };
+    back(10, false); ['br1', 'br2', 'br3'].forEach(function (id) { back(id, true); });
+    if (S.battle.story && S.battle.story.characters && S.battle.story.characters.disfarces) S.battle.story.characters.disfarces.transmissionStolen = false;
+    if (G.Campaign) G.Campaign.record('campanha concluída'); G.Events.emit('jewels:changed', {}); save();
+  }
+  /* batalha por escolhas: abre a tela e, no fim, devolve o resultado à campanha */
+  let rearm = 0;   // fase em que a jogadora perdeu/saiu: só recomeça depois de se afastar do local
+  function startTurns(n, civ) {
+    const e = enc, people = civ.filter(Boolean), v = enc.vill[0]; let used = 0;
+    if (G.Campaign) G.Campaign.record('batalha:fase ' + n);
+    const ok = G.Turns.start({ n: n, npc: function (k) { return VIL[k] ? villain(k) : k === 'copia' || k === 'mascara' || k === 'rainha' ? G.Disguise.entity() || people[0] : people[used++]; }, done: function (win, why) {
+      if (enc !== e) return;
+      if (win) {
+        e.started = true; e.vill.forEach(function (x) { x.ai.mode = 'fight'; flee(x, null); });
+        people.forEach(function (c) { sparks(c.x, c.y - 34, 24, ['#ffffff', '#c4b5fd', '#fde68a'], 130); }); return;   // checkEnc conclui a fase
+      }
+      rearm = n; endEnc(false);
+      if (why === 'lose') people.forEach(function (c) { for (let k = 0; k < 14; k++) { const a = Math.random() * TAU, x = S.player.x + Math.cos(a) * 560, y = S.player.y + Math.sin(a) * 560; if (x > 40 && y > 60 && x < G.World.width - 40 && y < G.World.height - 20 && !G.World.collidesBox(x - 8, y - 8, 16, 8)) { c.x = x; c.y = y; c.target = null; c.detour = null; break; } } });
+      toast(why === 'run' ? '🏃 Você saiu da luta. Afaste-se e volte ao local para tentar de novo.' : '💫 O adversário fugiu. Afaste-se, prepare-se e volte ao local para tentar de novo.', 4200);
+    } });
+    if (!ok) { toast('Ninguém por perto… volte daqui a pouco.', 2400); rearm = n; endEnc(false); }
   }
   function endEnc(win) {
     if (!enc) return;
     const n = enc.n, e = enc;
+    if (e.cfg.mg) unstageMargot();
     enc.vill.forEach(function (v) { G.NPC.remove(v); });
     npcs().forEach(function (m) { if (m.arcCtl) { if (m.arcCtl.by === 'sapo') { delete m.arcCtl; delete m.arcFoe; m.wait = 1; m.target = null; } else free(m, true); } });
     bolts = []; jets = []; spheres = []; rocks = [];
     if (!win) enc.foes.forEach(function (m) { if (m.foe && m.foe.st !== 'down') G.Combat.hurt(m, 99); });
     enc = null;
+    if (win && G.Turns) { const L = G.Turns.returnLoot(); if (L.length) toast('💎 Você recuperou: ' + L.join(', ') + '!', 3600); }   // joias levadas em derrotas anteriores
     Tal.end(); Tal.release();
     if (G.Damage && G.Damage.count() > 0) setTimeout(function () { toast('🌀 O cenário ficou danificado. Use a Restauração (poder da Criação) antes da próxima batalha.', 4200); }, 2600);   // Parte 11: a restauração é feita pela jogadora
     margotRelease('watch');
@@ -19475,7 +20271,23 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
         16: [['', 'O Sapo Verde e o Beija-flor fogem, cada um para um lado.']],
         17: [['', 'Os três portadores das joias brasileiras fogem — ainda com as joias.']],
         19: [['', 'O Sapo Verde salta para longe, e a pessoa transformada volta ao normal.']],
-        20: [['', 'Todos os adversários foram derrotados. Os antagonistas brasileiros fogem com as três joias.'], ['', 'Foi a maior batalha até agora.']] }[n];
+        20: [['', 'Todos os adversários foram derrotados. Os antagonistas brasileiros fogem com as três joias.'], ['Margot', 'Quatro não bastam? Tudo bem. Então vai ser a cidade inteira.']],
+        /* Etapa 3: pistas ao longo da campanha */
+        2: [['', 'A pessoa não se lembra de nada. No chão há uma asa de borboleta escura, que vira pó quando você encosta.'], ['', 'De onde veio aquilo?']],
+        6: [['', 'Perto da pessoa que você salvou, brilha uma presilha de peruca.'], ['', '🔎 Pista: quem usa peruca por aqui?']],
+        7: [['', '“Antes de tudo escurecer, alguém me perguntou as horas”, conta a pessoa. “Tinha o SEU rosto.”'], ['', '🔎 Pista: é a mesma pessoa que enganou o Guardião.']],
+        8: [['Capivara Raivosa', 'Aquela borboleta não é nossa! Tem mais alguém nesse jogo, e não é amigo de ninguém.'], ['', '🔎 Pista: os brasileiros também não sabem quem é.']],
+        10: [['', 'No asfalto há uma mancha de maquiagem e um bilhete rasgado: “…quando todos olharem para você, ninguém vai olhar para mim.”'], ['', '🔎 Pista: quem escreveu isso parece mais triste do que mau.']],
+        11: [['', 'De longe, alguém bate palmas, bem devagar. Quando você olha, só há uma peruca caída na calçada.'], ['', '🔎 Pista: essa pessoa está sempre por perto, assistindo.']],
+        14: [['Impostora', 'Você luta bem. Eu sei disso: passei meses sendo você na frente do espelho.'], ['', 'Ela joga um punhado de pó brilhante no ar e some.'], ['', '🔎 No chão ficaram uma peruca e uma chave, com uma etiqueta: “Casa do lado sul”.']],
+        18: [['Margot', 'Guarde bem este rosto. É o único que é meu de verdade.'], ['', 'Margot foge pelos telhados. Agora você sabe quem roubou a Transmissão.']],
+        21: [['', 'As duas pessoas acordam. Margot já foi, mas deixou cair uma lasca roxa: um pedacinho da joia.'], ['', 'Se ela continuar assim, a Transmissão vai se quebrar. E Margot junto.']],
+        22: [['Sapo Verde', 'Nada mal. Até que é bom ganhar, para variar.'], ['Beija-flor', 'A gente achava que as joias serviam para mandar nos outros. Olha o que isso fez com a Margot…'], ['Capivara Raivosa', 'Hunf. Se precisar, chama.']],
+        23: [['', 'A última máscara cai. Por baixo dela, Margot está chorando.'], ['Margot', 'Não me olha assim! Eu não preciso da sua pena!'], ['', 'Ela foge. A joia no peito dela agora brilha o tempo todo, como uma febre.']],
+        24: [['Guardião', 'A caixa está salva. Mas escute: ela não queria as joias. Queria você longe da torre.'], ['Guardião', 'Margot vai usar a Transmissão nela mesma. Ninguém aguenta aquilo sozinho por muito tempo.'], ['Guardião', 'Vá. E lembre: derrotar alguém é fácil. Trazer alguém de volta é que é difícil.']],
+        25: [['', 'As asas se desfazem em luz. Você segura Margot antes que ela caia.'], ['Margot', 'Por que você fez isso? Eu roubei o seu rosto. Eu tentei acabar com você.'], [pname(), 'Porque eu vi o seu. O de verdade.'],
+          ['', 'Margot tira a joia do peito e coloca na sua mão. Assim que troca de dono, a rachadura se fecha.'], ['Beija-flor', 'Ah, que droga… Toma. Estas também são da caixa.'], ['', '💎 A Transmissão e as três joias do Brasil foram devolvidas! Conte ao Guardião.']] }[n];
+      if (n === 25) finale();
       const done = function () { if (G.Campaign) G.Campaign.completeStep('arc-' + n, n === 13 ? 'assistir' : 'vencer'); };
       if (lines) talk(lines, done); else done();
     }
@@ -19909,7 +20721,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
   /* ---------- fase 5: a invasão e o roubo da Transmissão ---------- */
   let scene = null;
   function stealTransmission() {
-    const a = A(); if (a.stolen) return;
+    const a = A(); if (a.stolen || a.ended) return;   // campanha já concluída: repetir a fase 5 não rouba de novo
     const b = S.battle, J = b.jewels;
     if (G.Transmission && G.Transmission.active && G.Transmission.active()) G.Transmission.undo();
     if (G.Jewels.has(10)) G.Jewels.lose(10);
@@ -20007,12 +20819,14 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
   /* ---------- missões das fases 1 a 11 ---------- */
   const TITLE = { 1: 'O Primeiro Poder', 2: 'Primeiro Inimigo Transformado', 3: 'Segundo Antagonista Brasileiro', 4: 'Confronto Duplo', 5: 'A Invasão e o Roubo',
     6: 'Primeiro Inimigo da Transmissão', 7: 'Segundo Inimigo da Transmissão', 8: 'Ameaça Combinada', 9: 'Os Dois Antagonistas Brasileiros', 10: 'Mais um Inimigo da Transmissão', 11: 'Confronto Triplo e Terceira Joia',
-    12: 'Uma Ameaça Superior', 13: 'O Confronto entre os Antagonistas', 15: 'O Portador do Sapo Verde', 16: 'Sapo Verde e Beija-flor', 17: 'As Três Joias Brasileiras', 19: 'Transmissão e Sapo Verde', 20: 'Confronto de Todos os Antagonistas' };
+    12: 'Uma Ameaça Superior', 13: 'O Confronto entre os Antagonistas', 15: 'O Portador do Sapo Verde', 16: 'Sapo Verde e Beija-flor', 17: 'As Três Joias Brasileiras', 19: 'Transmissão e Sapo Verde', 20: 'Confronto de Todos os Antagonistas',
+    14: 'O Seu Rosto', 18: 'A Máscara Cai', 21: 'Duas Borboletas', 22: 'Aliança Improvável', 23: 'Todos os Rostos', 24: 'O Cerco à Casa do Guardião', 25: 'A Borboleta Escura' };
   const WIN = { 1: 'Enfrente o desconhecido até ele fugir', 2: 'Derrote a pessoa transformada', 3: 'Derrote a Capivara Raivosa', 4: 'Enfrente o Beija-flor e a Capivara Raivosa juntos',
     6: 'Derrote o inimigo da Transmissão', 7: 'Derrote o Espectro (observe quando ele some)', 8: 'Derrote a Capivara Raivosa e o transformado', 9: 'Enfrente os dois antagonistas brasileiros',
     10: 'Derrote o Velocista', 11: 'Derrote os três adversários',
     12: 'Derrote o transformado superior', 15: 'Derrote o Sapo Verde', 16: 'Enfrente o Sapo Verde e o Beija-flor juntos', 17: 'Enfrente os três antagonistas brasileiros',
-    19: 'Derrote o Sapo Verde e o transformado da Transmissão', 20: 'Derrote os quatro adversários' };
+    19: 'Derrote o Sapo Verde e o transformado da Transmissão', 20: 'Derrote os quatro adversários',
+    14: 'Desmascare a Impostora', 18: 'Descubra quem está por trás das borboletas', 21: 'Vença os dois transformados', 22: 'Lute ao lado dos portadores brasileiros', 23: 'Descubra a verdadeira Margot', 24: 'Proteja a Casa do Guardião', 25: 'Traga Margot de volta' };
   let defined = false;
   function define() {
     if (defined || !G.Campaign) return; defined = true;
@@ -20021,6 +20835,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       let steps;
       if (n === 1) steps = [{ id: 'guardiao', text: 'Encontre o Guardião, na casa dele' }, { id: 'testar', text: 'Transforme-se e experimente o poder da sua joia' }, go, { id: 'vencer', text: WIN[1] }, { id: 'relato', text: 'Volte ao Guardião e conte o que aconteceu' }];
       else if (n === 5) steps = [{ id: 'patrulha', text: 'Investigue um movimento estranho no ' + placeName(5) }, { id: 'guardiao', text: 'Volte à Casa do Guardião' }];
+      else if (n === 25) steps = [go, { id: 'vencer', text: WIN[25] }, { id: 'relato', text: 'Volte à Casa do Guardião' }];
       else if (n === 13) steps = [go, { id: 'assistir', text: 'Assista ao confronto até o fim' }];
       else steps = [go, { id: 'vencer', text: WIN[n] }];
       G.Campaign.defineMission({ id: 'arc-' + n, type: 'main', chapter: 'arco-1', title: 'Fase ' + n + ' — ' + TITLE[n], objective: steps[0].text, steps: steps, location: SPOT[n] ? { x: spot(n).x, y: spot(n).y, label: placeName(n) } : null });
@@ -20028,7 +20843,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     G.Campaign.defineCharacter({ id: 'beija-flor', role: 'antagonist', identity: { publicName: 'Beija-flor' }, look: VIL.beija.look, behavior: 'investidas (Joia do Beija-flor)', relations: { 'capivara-raivosa': 'aliado', 'sapo-verde': 'aliado' }, missions: ['arc-1', 'arc-4', 'arc-9', 'arc-11', 'arc-12', 'arc-13', 'arc-16', 'arc-17', 'arc-20'], entity: function () { return villain('beija'); } });
     G.Campaign.defineCharacter({ id: 'capivara-raivosa', role: 'antagonist', identity: { publicName: 'Capivara Raivosa' }, look: VIL.capi.look, behavior: 'dominação (Joia da Capivara)', relations: { 'beija-flor': 'aliado', 'sapo-verde': 'aliado' }, missions: ['arc-3', 'arc-4', 'arc-8', 'arc-9', 'arc-11', 'arc-12', 'arc-13', 'arc-17', 'arc-20'], entity: function () { return villain('capi'); } });
     G.Campaign.defineCharacter({ id: 'sapo-verde', role: 'antagonist', identity: { publicName: 'Sapo Verde' }, look: VIL.sapo.look, behavior: 'subjugação (Joia do Sapo Verde)', relations: { 'beija-flor': 'aliado', 'capivara-raivosa': 'aliado' }, missions: ['arc-15', 'arc-16', 'arc-17', 'arc-19', 'arc-20'], entity: function () { return villain('sapo'); } });
-    G.Campaign.defineCharacter({ id: 'guardiao', role: 'ally', identity: { publicName: 'Guardião' }, missions: ['arc-1', 'arc-5'], entity: function () { return G.Guardian ? G.Guardian.npc : null; } });
+    G.Campaign.defineCharacter({ id: 'guardiao', role: 'ally', identity: { publicName: 'Guardião' }, missions: ['arc-1', 'arc-5', 'arc-24', 'arc-25'], entity: function () { return G.Guardian ? G.Guardian.npc : null; } });
   }
   function phaseN() { const p = G.Phases && G.Phases.current(); return p ? p.n : 0; }
   function nextStep(n) { const s = G.Campaign.nextStep('arc-' + n); return s ? s.id : null; }
@@ -20043,10 +20858,13 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     hintT -= dt;
     if ((step === 'guardiao' || step === 'relato') && G.Guardian && G.Guardian.nearGuardian()) {
       if (n === 1 && step === 'guardiao') { const id = giveFirst(); talk(howTo(id), function () { G.Campaign.completeStep(mid, 'guardiao'); }); }
+      else if (n === 25) talk([['Guardião', 'A Transmissão voltou. E a caixa do Brasil está completa, pela primeira vez em muitos anos.'], ['Guardião', 'Margot pediu para ajudar aqui na casa. Disse que sabe costurar, maquiar e, pela primeira vez, ser ela mesma.'],
+        ['Guardião', 'Eu protegi estas joias a vida inteira. Hoje entendi que era você quem protegia a cidade.'], ['', '🦋 FIM. Obrigado por jogar! Paris continua aberta: repita as fases, use as joias do Brasil e explore à vontade.']], function () { G.Campaign.completeStep(mid, 'relato'); });
       else if (n === 1) talk([['Guardião', 'O Beija-flor… Ele carrega a Joia do Beija-flor, uma das joias brasileiras.'], ['Guardião', 'Aquela caixa verde veio do Brasil. Tinha três joias: a do Beija-flor (Investida), a da Capivara (Dominação) e a do Sapo Verde (Subjugação).'], ['Guardião', 'As três já tinham sido roubadas antes de você chegar. Quem as carrega vai voltar. Fique atenta.']], function () { G.Campaign.completeStep(mid, 'relato'); });
       else if (n === 5) talk([['Guardião', pname() + '? Mas… você esteve aqui agora há pouco. Pegou a joia da Transmissão e saiu sem dizer nada.'], ['Guardião', 'Espere… Não. Não era você. Alguém se passou por você — com o seu rosto, as suas roupas, o seu jeito de andar.'], ['Guardião', 'A Transmissão foi roubada. Quem a tem agora pode transformar pessoas em inimigos. Teremos que estar prontos.']], function () { G.Campaign.completeStep(mid, 'guardiao'); });
       return;
     }
+    if (rearm && (rearm !== n || dist(p, spot(rearm)) > 230)) rearm = 0;
     if (step === 'testar' && A().tried) { G.Campaign.completeStep(mid, 'testar'); return; }
     if (n === 5 && step === 'patrulha') {
       if (A().stolen) { G.Campaign.completeStep(mid, 'patrulha'); return; }   // jogo fechado depois do roubo
@@ -20054,7 +20872,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       return;
     }
     if ((step === 'chegar' || step === 'vencer' || step === 'assistir') && A().won && A().won[n]) { G.Campaign.completeStep(mid, step); return; }   // já vencida: nunca recomeça a batalha
-    if ((step === 'chegar' || step === 'vencer' || step === 'assistir') && ENC[n] && !enc && dist(p, spot(n)) < (n === 13 ? 160 : 110)) {
+    if ((step === 'chegar' || step === 'vencer' || step === 'assistir') && ENC[n] && !enc && rearm !== n && dist(p, spot(n)) < (n === 13 ? 160 : 110)) {
       if (!hero() && n !== 13) { if (hintT <= 0) { hintT = 6; toast('💍 Transforme-se para enfrentar o que está aqui.', 2600); } return; }
       if (G.Damage && G.Damage.count() > 0) { if (hintT <= 0) { hintT = 6; toast('🌀 Paris ainda está danificada (' + G.Damage.count() + ' estrago' + (G.Damage.count() === 1 ? '' : 's') + '). Use a Restauração antes desta batalha.', 3400); } return; }   // Parte 11
       startEnc(n);
@@ -20291,9 +21109,24 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
         draw: function (ctx) { G.Util.rr(ctx, -26, -44, 5, 88, 2, '#78350f'); el(ctx, -23.5, -46, 5, 5, '#fbbf24'); ctx.beginPath(); ctx.moveTo(-21, -38); ctx.lineTo(32, -32); ctx.quadraticCurveTo(24, -10, 32, 10); ctx.lineTo(-21, 6); ctx.closePath(); ctx.fillStyle = lg(ctx, 0, -38, 0, 10, '#f472b6', '#fde047'); ctx.fill();
           ctx.beginPath(); ctx.arc(6, -10, 9, Math.PI, 0); ctx.fillStyle = '#fff7ed'; ctx.fill(); for (let i = 0; i < 5; i++) { const a = Math.PI + (i + 0.5) * Math.PI / 5; ctx.beginPath(); ctx.moveTo(6 + Math.cos(a) * 12, -10 + Math.sin(a) * 12); ctx.lineTo(6 + Math.cos(a) * 17, -10 + Math.sin(a) * 17); st(ctx, '#fff7ed', 2); } } }
     ];
+    DEF.push(   // Etapa 3
+      { n: 14, id: 'lenco', name: 'Lenço de Água Límpida', color: '#7dd3fc', use: 'instant', desc: 'Um lenço que nunca seca. Tira qualquer maquiagem.',
+        draw: function (ctx) { ctx.beginPath(); ctx.moveTo(-32, -26); ctx.quadraticCurveTo(0, -36, 32, -26); ctx.quadraticCurveTo(24, 4, 34, 30); ctx.quadraticCurveTo(0, 20, -34, 30); ctx.quadraticCurveTo(-24, 4, -32, -26); ctx.fillStyle = lg(ctx, -30, -30, 30, 30, '#e0f2fe', '#7dd3fc'); ctx.fill(); st(ctx, '#0284c7', 2.5); ctx.beginPath(); ctx.moveTo(-18, -14); ctx.quadraticCurveTo(0, 2, 18, -12); st(ctx, '#38bdf8', 2.5); [[-14, 36], [4, 40], [20, 35]].forEach(function (q) { el(ctx, q[0], q[1], 3, 4.5, '#38bdf8'); }); } },
+      { n: 18, id: 'tesoura', name: 'Tesoura de Prata', color: '#e5e7eb', use: 'instant', desc: 'Uma tesoura que corta até o que não se vê.',
+        draw: function (ctx) { [-1, 1].forEach(function (q) { ctx.save(); ctx.scale(q, 1); ctx.beginPath(); ctx.moveTo(-3, 6); ctx.lineTo(16, -42); ctx.lineTo(8, 8); ctx.closePath(); ctx.fillStyle = '#e5e7eb'; ctx.fill(); st(ctx, '#64748b', 2); ctx.beginPath(); ctx.ellipse(-14, 26, 10, 13, 0.4, 0, TAU); st(ctx, '#be123c', 6); ctx.restore(); }); el(ctx, 0, 4, 4, 4, '#475569'); } },
+      { n: 21, id: 'novelo', name: 'Novelo Dourado', color: '#fbbf24', use: 'instant', desc: 'Um novelo de linha dourada que conserta o que se desfaz.',
+        draw: function (ctx) { el(ctx, 0, 0, 30, 30, '#f59e0b'); for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(0, 0, 29, 8 + i * 5, i * 0.7, 0, TAU); st(ctx, i % 2 ? '#fde68a' : '#d97706', 2.5); } ctx.beginPath(); ctx.moveTo(22, 20); ctx.bezierCurveTo(44, 24, 34, 44, 10, 42); st(ctx, '#fbbf24', 4); star(ctx, -22, -28, 7, '#fff7ed'); } },
+      { n: 22, id: 'apito', name: 'Apito da Aliança', color: '#22c55e', use: 'instant', desc: 'Um apito que só funciona para quem não está só.',
+        draw: function (ctx) { el(ctx, -6, 6, 24, 24, '#16a34a'); G.Util.rr(ctx, -8, -18, 46, 18, 5, '#22c55e'); el(ctx, -6, 6, 11, 11, '#052e16'); el(ctx, -4, 9, 5, 5, '#fde047'); ctx.beginPath(); ctx.arc(-34, -10, 8, 0, TAU); st(ctx, '#fbbf24', 3.5); for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(38, -12, 8 + i * 6, -0.7, 0.7); st(ctx, ['#ec4899', '#d97706', '#22c55e'][i], 3); } } },
+      { n: 23, id: 'verdade', name: 'Espelho da Verdade', color: '#c4b5fd', use: 'instant', desc: 'Um espelho sem moldura. Só mostra rostos de verdade.',
+        draw: function (ctx) { ctx.beginPath(); ctx.moveTo(0, -42); ctx.lineTo(27, -18); ctx.lineTo(23, 26); ctx.lineTo(0, 42); ctx.lineTo(-23, 26); ctx.lineTo(-27, -18); ctx.closePath(); ctx.fillStyle = lg(ctx, -26, -40, 26, 40, '#f5f3ff', '#a5b4fc'); ctx.fill(); st(ctx, '#7c3aed', 2.5); ctx.beginPath(); ctx.moveTo(-13, -14); ctx.lineTo(4, -30); st(ctx, '#ffffff', 5); ctx.beginPath(); ctx.moveTo(-12, 6); ctx.lineTo(13, -18); st(ctx, 'rgba(255,255,255,0.8)', 3); } },
+      { n: 24, id: 'chave', name: 'Chave-mestra do Guardião', color: '#fbbf24', use: 'instant', desc: 'Uma chave antiga que tranca qualquer coisa. Qualquer coisa mesmo.',
+        draw: function (ctx) { ctx.save(); ctx.rotate(-0.5); ctx.beginPath(); ctx.arc(0, -24, 14, 0, TAU); st(ctx, '#d97706', 7); el(ctx, 0, -24, 5, 5, '#ff3d8f'); G.Util.rr(ctx, -3.5, -10, 7, 52, 2, '#d97706'); G.Util.rr(ctx, 3, 24, 13, 6, 1, '#d97706'); G.Util.rr(ctx, 3, 34, 10, 6, 1, '#d97706'); ctx.restore(); } },
+      { n: 25, id: 'lampiao', name: 'Lampião de Vaga-lumes', color: '#fef08a', use: 'instant', desc: 'Uma luz tão calma que toda borboleta quer pousar nela.',
+        draw: function (ctx) { const g = ctx.createRadialGradient(0, 2, 3, 0, 2, 48); g.addColorStop(0, 'rgba(254,240,138,0.95)'); g.addColorStop(1, 'rgba(254,240,138,0)'); ctx.fillStyle = g; ctx.fillRect(-50, -48, 100, 100); ctx.beginPath(); ctx.arc(0, -30, 11, Math.PI, 0); st(ctx, '#713f12', 4); G.Util.rr(ctx, -18, -30, 36, 8, 3, '#713f12'); G.Util.rr(ctx, -20, 26, 40, 8, 3, '#713f12'); ctx.strokeStyle = '#a16207'; ctx.lineWidth = 3; ctx.strokeRect(-15, -22, 30, 48); [[-6, -8], [6, 2], [-4, 12], [7, 17], [2, -14]].forEach(function (q) { el(ctx, q[0], q[1], 3, 3, '#fffbeb'); }); } });
     const BY_N = {}; DEF.forEach(function (d) {
       BY_N[d.n] = d; d.talisman = true; d.id = 'talisma-' + d.id; d.phase = d.n;
-      d.details = [['Feito para', 'a Fase ' + d.n], ['Uso', d.use === 'zone' ? 'fica no chão, onde for usado' : d.use === 'aura' ? 'age em volta de você' : d.use === 'throw' ? 'lançado à sua frente' : 'efeito na hora' + (d.charges > 1 ? ' · ' + d.charges + ' usos' : '')],
+      d.details = [['Feito para', 'a Fase ' + d.n], ['Uso', d.n > 20 || d.n === 14 || d.n === 18 ? 'dentro da batalha, na opção Talismã' : d.use === 'zone' ? 'fica no chão, onde for usado' : d.use === 'aura' ? 'age em volta de você' : d.use === 'throw' ? 'lançado à sua frente' : 'efeito na hora' + (d.charges > 1 ? ' · ' + d.charges + ' usos' : '')],
         ['Duração', d.dur ? d.dur + ' s' : 'imediata']];
     });
     let live = null;   // talismã em ação: { def, x, y, t, ... }
@@ -24542,7 +25375,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     last = now;
     const menuPause = !!(S.menu && G.Combat && G.Combat.on() && ((G.Arc && G.Arc.fighting()) || G.Combat.foes().some(function (m) { return m.foe && m.foe.st !== 'down'; })));   // Parte 11: no Batalha, com um menu aberto durante a luta, o mundo pausa para você escolher sem apanhar
     const powerMenuPause = !!(S.menu && POWER_MENUS[S.menu]);   // Parte 12: menu de opções de qualquer poder/joia aberto (Roleplay e Batalha) pausa o mundo
-    const paused = !!(G.Evolution && G.Evolution.paused()) || menuPause || powerMenuPause;   // Poder 12: dentro da Toca o mundo de Paris fica totalmente pausado
+    const paused = !!(G.Evolution && G.Evolution.paused()) || menuPause || powerMenuPause || !!(G.Turns && G.Turns.active());   // Poder 12: dentro da Toca o mundo de Paris fica totalmente pausado
     if (G.Evolution) G.Evolution.update(dt);
 
     const tsFrozen = !!(G.PowersBR && G.PowersBR.frozen());
@@ -24563,6 +25396,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       }
     }
     G.UI.update(dt);
+    if (G.Turns && G.Turns.active()) { G.Turns.frame(dt); requestAnimationFrame(frame); return; }   // Batalha por escolhas: tela própria, o mundo espera
     if (G.Evolution && G.Evolution.paused()) { G.Evolution.drawToca(ctx); G.UI.setFlash(0); requestAnimationFrame(frame); return; }
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
