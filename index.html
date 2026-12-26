@@ -880,6 +880,28 @@ body.tb-on #toast { opacity: 0 !important; }
 @media (orientation: portrait) { .tb-panel { height: calc(208px + var(--safe-b)); } .tb-opts { grid-template-columns: 1fr 1fr; gap: 14px 9px; height: 186px; } .tb-opts.pw { height: 200px; flex-wrap: wrap; overflow-x: hidden; overflow-y: auto; gap: 14px 8px; align-content: flex-start; } .tb-opt.pw { flex: 1 1 44%; } .tb-opt.bk { position: static; flex: 1 1 100%; flex-direction: row; height: 44px; } .tb-hp .face { width: 40px; height: 40px; } .tb-hp .nm { font-size: 12.5px; } .tb-hp .bx { padding-right: 8px; } .tb-hp.foe .bx { padding-left: 8px; } .tb-opt small { font-size: 11.5px; } .tb-top { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-template-areas: "p f" "r m" "c c" "t t"; } .tb-opt { gap: 7px; } .tb-opts:not(.pw) .tb-opt .ic svg { width: 25px; height: 25px; } }
 @media (prefers-reduced-motion: reduce) { #turn-battle *, #turn-battle { animation: none !important; } }
 
+/* ---------- Closet e troféus da Minha Casa ---------- */
+.gh-acts.home-acts { top: auto; bottom: calc(18px + var(--safe-b)); }   /* embaixo, para não cobrir os móveis */
+#menu-closet, #menu-trophies { --ink: #2b1a12; --paper: #fff6e6; --wood: #8a5a35; position: fixed; inset: calc(8px + var(--safe-t)) calc(10px + var(--safe-r)) calc(8px + var(--safe-b)) calc(10px + var(--safe-l)); z-index: 30; display: flex; max-width: 1000px; margin: 0 auto; overflow: hidden; border: 6px solid var(--wood); border-radius: 16px; background: var(--paper); color: var(--ink); font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; box-shadow: 0 0 0 2px #4f2f1c, 0 14px 40px rgba(20, 8, 0, 0.5); pointer-events: auto; }
+#menu-closet[hidden], #menu-trophies[hidden], .cl-colors[hidden] { display: none; }
+#menu-closet button, #menu-trophies button { font: inherit; color: inherit; cursor: pointer; }
+.cl-mirror { flex: none; width: 208px; display: flex; flex-direction: column; gap: 7px; padding: 10px; background: #d9b88c; border-right: 4px solid var(--wood); }
+.cl-glass { position: relative; flex: 1; min-height: 0; padding: 0; overflow: hidden; border: 5px solid #b98a2f; border-radius: 90px 90px 12px 12px; background: linear-gradient(160deg, #eaf6fb 0 38%, #ffffff 38% 46%, #dceef6 46% 60%, #f3fafd 60%); } .cl-glass canvas { position: absolute; inset: 14px 0 20px; width: 100%; height: calc(100% - 34px); } .cl-glass span { position: absolute; left: 0; right: 0; bottom: 4px; font-size: 11.5px; font-weight: 700; color: #3d5663; }
+#menu-closet .cl-wear, #menu-closet .cl-keep { flex: none; height: 42px; border: 0; border-radius: 12px; font-size: 15px; font-weight: 800; } #menu-closet .cl-wear { color: #fff; background: #b3324f; } #menu-closet .cl-keep { background: var(--paper); height: 36px; font-size: 14px; } #menu-closet .cl-wear:disabled { color: #4a3426; background: #c9a679; } #menu-closet .cl-keep:disabled { color: #5a4434; background: #e4cba8; }
+.cl-side { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cl-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 7px 8px 2px 14px; } .cl-head > div { display: flex; align-items: baseline; gap: 10px; } .cl-head h2 { margin: 0; font-size: 19px; font-weight: 900; } .cl-head p { margin: 0; font-size: 14px; font-weight: 700; color: #7a4a26; } #ui .cl-x { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #ecd8b8; } .cl-x svg { width: 18px; height: 18px; }
+.cl-tabs { flex: none; display: flex; gap: 4px; padding: 2px 12px 0; overflow-x: auto; scrollbar-width: none; } .cl-tabs::-webkit-scrollbar { display: none; } #menu-closet .cl-tabs button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 10px 10px 0 0; font-size: 14px; font-weight: 700; background: transparent; } #menu-closet .cl-tabs button.on { color: #fff; background: var(--wood); }
+.cl-rail { flex: none; height: 6px; background: var(--wood); }
+.cl-grid { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding: 8px 14px 12px; }
+.cl-g h3 { margin: 4px 0 5px; font-size: 13.5px; font-weight: 800; color: #7a4a26; } .cl-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 8px; } .cl-row.big { gap: 11px; }
+.cl-it { position: relative; } #menu-closet .cl-card { display: flex; flex-direction: column; align-items: center; min-width: 86px; padding: 5px 6px 6px; border: 3px solid transparent; border-radius: 13px; background: #f6e4c8; } #menu-closet .cl-card.on { border-color: #b3324f; background: #ffe3e6; } .cl-card canvas { display: block; border-radius: 9px; } .cl-card b { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+#menu-closet .cl-del { position: absolute; right: -5px; top: -5px; min-width: 26px; height: 26px; padding: 0 7px; border: 2px solid var(--paper); border-radius: 13px; font-size: 14px; font-weight: 800; line-height: 1; color: #fff; background: #5e4333; } #menu-closet .cl-del.sure { background: #a51f2f; font-size: 12px; } .cl-del::after { content: ""; position: absolute; inset: -7px; }
+.cl-empty { margin: 6px 0 10px; font-size: 14px; font-weight: 600; line-height: 1.35; color: #5e4333; }
+.cl-colors { flex: none; display: flex; align-items: center; gap: 7px; padding: 7px 12px; overflow-x: auto; scrollbar-width: none; background: #ecd8b8; } .cl-colors::-webkit-scrollbar { display: none; } .cl-colors span { flex: none; font-size: 13px; font-weight: 800; } #menu-closet .cl-sw { flex: none; width: 31px; height: 31px; padding: 0; border: 2px solid #7d5a40; border-radius: 50%; } #menu-closet .cl-sw.on { box-shadow: 0 0 0 2px var(--paper), 0 0 0 5px #b3324f; }
+.tr-wall { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px 0; padding: 4px 12px 14px; }
+.tr-it { display: flex; flex-direction: column; align-items: center; text-align: center; } .tr-it canvas { width: 84px; height: 84px; } .tr-it i { width: 100%; height: 9px; margin-bottom: 6px; background: linear-gradient(#b07a4c 0 3px, var(--wood) 3px); box-shadow: 0 3px 4px rgba(60, 30, 10, 0.25); } .tr-it b { font-size: 13px; font-weight: 800; line-height: 1.15; padding: 0 4px; } .tr-it span { margin-top: 2px; padding: 0 6px; font-size: 12px; font-weight: 600; line-height: 1.2; color: #6a4a36; } .tr-it:not(.on) b { color: #6a4a36; }
+@media (orientation: portrait) { #menu-closet { flex-direction: column; } .cl-mirror { width: auto; height: 34%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr; gap: 8px 12px; border-right: 0; border-bottom: 4px solid var(--wood); } .cl-glass { grid-row: 1 / -1; } .cl-wear { grid-area: 2 / 2; } .cl-keep { grid-area: 3 / 2; } .tr-wall { grid-template-columns: repeat(3, 1fr); } }
+#menu-closet :focus-visible, #menu-trophies :focus-visible { outline: 3px solid #2f5fc8; outline-offset: 2px; }
 /* ---------- Memória Apagada (Parte 5) ---------- */
 #me-throw { position: fixed; left: 50%; bottom: calc(150px + var(--safe-b)); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 99px; font-size: 14px; color: #fff; background: linear-gradient(135deg, #0b0612, #4c1d95); border: 1.5px solid rgba(167, 139, 250, 0.6); box-shadow: 0 0 18px rgba(0, 0, 0, 0.6); z-index: 6; pointer-events: auto; }
 #me-throw[hidden] { display: none; }
@@ -1023,6 +1045,8 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     <div id="menu-mockery" class="sheet modal pro-sheet zb-sheet" hidden></div>
     <div id="menu-passion" class="sheet modal pro-sheet px-sheet" hidden></div>
     <div id="menu-brpower" class="sheet modal pro-sheet" hidden></div>
+    <div id="menu-closet" role="dialog" aria-label="Meu closet" hidden></div>
+    <div id="menu-trophies" role="dialog" aria-label="Meus troféus" hidden></div>
     <div id="radial" hidden></div>
     <div id="toast" role="status" aria-live="polite"></div>
   </div>
@@ -22742,6 +22766,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       A.addCollider(HX, HY + HD - 10, HW / 2 - DOOR, 10); A.addCollider(HX + HW / 2 + DOOR, HY + HD - 10, HW / 2 - DOOR, 10);
       A.addCollider(HX + 12, HY + 22, 58, 26);                         // cama
       A.addCollider(HX + HW - 40, HY + 28, 22, 10);                    // vaso
+      A.addCollider(HX + 78, HY + 20, 34, 5);                          // guarda-roupa (G.Closet)
     }
   });
 
@@ -25545,7 +25570,9 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     pretension: { el: 'menu-pretension', mod: function () { return G.PretensionUI; }, needs: 'hero' },
     evolution: { el: 'menu-evolution', mod: function () { return G.EvolutionUI; }, needs: 'hero' },
     brpower: { el: 'menu-brpower', mod: function () { return G.BRPowerUI; }, needs: 'hero' },
-    adoration: { el: 'menu-adoration', mod: function () { return G.AdorationUI; }, needs: 'hero' }
+    adoration: { el: 'menu-adoration', mod: function () { return G.AdorationUI; }, needs: 'hero' },
+    closet: { el: 'menu-closet', mod: function () { return G.Closet; }, needs: 'civil' },
+    trophies: { el: 'menu-trophies', mod: function () { return G.Trophies; }, needs: 'any' }
   };
 
   function setMode(identity) {
@@ -26060,6 +26087,190 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   G.Guardian.minimap = function (ctx, sx, sy) { bmm(ctx, sx, sy); waiting().forEach(function (m) { if (m.ph !== 'open') return; ctx.beginPath(); ctx.arc(m.x * sx, m.y * sy, 5, 0, TAU); ctx.fillStyle = '#ffd15c'; ctx.fill(); ctx.lineWidth = 1.500; ctx.strokeStyle = '#221626'; ctx.stroke(); ctx.fillStyle = '#221626'; ctx.fillRect(m.x * sx - 0.900, m.y * sy - 3, 1.800, 3.400); ctx.fillRect(m.x * sx - 0.900, m.y * sy + 1.300, 1.800, 1.700); }); };
   const bu = G.Guardian.update; G.Guardian.update = function (dt) { bu(dt); update(dt); };
   G.Requests = { DEF: DEF, spots: function () { while (!scanStep(5000)); return spots; }, live: function () { return live; }, open: open, drop: drop, total: function () { return prog().total; }, _draw: function (ctx, id, k, how, t) { DEF.filter(function (d) { return d.id === id; })[0].d(ctx, k, how, t); } };
+})(window.Game = window.Game || {});
+</script>
+<script>
+/* CLOSET E ESTANTE DE TROFÉUS NA MINHA CASA (G.Closet / G.Trophies) — nos dois modos.
+   Closet: experimenta roupas no espelho antes de vestir, peça por peça ou em looks completos, e guarda até 12 looks
+   (S.progress.closet.looks). Só troca roupa e acessórios, pela G.Customization: pele, cabelo e traje heroico não mudam.
+   Troféus: calculados a partir do que já foi feito nos saves do Roleplay e da Batalha (nada é apagado nem duplicado). */
+(function (G) {
+  'use strict';
+  const S = G.State, U = G.Util, rr = U.rr, ell = U.ell, TAU = Math.PI * 2, h = G.Dom.h, I = G.Dom.icons, Cat = G.Catalog, Cz = G.Customization, B = G.MyHome.bounds;
+  const WX = B.x + 78, SX = B.x + 9;   // guarda-roupa (parede do fundo) e estante (acima da cama)
+  function cp(o) { return JSON.parse(JSON.stringify(o)); }
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function saveNow() { G.Events.emit('progress:changed', {}); }
+
+  /* ================= TROFÉUS ================= */
+  function other() {   // save do outro modo (só leitura)
+    try { const k = G.Mode.is('batalha') ? 'anel-magico:save' : 'anel-magico:save:batalha', d = JSON.parse(localStorage.getItem(k) || 'null'); return d || {}; } catch (e) { return {}; }
+  }
+  function facts() {
+    const o = other(), bat = G.Mode && G.Mode.is('batalha'), rp = (bat ? o.progress : S.progress) || {}, bt = (bat ? S.battle : o.battle) || {}, q = rp.requests || {}, ph = bt.phases || {}, done = Array.isArray(ph.done) ? ph.done.length : ph.done && typeof ph.done === 'object' ? Object.keys(ph.done).length : 0;
+    return { total: +q.total || 0, kinds: Object.keys(q.done || {}).length, map: Object.keys((rp.creation && rp.creation.solved) || {}).filter(function (k) { return k.indexOf('pedido-') !== 0; }).length, guard: rp.guardianMet ? 1 : 0, caio: rp.friend && rp.friend.told ? 1 : 0, ph: done };
+  }
+  const T = [
+    { id: 'ajuda1', name: 'Primeira ajuda', how: 'Atenda um pedido de morador', f: 'total', n: 1, c: '#e8604c', d: 'heart' },
+    { id: 'ajuda5', name: 'Ombro amigo', how: 'Atenda 5 pedidos', f: 'total', n: 5, c: '#c9d2dc', d: 'hands' },
+    { id: 'todos', name: 'A cidade inteira', how: 'Ajude os 14 moradores', f: 'kinds', n: 14, c: '#f2b632', d: 'house' },
+    { id: 'mapa', name: 'Olhar atento', how: 'Resolva os 5 problemas do mapa', f: 'map', n: 5, c: '#3f9ad6', d: 'eye' },
+    { id: 'guardiao', name: 'Visita ao Guardião', how: 'Converse com o Guardião no Roleplay', f: 'guard', n: 1, c: '#7b5cd6', d: 'gem' },
+    { id: 'caio', name: 'Segredo de amigos', how: 'Conte o seu segredo ao Caio', f: 'caio', n: 1, c: '#2a9d8f', d: 'lock' },
+    { id: 'f1', name: 'Primeira vitória', how: 'Vença a fase 1 da Batalha', f: 'ph', n: 1, c: '#c98a52', d: 'cup' },
+    { id: 'f5', name: 'Cinco de cinco', how: 'Vença 5 fases', f: 'ph', n: 5, c: '#c9d2dc', d: 'cup' },
+    { id: 'f10', name: 'Dez vitórias', how: 'Vença 10 fases', f: 'ph', n: 10, c: '#f2b632', d: 'cup' },
+    { id: 'f15', name: 'Estrela da cidade', how: 'Vença 15 fases', f: 'ph', n: 15, c: '#e85d8a', d: 'star' },
+    { id: 'f20', name: 'Coroa da coragem', how: 'Vença 20 fases', f: 'ph', n: 20, c: '#f2b632', d: 'crown' },
+    { id: 'f25', name: 'Paz em Paris', how: 'Termine a campanha', f: 'ph', n: 25, c: '#f2b632', d: 'tower' }
+  ];
+  function mix(c, k) { return U.shade(c, k); }
+  /* desenho de um troféu: base em (0,0), cerca de 30 de altura */
+  function trophy(c, t, on) {
+    const a = on ? t.c : '#8d8178', hi = on ? mix(a, 0.35) : '#a2968c', lo = on ? mix(a, -0.28) : '#6f655d', wood = on ? '#6d4329' : '#5e554e';
+    const P = function (p, f) { c.beginPath(); p.forEach(function (q, i) { if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.closePath(); c.fillStyle = f; c.fill(); };
+    const st = function (x, y, r, f) { const p = []; for (let i = 0; i < 10; i++) { const w = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r; p.push([x + Math.cos(w) * q, y + Math.sin(w) * q]); } P(p, f); };
+    rr(c, -8, -5, 16, 5, 1, wood); rr(c, -6, -7, 12, 2.500, 0.800, lo); if (on) rr(c, -4, -3.800, 8, 2.400, 0.500, '#f7e2a4');
+    if (t.d === 'cup') {
+      c.strokeStyle = lo; c.lineWidth = 2; [-1, 1].forEach(function (s) { c.beginPath(); c.ellipse(s * 8, -21, 3.600, 4.600, 0, 0, TAU); c.stroke(); });
+      c.beginPath(); c.moveTo(-8.500, -28); c.lineTo(8.500, -28); c.quadraticCurveTo(8, -14, 1.800, -12.500); c.lineTo(1.800, -7); c.lineTo(-1.800, -7); c.lineTo(-1.800, -12.500); c.quadraticCurveTo(-8, -14, -8.500, -28); c.fillStyle = a; c.fill(); rr(c, -9.500, -29.500, 19, 3, 1.500, hi); rr(c, -5.500, -25, 2, 7.500, 1, hi); st(1.500, -21, 3.600, on ? '#fff5e1' : hi);
+    } else if (t.d === 'heart') { rr(c, -1.300, -13, 2.600, 7, 0.500, lo); c.beginPath(); c.moveTo(0, -12); c.bezierCurveTo(-15, -20, -8, -32, 0, -25); c.bezierCurveTo(8, -32, 15, -20, 0, -12); c.fillStyle = a; c.fill(); ell(c, -4.500, -23.500, 2, 2.600, hi); }
+    else if (t.d === 'hands') { rr(c, -1.300, -12, 2.600, 6, 0.500, lo); ell(c, 0, -20, 10, 10, lo); ell(c, 0, -20, 8.200, 8.200, a); c.strokeStyle = on ? '#4a5a6b' : lo; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(-5.500, -17); c.lineTo(-1, -21); c.lineTo(2, -18.500); c.moveTo(5.500, -17); c.lineTo(1, -21.500); c.stroke(); }
+    else if (t.d === 'house') { rr(c, -8, -19, 16, 12.500, 1, a); P([[-11, -18], [0, -29], [11, -18]], lo); rr(c, -2.400, -14, 4.800, 7.500, 1, on ? '#7a3b23' : lo); [-5.500, 5.500].forEach(function (x) { rr(c, x - 1.500, -15.500, 3, 3, 0.500, on ? '#fff5e1' : hi); }); }
+    else if (t.d === 'eye') { rr(c, -1.300, -13, 2.600, 7, 0.500, lo); c.beginPath(); c.moveTo(-11, -20); c.quadraticCurveTo(0, -31, 11, -20); c.quadraticCurveTo(0, -9, -11, -20); c.fillStyle = on ? '#fff5e1' : hi; c.fill(); c.strokeStyle = lo; c.lineWidth = 1.800; c.stroke(); ell(c, 0, -20, 4.300, 4.300, a); ell(c, 0, -20, 2, 2, on ? '#1f2a3a' : lo); ell(c, 1.400, -21.500, 0.900, 0.900, '#fff'); }
+    else if (t.d === 'gem') { rr(c, -1.300, -11, 2.600, 5, 0.500, lo); P([[-6, -28], [6, -28], [10.500, -22], [0, -10], [-10.500, -22]], a); P([[-6, -28], [0, -22], [-10.500, -22]], hi); P([[6, -28], [0, -22], [10.500, -22]], lo); P([[-4, -22], [4, -22], [0, -10]], hi); }
+    else if (t.d === 'lock') { c.strokeStyle = lo; c.lineWidth = 2.800; c.beginPath(); c.arc(0, -20, 5, Math.PI, 0); c.lineTo(5, -17); c.moveTo(-5, -20); c.lineTo(-5, -17); c.stroke(); rr(c, -8.500, -19, 17, 12.500, 2.500, a); c.save(); c.translate(0, -13); c.scale(0.420, 0.420); c.beginPath(); c.moveTo(0, 8); c.bezierCurveTo(-15, 0, -8, -12, 0, -5); c.bezierCurveTo(8, -12, 15, 0, 0, 8); c.fillStyle = on ? '#fff5e1' : hi; c.fill(); c.restore(); }
+    else if (t.d === 'star') { rr(c, -1.300, -12, 2.600, 6, 0.500, lo); st(0, -20, 11.500, lo); st(0, -20.500, 9.800, a); st(-1, -21.500, 4.600, hi); }
+    else if (t.d === 'crown') { P([[-10, -9], [-11.500, -25], [-5, -17.500], [0, -28], [5, -17.500], [11.500, -25], [10, -9]], a); rr(c, -10, -11.500, 20, 4.500, 1, lo); [[-11.500, -26], [0, -29], [11.500, -26]].forEach(function (q) { ell(c, q[0], q[1], 1.800, 1.800, hi); }); [-5.500, 0, 5.500].forEach(function (x, i) { ell(c, x, -9.300, 1.500, 1.500, on ? ['#e8604c', '#3f9ad6', '#e8604c'][i] : hi); }); }
+    else { c.beginPath(); c.moveTo(0, -36); c.quadraticCurveTo(1.500, -18, 9, -7); c.lineTo(4.500, -7); c.quadraticCurveTo(0, -14, -4.500, -7); c.lineTo(-9, -7); c.quadraticCurveTo(-1.500, -18, 0, -36); c.fillStyle = a; c.fill(); rr(c, -3.600, -22, 7.200, 2, 0.500, lo); rr(c, -6, -15, 12, 2.200, 0.500, lo); ell(c, 0, -36.500, 1.400, 1.400, on ? '#fff5e1' : hi); }
+  }
+  let have = {}, fk = null, tAcc = 0, ready = false;
+  function seen() { const p = S.progress; if (!Array.isArray(p.trophies)) p.trophies = []; return p.trophies; }
+  function check(quiet) {
+    fk = facts(); const L = seen(), N = []; have = {};
+    T.forEach(function (t) { if (fk[t.f] >= t.n) { have[t.id] = true; if (L.indexOf(t.id) < 0) { L.push(t.id); N.push(t); } } });
+    if (!N.length) return; saveNow();
+    if (!quiet) G.Dom.toast(N.length === 1 ? '🏆 Novo troféu na sua casa: ' + N[0].name : '🏆 ' + N.length + ' troféus novos na estante da sua casa!', 3600);
+  }
+
+  /* ================= MÓVEIS NO QUARTO ================= */
+  let inK = 0, doorK = 0;
+  function atWardrobe() { return G.MyHome.inside() && Math.hypot(S.player.x - (WX + 17), S.player.y - (B.y + 40)) < 34; }
+  function atShelf() { return G.MyHome.inside() && !atWardrobe() && S.player.x < B.x + 88 && S.player.y > B.y + 20; }
+  const K = G.Props.kinds, room = K.mhRoom;
+  function furniture(c) {
+    const y = B.y, x = WX, w = 34, top = y - 60, bot = y + 24, o = doorK;
+    /* estante sobre a cama */
+    [y - 38, y - 15].forEach(function (sy, r) {
+      for (let i = 0; i < 6; i++) { const t = T[r * 6 + i]; c.save(); c.translate(SX + 6 + i * 10.600, sy); c.scale(0.500, 0.500); if (have[t.id]) trophy(c, t, true); else { c.globalAlpha *= 0.280; trophy(c, t, false); } c.restore(); }
+      rr(c, SX - 1, sy, 66, 3.500, 1, '#8a5a35'); rr(c, SX - 1, sy, 66, 1.200, 0.600, '#b07a4c'); [4, 58].forEach(function (q) { rr(c, SX + q, sy + 3.500, 2.500, 3.500, 0.500, '#6d4329'); });
+    });
+    /* guarda-roupa: as portas se abrem quando a jogadora chega perto */
+    ell(c, x + w / 2, bot, w / 2 + 3, 3.500, 'rgba(0,0,0,.22)'); rr(c, x - 2, top - 5, w + 4, 6, 2, '#6d4329'); rr(c, x, top, w, bot - top - 3, 1.500, '#8a5a35'); rr(c, x + 1, bot - 4, 4, 5, 1, '#4f2f1c'); rr(c, x + w - 5, bot - 4, 4, 5, 1, '#4f2f1c');
+    rr(c, x + 2.500, top + 3, w - 5, bot - top - 11, 1, '#3d2518'); if (o > 0.05) { const g = c.createLinearGradient(0, top, 0, bot); g.addColorStop(0, 'rgba(255,226,160,' + 0.550 * o + ')'); g.addColorStop(1, 'rgba(255,226,160,0)'); c.fillStyle = g; c.fillRect(x + 2.500, top + 3, w - 5, bot - top - 11); }
+    rr(c, x + 3, top + 9, w - 6, 1.600, 0.500, '#c9b28a'); const L = S.civilLook; ['#e85d8a', (L && L.top.color) || '#3b82c4', '#f2cc4b', '#2a9d8f', '#7b5cd6'].forEach(function (q, i) { const hx = x + 5.500 + i * 5.400; c.beginPath(); c.moveTo(hx - 2.400, top + 14); c.lineTo(hx + 2.400, top + 14); c.lineTo(hx + 3, top + 34 + (i % 2) * 7); c.lineTo(hx - 3, top + 34 + (i % 2) * 7); c.closePath(); c.fillStyle = q; c.fill(); c.strokeStyle = '#c9b28a'; c.lineWidth = 0.800; c.beginPath(); c.moveTo(hx, top + 10.500); c.lineTo(hx, top + 14); c.stroke(); });
+    rr(c, x + 3, bot - 21, w - 6, 1.600, 0.500, '#8a5a35'); ['#ffffff', '#b5543c', '#3b82c4'].forEach(function (q, i) { rr(c, x + 5 + i * 9, bot - 12, 7, 3.600, 1.500, q); });
+    const dw = (w / 2 - 1) * (1 - 0.780 * o); [0, 1].forEach(function (s) { const dx = s ? x + w - 1 - dw : x + 1; rr(c, dx, top + 1.500, dw, bot - top - 7, 1, '#a9713f'); if (dw > 7) { rr(c, dx + 2.500, top + 6, dw - 5, 30, 1, '#bb8450'); rr(c, dx + 2.500, top + 41, dw - 5, 28, 1, '#bb8450'); } ell(c, s ? dx + 2 : dx + dw - 2, top + 42, 1.200, 1.700, '#f2d37a'); });
+  }
+  K.mhRoom = function (ctx, o) { room(ctx, o); if (inK < 0.010) return; ctx.save(); ctx.globalAlpha *= inK; furniture(ctx); ctx.restore(); };
+
+  /* ================= TELA DO CLOSET ================= */
+  const SLOTS = 12, NEU = { gender: 'f', skin: '#e6d6c2', hair: { style: 'buzz', color: '#e6d6c2' }, top: { style: 'tank', color: '#efe5d6' }, bottom: { style: 'shorts', color: '#efe5d6' }, shoes: { style: 'shoes', color: '#d9c9b3' }, accessories: {} };
+  const VIEW = { top: [-24, 2.350], bottom: [-13, 2.350], shoes: [-4, 3.100], glasses: [-43, 3], hat: [-47, 2.450], earrings: [-41, 3], necklace: [-31, 3], scarf: [-31, 2.700], bag: [-25, 2.200] };   // enquadramento de cada peça: [altura do centro, zoom]
+  const TABS = [['looks', 'Looks'], ['top', 'Blusas'], ['bottom', 'Partes de baixo'], ['shoes', 'Calçados'], ['acc', 'Acessórios']], F = ['down', 'right', 'up', 'left'];
+  let el, mir, grid, colors, tabsEl, bWear, bKeep, draft = null, tab = 'looks', face = 0, raf = 0, opened = false, delSure = -1, turnT = 0;
+  function looks() { const p = S.progress; if (!p.closet || !Array.isArray(p.closet.looks)) p.closet = { looks: [] }; return p.closet.looks; }
+  function outfit(l) { return cp({ top: l.top, bottom: l.bottom, shoes: l.shoes, accessories: l.accessories || {} }); }
+  function dress(o) { const l = cp(draft); ['top', 'bottom', 'shoes'].forEach(function (k) { if (o[k]) l[k] = cp(o[k]); }); l.accessories = cp(o.accessories || {}); return l; }
+  function shot(look, w, hh, cy, z) {   // miniatura
+    const cn = h('canvas'), d = Math.min(window.devicePixelRatio || 1, 2.500); cn.width = Math.round(w * d); cn.height = Math.round(hh * d); cn.style.width = w + 'px'; cn.style.height = hh + 'px';
+    const c = cn.getContext('2d'); c.scale(d, d); G.Character.draw(c, w / 2, cy === undefined ? hh - 7 : hh / 2 - cy * z, look, { facing: 'down', moving: false, phase: 0 }, {}, cy === undefined ? hh / 72 : z); return cn;
+  }
+  function card(pic, label, on, fn, extra) { const b = h('button', { type: 'button', class: 'cl-card' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', onclick: fn }, [pic, h('b', { text: label })]); return h('div', { class: 'cl-it' }, extra ? [b, extra] : [b]); }
+  function group(title, kids) { return h('section', { class: 'cl-g' }, [h('h3', { text: title }), h('div', { class: 'cl-row' }, kids)]); }
+  function set(fn) { fn(draft); draft.gender = S.civilLook.gender; render(); }
+  function swatches(cur, fn) { return Cat.palette.map(function (q) { return h('button', { type: 'button', class: 'cl-sw' + (String(cur).toLowerCase() === q.toLowerCase() ? ' on' : ''), style: { background: q }, 'aria-label': 'Cor ' + q, onclick: function () { fn(q); } }); }); }
+  let slot = null;   // acessório cuja cor está sendo escolhida
+  function build() {
+    const D = outfit(draft);
+    if (tab === 'looks') {
+      const mine = looks().map(function (o, i) {
+        const x = h('button', { type: 'button', class: 'cl-del' + (delSure === i ? ' sure' : ''), 'aria-label': 'Tirar do closet', onclick: function () { if (delSure !== i) { delSure = i; render(); return; } looks().splice(i, 1); delSure = -1; saveNow(); render(); } }, [delSure === i ? h('span', { text: 'Tirar?' }) : h('span', { text: '×' })]);
+        return card(shot(dress(o), 72, 88), 'Look ' + (i + 1), same(D, outfit(o)), function () { delSure = -1; set(function () { draft = dress(o); }); }, x);
+      });
+      S.outfits.forEach(function (o, i) { if (o) mine.push(card(shot(dress(o), 72, 88), 'Visual ' + (i + 1), same(D, outfit(o)), function () { set(function () { draft = dress(o); }); })); });
+      return [mine.length ? group('Guardados', mine) : h('p', { class: 'cl-empty', text: 'Nenhum look guardado ainda. Monte um com as peças e toque em “Guardar look”.' }),
+        group('Prontos', Cat.outfits.map(function (o) { return card(shot(dress(o), 72, 88), o.label, same(D, outfit(o)), function () { set(function () { draft = dress(o); }); }); }))];
+    }
+    if (tab === 'acc') return Object.keys(Cat.accessories).map(function (s) {
+      const cur = draft.accessories[s], V = VIEW[s];
+      return group(Cat.accessories[s].label, Cat.accessories[s].styles.map(function (q) {
+        const l = cp(NEU), on = !!cur && cur.style === q.id; l.accessories[s] = { style: q.id, color: cur ? cur.color : s === 'necklace' || s === 'earrings' ? '#f2cc4b' : '#7b5cd6' };
+        return card(shot(l, 72, 72, V[0], V[1]), q.label, on, function () { set(function (d) { if (on) { delete d.accessories[s]; if (slot === s) slot = null; } else { d.accessories[s] = { style: q.id, color: l.accessories[s].color }; slot = s; } }); });
+      }));
+    });
+    return [h('div', { class: 'cl-row big' }, Cat.categories[tab].styles.map(function (q) { const l = cp(NEU), V = VIEW[tab]; l[tab] = { style: q.id, color: draft[tab].color }; return card(shot(l, 84, 88, V[0], V[1]), q.label, draft[tab].style === q.id, function () { set(function (d) { d[tab].style = q.id; }); }); }))];
+  }
+  function render() {
+    if (!opened) return; const keep = grid.scrollTop;
+    tabsEl.querySelectorAll('button').forEach(function (b) { const on = b.dataset.t === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    grid.replaceChildren.apply(grid, build()); grid.scrollTop = keep;
+    if (tab === 'acc' && slot && !draft.accessories[slot]) slot = null; if (tab === 'acc' && !slot) slot = Object.keys(draft.accessories)[0] || null;
+    const c = tab === 'looks' ? null : tab === 'acc' ? (slot ? swatches(draft.accessories[slot].color, function (q) { set(function (d) { d.accessories[slot].color = q; }); }) : null) : swatches(draft[tab].color, function (q) { set(function (d) { d[tab].color = q; }); });
+    colors.hidden = !c; if (c) colors.replaceChildren.apply(colors, [h('span', { text: tab === 'acc' ? 'Cor: ' + Cat.accessories[slot].label : 'Cor' })].concat(c));
+    const now = same(outfit(draft), outfit(S.civilLook)); bWear.disabled = now; bWear.textContent = now ? 'Você está usando' : 'Vestir';
+    const has = looks().some(function (o) { return same(outfit(o), outfit(draft)); }), full = looks().length >= SLOTS; bKeep.disabled = has || full; bKeep.textContent = has ? 'Look guardado' : full ? 'Closet cheio' : 'Guardar look';
+  }
+  function loop() { if (!opened) return; if (turnT > 0) turnT--; G.Character.preview(mir, draft, F[face]); raf = requestAnimationFrame(loop); }
+  function wear() {
+    if (!Cz.applyOutfit(outfit(draft))) { G.Dom.toast('Só dá para trocar de roupa na forma civil.'); return; }
+    G.UI.closeMenu(); const p = S.player; for (let i = 0; i < 18; i++) { const a = i / 18 * TAU; G.Fx.spawn({ x: p.x + Math.cos(a) * 12, y: p.y - 26 + Math.sin(a) * 20, vx: Math.cos(a) * 40, vy: Math.sin(a) * 40 - 12, life: 0.700, size: 2.400, color: i % 2 ? '#ffe27a' : '#ffb3c7', shape: 'star', spin: 3 }); }
+    G.Dom.toast('👗 Roupa trocada!', 1600);
+  }
+  function head(title, sub) { return h('header', { class: 'cl-head' }, [h('div', {}, [h('h2', { text: title }), sub].filter(Boolean)), h('button', { type: 'button', class: 'cl-x', 'aria-label': 'Fechar', html: I.close, onclick: function () { G.UI.closeMenu(); } })]); }
+  function initCloset() {
+    el = document.getElementById('menu-closet'); mir = h('canvas', { 'aria-label': 'Espelho' }); grid = h('div', { class: 'cl-grid' }); colors = h('div', { class: 'cl-colors', hidden: true });
+    tabsEl = h('div', { class: 'cl-tabs', role: 'tablist' }, TABS.map(function (t) { return h('button', { type: 'button', role: 'tab', 'data-t': t[0], text: t[1], onclick: function () { tab = t[0]; delSure = -1; grid.scrollTop = 0; render(); } }); }));
+    bWear = h('button', { type: 'button', class: 'cl-wear', onclick: wear }); bKeep = h('button', { type: 'button', class: 'cl-keep', onclick: function () { looks().push(outfit(draft)); saveNow(); render(); } });
+    el.append(h('div', { class: 'cl-mirror' }, [h('button', { type: 'button', class: 'cl-glass', 'aria-label': 'Girar', onclick: function () { face = (face + 1) % 4; } }, [mir, h('span', { text: 'Toque para girar' })]), bWear, bKeep]), h('div', { class: 'cl-side' }, [head('Meu closet'), tabsEl, h('div', { class: 'cl-rail' }), grid, colors]));
+  }
+  G.Closet = {
+    onOpen: function () { opened = true; draft = cp(S.civilLook); face = 0; delSure = -1; slot = null; render(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); },
+    onClose: function () { opened = false; cancelAnimationFrame(raf); }, near: atWardrobe, looks: looks, draft: function () { return draft; }
+  };
+
+  /* ================= TELA DOS TROFÉUS ================= */
+  let tl, tsub, trow;
+  function initTrophies() { tl = document.getElementById('menu-trophies'); tsub = h('p'); trow = h('div', { class: 'tr-wall' }); tl.append(h('div', { class: 'cl-side' }, [head('Meus troféus', tsub), trow])); }
+  G.Trophies = {
+    onOpen: function () {
+      check(true); const n = Object.keys(have).length; tsub.textContent = n + ' de ' + T.length;
+      trow.replaceChildren.apply(trow, T.map(function (t) {
+        const on = !!have[t.id], cn = h('canvas'), d = Math.min(window.devicePixelRatio || 1, 2.500); cn.width = 84 * d; cn.height = 84 * d; const c = cn.getContext('2d'); c.scale(d, d); c.translate(42, 80); c.scale(1.950, 1.950); if (!on) c.globalAlpha = 0.550; trophy(c, t, on);
+        return h('div', { class: 'tr-it' + (on ? ' on' : '') }, [cn, h('i'), h('b', { text: t.name }), h('span', { text: on ? t.how.replace(/^./, function (q) { return q; }) : t.how + (t.n > 1 ? ' (' + Math.min(fk[t.f], t.n) + '/' + t.n + ')' : '') })]);
+      }));
+    }, onClose: function () {}, near: atShelf, list: T, have: function () { return have; }, check: check
+  };
+
+  /* ---------- botões perto dos móveis ---------- */
+  let bC, bT;
+  function openCloset() { if (S.identity === 'hero') { G.Dom.toast('Destransforme para trocar de roupa.', 2200); return; } G.UI.openMenu('closet'); }
+  function init() {
+    initCloset(); initTrophies();
+    bC = h('button', { class: 'gh-act', type: 'button', hidden: true, onclick: openCloset }, [h('span', { text: '👗' }), h('b', { text: 'Abrir o closet' }), h('kbd', { text: 'F' })]);
+    bT = h('button', { class: 'gh-act', type: 'button', hidden: true, onclick: function () { G.UI.openMenu('trophies'); } }, [h('span', { text: '🏆' }), h('b', { text: 'Ver os troféus' }), h('kbd', { text: 'F' })]);
+    document.getElementById('ui').append(h('div', { class: 'gh-acts home-acts' }, [bC, bT]));
+    G.Events.on('key:down', function (e) { if (e.repeat || e.code !== 'KeyF' || S.menu || S.busy) return; if (atWardrobe()) openCloset(); else if (atShelf()) G.UI.openMenu('trophies'); });
+  }
+  function update(dt) {
+    const isIn = G.MyHome.inside(), free = !S.menu && !S.busy && !(G.Evolution && G.Evolution.era() !== 'present'), a = free && atWardrobe(), b = free && atShelf();
+    inK += ((isIn ? 1 : 0) - inK) * Math.min(1, dt * 7); doorK += ((atWardrobe() ? 1 : 0) - doorK) * Math.min(1, dt * 6);
+    if (bC.hidden === a) bC.hidden = !a; if (bT.hidden === b) bT.hidden = !b;
+    tAcc -= dt; if (tAcc <= 0 && !S.busy && G.Mode && (G.Mode.is('roleplay') || G.Mode.is('batalha'))) { tAcc = 2; check(!ready && seen().length === 0 ? false : false); ready = true; }
+  }
+  init();
+  const bu = G.Guardian.update; G.Guardian.update = function (dt) { bu(dt); update(dt); };
+  G.Trophies._draw = trophy;
 })(window.Game = window.Game || {});
 </script>
 </body>
