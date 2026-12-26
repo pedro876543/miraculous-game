@@ -1024,6 +1024,18 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
 /* centro da roda translúcido: a personagem continua visível por trás */
 .rw-center { background: radial-gradient(circle at 50% 30%, rgba(60, 44, 104, 0.52), rgba(26, 19, 48, 0.5)); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
 
+/* ---------- tela do celular: aviso de deitar e espaço dos painéis ---------- */
+#tilt { position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: calc(24px + var(--safe-t)) 28px calc(24px + var(--safe-b)); text-align: center; color: #fff; background: radial-gradient(circle at 50% 32%, #4a2f86 0%, #241548 52%, #150c2e 100%); touch-action: none; }
+#tilt[hidden] { display: none; }
+#tilt h2 { margin: 14px 0 0; font-size: 27px; font-weight: 900; line-height: 1.15; } #tilt p { margin: 0; max-width: 310px; font-size: 16px; line-height: 1.45; color: #ece4ff; } #tilt .tl-small { font-size: 13.5px; color: #c9bbef; }
+.tl-stage { width: 190px; height: 190px; display: grid; place-items: center; }
+.tl-phone { position: relative; width: 174px; height: 90px; border-radius: 17px; border: 5px solid #ffe08a; background: linear-gradient(180deg, #8fd0ef 0 38%, #7cc06f 38% 70%, #59616e 70%); transform: rotate(-90deg); animation: tlTurn 3.2s cubic-bezier(.6, 0, .2, 1) infinite; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); }
+.tl-phone i { position: absolute; border-radius: 50%; } .tl-stick { left: 10px; bottom: 8px; width: 26px; height: 26px; background: rgba(255, 255, 255, 0.55); } .tl-ring { right: 10px; bottom: 8px; width: 24px; height: 24px; background: #ff4f96; border: 2px solid #fff3b0; } .tl-phone .tl-map { right: 9px; top: 8px; width: 26px; height: 20px; border-radius: 5px; background: #24304a; }
+@keyframes tlTurn { 0%, 22% { transform: rotate(-90deg); } 52%, 88% { transform: rotate(0deg); } 100% { transform: rotate(-90deg); } }
+@media (prefers-reduced-motion: reduce) { .tl-phone { animation: none; transform: none; } }
+#tilt .tl-go { margin-top: 12px; min-height: 48px; padding: 12px 24px; border-radius: 99px; font-size: 16px; font-weight: 800; color: #fff; background: rgba(255, 255, 255, 0.13); border: 2px solid rgba(255, 255, 255, 0.5); pointer-events: auto; }
+#tilt .tl-go:active { transform: scale(0.96); }
+@media (max-height: 460px) and (orientation: landscape) { #cp-pill { position: absolute; right: calc(100% + 8px); top: 44px; width: max-content; max-width: 176px; } body.mode-hero .jw-chip { top: calc(var(--pad) + var(--safe-t) + 80px); } .actions .btn-round .lbl { font-size: 9.5px; } }
 </style>
 </head>
 <body class="mode-civil">
@@ -2760,7 +2772,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
   function lerp(a, b, k) { return a + (b - a) * k; }
 
   /* Joias da Caixa do Guardião: só aparecem no desenho em que G.Character.wear(lista) foi chamado logo antes (o jogador). */
-  let wearing = null, curJw = null, curV = 'front', faceShift = 0;
+  let wearing = null, curJw = null, curV = 'front', faceShift = 0, faceK = 1, faceEar = 9.3;
   function jw(ctx, zone, info) { if (curJw && G.Jewels) G.Jewels.drawBody(ctx, curJw, zone, curV, info || {}); }
 
   /* ---------- acessórios por camada ---------- */
@@ -2992,8 +3004,9 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     if (male) rr(ctx, v === 'side' ? -6.4 : -7.6, -44, v === 'side' ? 14.2 : 15.2, 9.4, 3.8, skin);   // queixo mais quadrado
     if (v === 'front') {
       const fsh = faceShift;
-      if (fsh <= 0) ell(ctx, -9.3, -43, 1.8, 2.4, skin); if (fsh >= 0) ell(ctx, 9.3, -43, 1.8, 2.4, skin);   // na diagonal só a orelha mais próxima aparece
-      ctx.save(); ctx.translate(fsh, 0);
+      if (!fsh) { ell(ctx, -9.3, -43, 1.8, 2.4, skin); ell(ctx, 9.3, -43, 1.8, 2.4, skin); }
+      else { ell(ctx, -Math.sign(fsh) * faceEar, -42.4, 1.8, 2.4, shade(skin, -0.06)); }   // rosto virado: só a orelha de perto aparece
+      ctx.save(); ctx.translate(fsh, 0); if (fsh) ctx.scale(faceK, 1);
       const ey = blink ? 0.3 : 1.5;
       ell(ctx, -3.6, -43, 1.1, ey, eyeC); ell(ctx, 3.6, -43, 1.1, ey, eyeC);
       if (!blink && lk && lk.eyes) { ell(ctx, -3.6, -42.8, 0.55, 0.75, '#2a2230'); ell(ctx, 3.6, -42.8, 0.55, 0.75, '#2a2230'); }
@@ -3021,10 +3034,121 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     }
   }
 
+  /* ---------- 16 direções ----------
+     As 4 retas (frente, costas e lados) são desenhadas por body(). As outras 12 saem daqui: cada uma parte da vista mais próxima
+     (frente, lado ou costas) e gira de verdade — rosto, cabelo, tronco, braços e pernas mudam de lugar conforme o ângulo.
+     n: 0 = direita, 4 = frente, 8 = esquerda, 12 = costas (de 22,5 em 22,5 graus). */
+  const TURN = { 1: ['side', 1, 1], 2: ['front', 2, 1], 3: ['front', 1, 1], 5: ['front', 1, -1], 6: ['front', 2, -1], 7: ['side', 1, -1], 9: ['side', -1, -1], 10: ['back', 2, -1], 11: ['back', 1, -1], 13: ['back', 1, 1], 14: ['back', 2, 1], 15: ['side', -1, 1] };
+  /* como cada acessório acompanha a cabeça: rosto (óculos, máscaras), orelhas, nada (abas redondas) ou meio-termo */
+  function accKind(style) {
+    if (/^(round|square|sun|capyFace)/.test(style) || /^jwm/.test(style)) return 'face';
+    if (/^(studs|hoops|capyEars)/.test(style) || /^jwh/.test(style)) return 'ear';
+    if (/^(sunhat|beanie)/.test(style)) return 'none';
+    return 'half';
+  }
+  function accsTurn(ctx, look, layer, v, tf) {
+    const a = look.accessories; if (!a) return;
+    Object.keys(a).forEach(function (slot) {
+      const it = a[slot], d = Parts.Acc[it.style]; if (!d) return;
+      if ((typeof d.layer === 'function' ? d.layer(v) : d.layer) !== layer) return;
+      ctx.save(); tf(layer === 'head' ? accKind(it.style) : layer); d.draw(ctx, it.color, v); ctx.restore();
+    });
+  }
+  function bodyTurn(ctx, look, st, fx, n) {
+    const Q = TURN[n], v = Q[0], side = v === 'side', d = Q[2], two = Math.abs(Q[1]) === 2, fwd = Q[1] > 0;   // d: lado para onde vai (1 = direita)
+    const tau = two ? PI / 4 : PI / 8, co = Math.cos(tau), si = Math.sin(tau);
+    const skin = look.skin || (G.State.civilLook && G.State.civilLook.skin) || '#f3c9a5', hair = look.hair, moving = !!st.moving, t = G.State.time;
+    const rich = st === G.State.player, male = look.gender === 'm', B = shapeOf(look);
+    let sw = moving ? Math.sin(st.phase) : 0; if (v === 'back' || (side && d < 0)) sw = -sw;   // o mesmo pé continua na frente quando a vista muda
+    const bob = moving ? -Math.abs(Math.cos(st.phase)) * (rich ? 1.9 : 1) : Math.sin(t * 2) * (rich ? 0.5 : 0.3), K = rich ? 1.25 : 1;
+    curV = v; ctx.save();
+    if (side && d < 0) ctx.scale(-1, 1);   // de lado, tudo é desenhado olhando para a direita e espelhado
+    const o = side ? 1 : d;                // sentido do giro dentro do desenho
+
+    /* deslocamento (e estreitamento) de cada camada, em unidades do desenho */
+    const L = side ? (fwd ? { face: [-1.5, 0.94], half: [-0.8, 1], ear: [-1.6, 1], hairF: [-0.9, 0.99], hairB: [1.6, 1], neck: [-0.6, 1.08], bagBack: [2, 0.92], bagFront: [-0.8, 1.05], cape: [2, 0.86] }
+      : { face: [1.7, 0.96], half: [0.8, 1], ear: [1.6, 1], hairF: [0.9, 1], hairB: [1.2, 1.12], neck: [0.8, 1], bagBack: [2, 1.12], bagFront: [0.8, 1], cape: [2, 1.12] })
+      : v === 'front' ? (two ? { face: [2.9 * o, 0.8], half: [2.2 * o, 0.9], ear: [1.1 * o, 0.84], hairF: [1.6 * o, 0.9], hairB: [-2 * o, 0.94], neck: [1.7 * o, 0.84], bagBack: [-3.4 * o, 0.86], bagFront: [1.4 * o, 0.86], cape: [-3 * o, 0.86] }
+        : { face: [2.2 * o, 0.92], half: [1.3 * o, 0.96], ear: [0.6 * o, 0.94], hairF: [0.8 * o, 0.96], hairB: [-1 * o, 0.97], neck: [0.9 * o, 0.95], bagBack: [-1.8 * o, 0.94], bagFront: [0.7 * o, 0.95], cape: [-1.5 * o, 0.94] })
+      : (two ? { face: [0.4 * o, 0.94], half: [-1.4 * o, 0.92], ear: [-0.9 * o, 0.84], hairF: [-1.9 * o, 0.88], hairB: [0, 1], neck: [-1 * o, 0.84], bagBack: [2 * o, 0.86], bagFront: [-2.8 * o, 0.84], cape: [-2.6 * o, 0.86] }
+        : { face: [0.2 * o, 0.98], half: [-0.7 * o, 0.96], ear: [-0.5 * o, 0.94], hairF: [-0.8 * o, 0.95], hairB: [0, 1], neck: [-0.5 * o, 0.95], bagBack: [1 * o, 0.94], bagFront: [-1.4 * o, 0.94], cape: [-1.3 * o, 0.95] });
+    const tf = function (k) { const q = L[k] || [0, 1]; if (q[0]) ctx.translate(q[0], 0); if (q[1] !== 1) ctx.scale(q[1], 1); };
+    const layer = function (k, f) { ctx.save(); tf(k); f(); ctx.restore(); };
+
+    layer('cape', function () { cape(ctx, look, v, st, 'behind'); });
+    accsTurn(ctx, look, 'bagBack', v, tf);
+    layer('hairB', function () { Parts.Hair.back(ctx, hair.style, hair.color, v); });
+
+    /* pernas: a de longe primeiro; o passo aparece um pouco para os lados e um pouco para cima, conforme o ângulo */
+    const legAt = function (x, s, far) {
+      if (side) { leg(ctx, look, x, B.lws, 0, skin, far); shoe(ctx, look, 'side', x, 0, skin, far); return; }
+      const lift = Math.max(0, s) * 3.2 * co, w = B.lw * (two ? 0.96 : 0.99); leg(ctx, look, x, w, lift, skin, far);
+      if (two) { ctx.save(); ctx.translate(x, 0); ctx.scale(o * 0.84, 1); shoe(ctx, look, 'side', 0, lift, skin, far); ctx.restore(); }
+      else { ctx.save(); ctx.translate(o * 0.7, 0); shoe(ctx, look, v, x, lift, skin, far); ctx.restore(); }
+    };
+    if (side) { const off = fwd ? 1.5 : -1.5; legAt(-sw * 4 + off, -sw, true); legAt(sw * 4 - off, sw, false); }
+    else {
+      const near = v === 'front' ? -o : o, a = B.leg * (two ? 0.82 : 0.96), X = function (k) { return k * a + o * (k < 0 ? sw : -sw) * 4.2 * si; }, sf = function (k) { return k < 0 ? sw : -sw; };
+      const s2 = v === 'back' ? -1 : 1; legAt(X(-near), sf(-near) * s2 * s2, two); legAt(X(near), sf(near), false);
+    }
+    jw(ctx, 'legs', { sw: sw * (side ? 0.95 : 1), B: B });
+
+    ctx.translate(0, bob);
+    if (rich && !moving) { ctx.translate(0, -24); ctx.scale(1, 1 + Math.sin(t * 2) * 0.011); ctx.translate(0, 24); }
+
+    /* braço de longe, tronco, braço de perto */
+    const hw = side ? B.hs : B.hw, wide = side ? 1.14 : Math.sqrt(Math.pow(B.hw * co, 2) + Math.pow(B.hs * si, 2)) / B.hw, nearS = side ? 0 : v === 'front' ? -o : o;
+    const armAt = function (k, far) {
+      if (side) { const off = (fwd ? 1 : -1) * (far ? 2.6 : -1.7); arm(ctx, look, off, (far ? -sw : sw) * 0.6 * (rich ? 1 : 0.9), 0, skin, !far, far, fx); return; }
+      const s = k < 0 ? sw : -sw, ringed = v === 'front' ? k > 0 : k < 0; arm(ctx, look, k * B.arm * (two ? (far ? 0.7 : 0.76) : 0.95), s * o * 0.6 * si * K * 1.2, -s * 1.6 * K * co, skin, ringed, far && two, fx);
+    };
+    armAt(-nearS || -1, true);
+    ctx.save(); ctx.scale(wide, 1); torso(ctx, look, v, skin);
+    if (!side && look.top.style !== 'tank') {   // a frente (ou as costas) da roupa desliza para o lado do giro; a lateral de perto fica à vista, mais sombreada
+      const sh = (two ? 2.1 : 1.1) * (v === 'front' ? o : -o);
+      ctx.save(); ctx.beginPath(); ctx.rect(-hw + 0.3, -36, hw * 2 - 0.6, 18.2); ctx.clip();
+      ctx.save(); ctx.translate(sh, 0); torso(ctx, look, v, skin); ctx.restore();
+      ctx.fillStyle = 'rgba(0,0,0,0.09)'; ctx.fillRect(sh > 0 ? -hw : hw - Math.abs(sh) * 1.5, -34.8, Math.abs(sh) * 1.5, look.top.style === 'crop' ? 10 : 16); ctx.restore();
+    }
+    ctx.restore();
+    ctx.save(); ctx.scale(wide, 1); skirt(ctx, look, v); ctx.restore();
+    layer('cape', function () { cape(ctx, look, v, st, 'over'); });
+    layer('neck', function () { jw(ctx, 'torso', { B: B }); });
+    armAt(nearS || 1, false);
+
+    /* cabeça */
+    if (v === 'front') { faceShift = L.face[0]; faceK = L.face[1]; faceEar = two ? 5.4 : 8; head(ctx, v, skin, male, look); faceShift = 0; faceK = 1; faceEar = 9.3; }
+    else if (side) headSide(ctx, skin, male, look, fwd);
+    else head(ctx, v, skin, male, look);
+    if (v === 'front') { const e = two ? 5.2 : 2.6; if (hair.style !== 'buzz') rr(ctx, o > 0 ? -9.9 : 9.9 - e, -47.5, e, 9.4, 2, shade(hair.color, -0.06)); else rr(ctx, o > 0 ? -9.8 : 9.8 - e, -46, e, 6, 2, hair.color); }   // cabelo da lateral de perto
+    if (!side) { ctx.save(); ctx.beginPath(); ctx.rect(-14, -60, 28, v === 'back' ? 14.6 : 13); ctx.clip(); ell(ctx, 0, -44.6, 9.9, 10, hair.color); ctx.restore(); }   // o alto da cabeça continua coberto
+    layer('hairF', function () { Parts.Hair.front(ctx, hair.style, hair.color, v); });
+    if (v === 'back') {   // de costas, virando: a bochecha e a orelha do lado do giro aparecem
+      if (two) { ctx.save(); ctx.beginPath(); ctx.rect(o > 0 ? 6.4 : -12, -46.4, 5.6, 11); ctx.clip(); ell(ctx, 0, -43.2, 8.9, 8.4, skin); ctx.restore(); }
+      ell(ctx, o * (two ? 5.6 : 8.4), -43, two ? 1.9 : 1.6, 2.4, shade(skin, -0.05));
+    }
+    accsTurn(ctx, look, 'neck', v, tf);
+    accsTurn(ctx, look, 'head', v, tf);
+    layer('half', function () { jw(ctx, 'head', { male: male }); });
+    accsTurn(ctx, look, 'bagFront', v, tf);
+    ctx.restore();
+  }
+  /* perfil um pouco virado: para a frente (aparece um pedacinho do outro olho) ou para trás (o olho vai para a beirada) */
+  function headSide(ctx, skin, male, lk, fwd) {
+    const blink = (G.State.time % 4.2) < 0.12, eyeC = (lk && lk.eyes) || '#2a2230', x = fwd ? -1.4 : 1.9;
+    rr(ctx, male ? -2.9 : -2.3, -38, male ? 5.8 : 4.6, 5, 1.5, shade(skin, -0.1)); ell(ctx, 0, -44, male ? 9.6 : 9.3, 9.6, skin);
+    if (male) rr(ctx, -6.8, -44, 14.4, 9.4, 3.8, skin);
+    ell(ctx, fwd ? -1.2 : 2.8, -41.6, 1.8, 2.4, shade(skin, -0.06)); ell(ctx, fwd ? 9 : 9.5, -42, fwd ? 0.9 : 1.1, 1.2, skin);
+    ell(ctx, 4.6 + x, -43, fwd ? 1.1 : 0.8, blink ? 0.3 : 1.5, eyeC); if (fwd) { ell(ctx, 8, -43, 0.6, blink ? 0.3 : 1.4, eyeC); if (!blink) ell(ctx, 3.5, -43.6, 0.4, 0.4, '#fff'); }
+    if (male) { ctx.fillStyle = '#3a2a22'; ctx.fillRect(2.6 + x, -46.6, fwd ? 4.4 : 3.6, 1.2); if (fwd) ctx.fillRect(7.2, -46.6, 1.6, 1.2); } else ell(ctx, fwd ? 4.2 : 7.4, -40.4, fwd ? 1.7 : 1.1, 1, 'rgba(255,110,130,0.3)');
+    ctx.strokeStyle = '#b5524a'; ctx.lineWidth = 0.9; ctx.beginPath(); if (fwd) { ctx.moveTo(4.8, -39.1); ctx.quadraticCurveTo(6.2, -38.2, 7.4, -39.1); } else { ctx.moveTo(7.4, -38.8); ctx.lineTo(8.3, -38.9); } ctx.stroke();
+  }
+
   /* ---------- corpo completo ---------- */
   function body(ctx, look, st, fx, facing) {
-    const dg = (st === G.State.player && st.moving && st.diag && !(fx && (fx.hover || fx.raise))) ? st.diag : 0;   // andando na diagonal: visão 3/4 (frente ou costas virada para o lado)
-    const v = dg ? (st.diagV > 0 ? 'front' : 'back') : VIEW[facing], side = v === 'side';
+    if (st.d16 !== undefined && st.d16 % 4 && st.angF === st.facing && !fx.facing && !fx.hover && !fx.raise) { bodyTurn(ctx, look, st, fx, st.d16); return; }   // direções intermediárias
+    const dg = 0;
+    const v = VIEW[facing], side = v === 'side';
     const skin = look.skin || (G.State.civilLook && G.State.civilLook.skin) || '#f3c9a5';
     const hair = look.hair, moving = !!st.moving;
     const sw = moving ? Math.sin(st.phase) : 0, t = G.State.time;
@@ -3084,7 +3208,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     }
 
     // cabeça
-    faceShift = dg && v === 'front' ? dg * 2.4 : 0;
+    faceShift = 0;
     head(ctx, v, skin, male, look);
     faceShift = 0;
     Parts.Hair.front(ctx, hair.style, hair.color, v);
@@ -3418,11 +3542,22 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     p.moving = moved > 0.15 && (v.x !== 0 || v.y !== 0);
     if (p.moving) {
       p.phase += moved * 0.13;
-      if (Math.abs(v.x) > Math.abs(v.y) * 0.9) p.facing = v.x > 0 ? 'right' : 'left';
-      else p.facing = v.y > 0 ? 'down' : 'up';
-      const ax = Math.abs(v.x), ay = Math.abs(v.y);   // diagonal: só desenho (a direção de mira/poderes continua a mesma)
-      p.diag = ax > 0.01 && ay > 0.01 && Math.min(ax, ay) > 0.45 * Math.max(ax, ay) ? (v.x > 0 ? 1 : -1) : 0; p.diagV = v.y > 0 ? 1 : -1;
-    } else p.diag = 0;
+      const f0 = p.facing, ax = Math.abs(v.x), ay = Math.abs(v.y), sd = p.facing === 'left' || p.facing === 'right';   // direção de mira/poderes: continua 4, com folga para não ficar trocando na diagonal
+      if (ax > ay * (sd ? 0.8 : 1.0)) p.facing = v.x > 0 ? 'right' : 'left'; else p.facing = v.y > 0 ? 'down' : 'up';
+      if (p.angF !== f0) p.ang = undefined;
+      turn(p, Math.atan2(v.y, v.x), dt, f0);
+    }
+  }
+
+  /* 16 direções: o corpo gira aos poucos até o rumo (p.ang) e o desenho encaixa na mais próxima (p.d16: 0 = direita, 4 = frente, 8 = esquerda, 12 = costas).
+     p.angF guarda a direção de mira que combina com esse ângulo: se um poder virar a personagem, o desenho volta a seguir p.facing. */
+  const TAU = Math.PI * 2, S16 = TAU / 16, F16 = { right: 0, down: 4, left: 8, up: 12 };
+  function wrap(a) { a = (a + Math.PI) % TAU; if (a < 0) a += TAU; return a - Math.PI; }
+  function turn(p, to, dt, was) {
+    if (p.ang === undefined) { p.ang = F16[was] * S16; p.d16 = undefined; }
+    const df = wrap(to - p.ang), st = 15 * dt; p.ang = wrap(Math.abs(df) <= st ? to : p.ang + Math.sign(df) * st);
+    if (p.d16 === undefined || Math.abs(wrap(p.ang - p.d16 * S16)) > S16 * 0.66) p.d16 = ((Math.round(p.ang / S16) % 16) + 16) % 16;
+    p.angF = p.facing;
   }
 
   function approach(cur, target, step) {
@@ -10640,7 +10775,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
       kids.push(h('div', { class: 'cr-opts' }, [
         G.Talisman && G.Talisman.offer() ? opt('⚡', 'Talismã rápido', 'Cria o talismã da fase na hora, sem ficar vulnerável (recarga de 6 s)', function () { G.Creation.quick(); }, S.time < G.Creation.quickCd()) : null,
         opt('✨', 'Criar Objeto', o ? 'O objeto atual some e um novo é materializado' : (G.Mode && G.Mode.is('batalha') ? 'Materializa um objeto que serve de pista' : 'Reconhece o que você precisa por perto e materializa um objeto que ajuda'), function () { G.Creation.create(); }),
-        opt('🖐', 'Utilizar', o ? (o.talisman ? 'Usa o talismã agora, na batalha (ou tecle E)' : 'Observe o ambiente e use o objeto onde fizer sentido (ou tecle E)') : 'Crie um objeto primeiro', function () { G.UI.closeMenu(); if (o && o.talisman) G.Creation.use(); }, !o),
+        opt('🖐', 'Utilizar', o ? (o.talisman ? 'Usa o talismã agora, na batalha (ou tecle E)' : 'Perto de quem precisa, usa o objeto na hora (ou tecle E)') : 'Crie um objeto primeiro', function () { G.UI.closeMenu(); G.Creation.use(); }, !o),
         o && o.talisman ? opt('❌', 'Desfazer talismã', 'Desfaz o talismã e seus efeitos, sem criar outro objeto nem restaurar', function () { G.UI.closeMenu(); G.Creation.drop(); }) : null,
         opt('🌀', 'Restauração', o ? 'Arremessa o objeto para cima e restaura o cenário (o objeto some)' : 'Crie um objeto primeiro', function () { G.UI.closeMenu(); G.Creation.discard(); }, !o)].filter(Boolean)));
       body.replaceChildren.apply(body, kids);
@@ -25825,6 +25960,7 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0);
     last = now;
+    if (G.Tilt && G.Tilt.on()) { requestAnimationFrame(frame); return; }   // aviso de deitar o celular aberto: tudo espera
     const menuPause = !!(S.menu && G.Combat && G.Combat.on() && ((G.Arc && G.Arc.fighting()) || G.Combat.foes().some(function (m) { return m.foe && m.foe.st !== 'down'; })));   // Parte 11: no Batalha, com um menu aberto durante a luta, o mundo pausa para você escolher sem apanhar
     const powerMenuPause = !!(S.menu && POWER_MENUS[S.menu]);   // Parte 12: menu de opções de qualquer poder/joia aberto (Roleplay e Batalha) pausa o mundo
     const paused = !!(G.Evolution && G.Evolution.paused()) || menuPause || powerMenuPause || !!(G.Turns && G.Turns.active());   // Poder 12: dentro da Toca o mundo de Paris fica totalmente pausado
@@ -26159,7 +26295,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function waiting() { return on() ? live.filter(function (m) { return m.ph !== 'done'; }) : []; }
   const C = G.Challenges, bn = C.nearestUnsolved, bh = C.hotspotNear;
   C.nearestUnsolved = function (x, y) { let b = bn.call(C, x, y), bd = b ? Math.hypot(b.def.ax - x, b.def.ay - y) : Infinity; waiting().forEach(function (m) { const k = Math.hypot(m.x - x, m.y - y); if (k < bd) { bd = k; b = m.c; } }); return b; };
-  C.hotspotNear = function (x, y, extra) { let b = bh.call(C, x, y, extra), bd = b ? Math.hypot(b.x - x, b.y - y) : Infinity; waiting().forEach(function (m) { const hx = m.x + HOT.x, hy = m.y + HOT.y, k = Math.hypot(hx - x, hy - y); if (k <= HOT.r + (extra || 0) && k < bd) { bd = k; b = { c: m.c, key: 'lugar', x: hx, y: hy }; } }); return b; };
+  C.hotspotNear = function (x, y, extra) { let b = bh.call(C, x, y, extra), bd = b ? Math.hypot(b.x - x, b.y - y) : Infinity; waiting().forEach(function (m) { const hx = m.x + HOT.x, hy = m.y + HOT.y, k = Math.hypot(hx - x, hy - y); if (k <= HOT.r + Math.max(55, extra || 0) && k < bd) { bd = k; b = { c: m.c, key: 'lugar', x: hx, y: hy }; } }); return b; };
 
   /* a jogadora não atravessa a cena */
   function hits(x, y) { return live.some(function (m) { if (m.out) return false; const b = m.d.box; return x > m.x + b[0] - 9 && x < m.x + b[0] + b[2] + 9 && y > m.y + b[1] && y < m.y + b[1] + b[3] + 6; }); }
@@ -26878,6 +27014,68 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     /* teste: toca uma música ou efeito num contexto fora do tempo real e devolve o áudio */
     render: function (what, sec, o, at) { const c = new OfflineAudioContext(2, Math.ceil(44100 * sec), 44100), e = new Engine(c, { music: 0.7, fx: 0.8 }); if (MAKE[what]) { const p = e.startSong(what, 0.05); if (at) { p.t0 -= at * 60 / p.s.bpm; while (p.s.ev[p.i][0] < at) p.i++; } e.pump(p, sec); for (let k = 0; k < 60; k++) e.pump(p, sec); } else FX[what](e, 0.05, o || {}); return c.startRendering(); }
   };
+})(window.Game = window.Game || {});
+</script>
+<script>
+/* TELA DO CELULAR
+   1. G.Tilt — em pé, avisa que o jogo foi feito para o celular deitado; dá para continuar em pé mesmo. Com o aviso aberto, o jogo fica pausado.
+   2. G.Layout — nenhum painel flutuante fica por cima de outro: os fixos (cartão, mapa, joystick, botões) guardam o lugar deles
+      e cada painel que esbarrar em alguém é empurrado para o espaço livre mais próximo. Um painel novo só precisa entrar em MOVE. */
+(function (G) {
+  'use strict';
+  const S = G.State;
+
+  /* ---------- aviso de deitar o celular ---------- */
+  const KEY = 'anelMagico.emPe'; let el = null, ok = false;
+  try { ok = sessionStorage.getItem(KEY) === '1'; } catch (e) { /* sem memória da aba: avisa de novo */ }
+  function upright() { return window.innerHeight > window.innerWidth && Math.min(window.innerWidth, window.innerHeight) <= 600 && window.matchMedia('(pointer: coarse)').matches; }
+  function build() {
+    const h = G.Dom.h;
+    el = h('div', { id: 'tilt', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'tilt-t' }, [
+      h('div', { class: 'tl-stage', 'aria-hidden': 'true' }, [h('div', { class: 'tl-phone' }, [h('i', { class: 'tl-stick' }), h('i', { class: 'tl-ring' }), h('i', { class: 'tl-map' })])]),
+      h('h2', { id: 'tilt-t', text: 'Deite o celular' }),
+      h('p', { text: 'O Anel Mágico foi feito para jogar com o celular deitado: o mapa aparece melhor e os botões ficam mais fáceis de alcançar.' }),
+      h('p', { class: 'tl-small', text: 'Girou e a tela não virou? Desligue o bloqueio de rotação do celular.' }),
+      h('button', { class: 'tl-go', type: 'button', text: 'Jogar em pé mesmo', onclick: function () { ok = true; try { sessionStorage.setItem(KEY, '1'); } catch (e) { /* vale só até fechar */ } check(); } })]);
+    document.body.append(el);
+  }
+  function check() {
+    const show = upright() && !ok; if (show === !!(el && !el.hidden)) return;
+    if (show) { if (!el) build(); el.hidden = false; if (G.Input) G.Input.clear(); } else if (el) el.hidden = true;
+  }
+  G.Tilt = { on: function () { return !!(el && !el.hidden); }, check: check };
+
+  /* ---------- lugar de cada painel ---------- */
+  const FIX = ['.card', '#joystick', '#cfg-btn', '#cp-btn', '#minimap', '#region', '#cp-pill', '.actions > button', '.pw-ball', '.quickbar button'];
+  const MOVE = ['.jw-chip', '.held-chip', '.ilu-dock', '#br-hud', '.hr-panel', '#cb-hud', '.pf-pill', '.jb-bar', '.mg-pill', '.it-pill', '.zb-pill', '.tm-watch', '.pt-pill', '.ad-pill', '.gh-acts', '#stash-btn', '#me-throw'];
+  const GAP = 6; let moved = [];
+  function seen(e) { if (e.hidden || !e.getClientRects().length) return false; for (let x = e; x && x !== document.body; x = x.parentElement) { const c = getComputedStyle(x); if (c.visibility === 'hidden' || +c.opacity < 0.05) return false; } return true; }
+  function all(list) { let o = []; list.forEach(function (q) { o = o.concat(Array.from(document.querySelectorAll(q))); }); return o.filter(function (e, i) { return o.indexOf(e) === i && seen(e); }); }
+  function box(e, dx, dy) { const r = e.getBoundingClientRect(); return { x: r.left - (dx || 0), y: r.top - (dy || 0), w: r.width, h: r.height }; }
+  function hit(a, b) { return a.x < b.x + b.w + GAP - 1 && a.x + a.w + GAP - 1 > b.x && a.y < b.y + b.h + GAP - 1 && a.y + a.h + GAP - 1 > b.y; }
+  function run() {
+    if (S.menu || S.busy || document.getElementById('mode-screen') || G.Tilt.on() || (G.Turns && G.Turns.active())) return;
+    const W = window.innerWidth, H = window.innerHeight, taken = all(FIX).map(function (e) { return box(e); }).filter(function (r) { return r.w > 2 && r.h > 2; });
+    const me = { x: W / 2 - 30, y: H / 2 - 90, w: 60, h: 100 }, now = [];
+    all(MOVE).forEach(function (e) {
+      const o = e._mv || [0, 0], r = box(e, o[0], o[1]); if (r.w < 3 || r.h < 3) return;
+      const free = function (x, y) { const q = { x: x, y: y, w: r.w, h: r.h }; return x >= 4 && y >= 4 && x + r.w <= W - 4 && y + r.h <= H - 4 && !taken.some(function (t) { return hit(q, t); }); };
+      const cost = function (x, y) { return Math.abs(x - r.x) * 1.4 + Math.abs(y - r.y) + (hit({ x: x, y: y, w: r.w, h: r.h }, me) ? 120 : 0); };
+      let best = [r.x, r.y];
+      if (!free(r.x, r.y)) {
+        const xs = [r.x], ys = [r.y]; taken.forEach(function (t) { xs.push(t.x, t.x + t.w + GAP, t.x - r.w - GAP); ys.push(t.y, t.y + t.h + GAP, t.y - r.h - GAP); });
+        let bc = Infinity; xs.forEach(function (x) { ys.forEach(function (y) { const c = cost(x, y); if (c < bc && free(x, y)) { bc = c; best = [x, y]; } }); });
+      }
+      const dx = Math.round(best[0] - r.x), dy = Math.round(best[1] - r.y); taken.push({ x: r.x + dx, y: r.y + dy, w: r.w, h: r.h });
+      if (dx !== o[0] || dy !== o[1]) { e._mv = [dx, dy]; e.style.translate = dx || dy ? dx + 'px ' + dy + 'px' : ''; }
+      if (dx || dy) now.push(e);
+    });
+    moved.forEach(function (e) { if (now.indexOf(e) < 0 && e._mv && !seen(e)) { e._mv = [0, 0]; e.style.translate = ''; } }); moved = now;
+  }
+  G.Layout = { run: run };
+
+  let tm = 0; const again = function () { check(); clearTimeout(tm); tm = setTimeout(function () { check(); run(); }, 260); };
+  window.addEventListener('resize', again); window.addEventListener('orientationchange', again); check(); setInterval(run, 280);
 })(window.Game = window.Game || {});
 </script>
 </body>
