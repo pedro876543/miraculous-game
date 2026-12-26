@@ -1024,6 +1024,107 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
 /* centro da roda translúcido: a personagem continua visível por trás */
 .rw-center { background: radial-gradient(circle at 50% 30%, rgba(60, 44, 104, 0.52), rgba(26, 19, 48, 0.5)); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
 
+/* ---------- Celular (só no Roleplay) ---------- */
+#ph-btn { position: absolute; top: 0; right: 46px; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; background: rgba(30, 23, 56, 0.92); border: 1px solid var(--line); color: var(--ink); pointer-events: auto; }
+#ph-btn::after { content: ""; position: absolute; inset: -4px; }
+#ph-btn[hidden] { display: none; } #ph-btn:active { transform: scale(0.92); }
+#ph-btn em { position: absolute; top: -5px; left: -5px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: #e0313f; color: #fff; font: 800 11.5px/19px system-ui, sans-serif; text-align: center; box-shadow: 0 0 0 2px #1e1738; } #ph-btn em[hidden] { display: none; }
+#ph-ban { position: fixed; top: calc(10px + var(--safe-t)); left: 50%; margin-left: -140px; width: 280px; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px; border-radius: 18px; text-align: left; background: rgba(250, 248, 255, 0.97); color: #221a3d; box-shadow: 0 8px 24px rgba(10, 4, 30, 0.4); pointer-events: auto; }
+#ph-ban[hidden] { display: none; } #ph-ban.in { animation: phIn 0.32s cubic-bezier(.2, .9, .3, 1.15); } @keyframes phIn { from { opacity: 0; transform: translateY(-14px); } }
+#ph-ban span { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; } #ph-ban b { font-size: 13.5px; font-weight: 800; } #ph-ban small { font-size: 13px; color: #4b4168; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.menu-open #ph-ban, body.busy #ph-ban, body.dream-view #ph-ban { opacity: 0; pointer-events: none !important; }
+.ph-av { display: block; flex: none; border-radius: 50%; object-fit: cover; }
+
+#menu-phone { --p: #6236c9; --pi: #221a3d; --pd: #5b5178; --pl: #ddd7ee; position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: calc(8px + var(--safe-t)) calc(10px + var(--safe-r)) calc(8px + var(--safe-b)) calc(10px + var(--safe-l)); background: rgba(12, 6, 30, 0.5); color: var(--pi); font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; pointer-events: auto; }
+#menu-phone[hidden] { display: none; }
+#menu-phone button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; } #menu-phone button:focus-visible, #ph-ban:focus-visible, #ph-btn:focus-visible { outline: 3px solid #f4a23a; outline-offset: 2px; }
+#menu-phone h2, #menu-phone h3, #menu-phone p, #menu-phone dl, #menu-phone dd { margin: 0; }
+.ph-dev { position: relative; width: min(780px, 100%); height: min(430px, 100%); padding: 9px; border-radius: 34px; background: linear-gradient(150deg, #ff7fb0, #d43d7f 46%, #a3286a); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.28), 0 18px 50px rgba(8, 2, 26, 0.6); animation: phUp 0.3s cubic-bezier(.2, .9, .3, 1.05); }
+@keyframes phUp { from { transform: translateY(40px) rotate(1.5deg); opacity: 0; } }
+.ph-scr { height: 100%; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: #f5f3fb; box-shadow: 0 0 0 3px #1a1230; }
+.ph-stat { flex: none; display: flex; align-items: center; justify-content: space-between; height: 24px; padding: 0 22px; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; } .ph-sig { padding-right: 34px; } .ph-sig svg { width: 40px; height: 13px; display: block; }
+#menu-phone .ph-x { position: absolute; top: -2px; right: -2px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #1a1230; color: #fff; box-shadow: 0 0 0 3px #fff; } .ph-x svg { width: 21px; height: 21px; }
+.ph-main { flex: 1; min-height: 0; display: flex; }
+.ph-rail { flex: none; width: 88px; display: flex; flex-direction: column; justify-content: space-evenly; padding: 2px 0 8px; border-right: 1px solid var(--pl); }
+#menu-phone .ph-rail button { position: relative; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; line-height: 1.15; color: var(--pd); }
+.ph-rail i { width: 33px; height: 33px; display: grid; place-items: center; border-radius: 11px; color: #fff; background: var(--c); transition: transform 0.15s; } .ph-rail svg { width: 21px; height: 21px; } #menu-phone .ph-rail .on { color: var(--pi); font-weight: 900; } .ph-rail .on i { box-shadow: 0 0 0 2px #f5f3fb, 0 0 0 4px var(--c); } .ph-rail button:active i { transform: scale(0.9); }
+.ph-rail em { position: absolute; top: 1px; left: calc(50% + 11px); min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: #e0313f; color: #fff; font: 800 11.5px/19px system-ui, sans-serif; text-align: center; box-shadow: 0 0 0 2px #f5f3fb; } .ph-rail em[hidden] { display: none; }
+.ph-body { flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding: 0 16px 14px; } .ph-body.a-msg { overflow: hidden; padding: 0; }
+.ph-top { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; } .ph-top h2 { flex: 1; min-width: 0; font-size: 20px; font-weight: 900; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph-tag { flex: none; padding: 4px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 800; color: #4a2a9c; background: #e6dffa; }
+#menu-phone .ph-back { flex: none; width: 40px; height: 40px; margin-left: -10px; display: grid; place-items: center; color: var(--p); } .ph-back svg { width: 24px; height: 24px; }
+.ph-empty { padding: 18px 12px; font-size: 14px; line-height: 1.4; color: var(--pd); text-align: center; }
+/* mensagens */
+.ph-split { height: 100%; display: flex; } .ph-col { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; } .ph-split .ph-col > .ph-top { padding: 0 12px; } .ph-left { flex: 0 0 232px; border-right: 1px solid var(--pl); }
+.ph-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 0 6px 8px; }
+#menu-phone .ph-row { width: 100%; display: flex; align-items: center; gap: 9px; padding: 7px 8px; border-radius: 14px; text-align: left; } #menu-phone .ph-row.on { background: #e6dffa; }
+.ph-rt { flex: 1; min-width: 0; display: flex; flex-direction: column; } .ph-rt b { font-size: 14.5px; font-weight: 800; } .ph-rt small { font-size: 13px; color: var(--pd); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ph-row.new small { color: var(--pi); font-weight: 700; }
+.ph-rs { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-height: 34px; } .ph-rs time { font-size: 11.5px; color: var(--pd); } .ph-rs em { min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: #1f8a5b; color: #fff; font: 800 11.5px/19px system-ui, sans-serif; text-align: center; } .ph-rs em.dot { min-width: 10px; width: 10px; height: 10px; padding: 0; margin: 4px; background: #f08c2e; }
+.ph-chat .ph-top { border-bottom: 1px solid var(--pl); min-height: 46px; } .ph-who { min-width: 0; line-height: 1.15; } .ph-chat .ph-who h2 { font-size: 16px; } .ph-who small { font-size: 12px; color: var(--pd); } .only-up { display: none !important; }
+.ph-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; display: flex; flex-direction: column; gap: 3px; padding: 10px 14px; } .ph-log > :first-child { margin-top: auto; }
+.ph-b { max-width: 82%; padding: 7px 12px; border-radius: 16px; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; } .ph-b.last { margin-bottom: 6px; }
+.ph-b.them { align-self: flex-start; background: #fff; box-shadow: 0 0 0 1px var(--pl); } .ph-b.them.last { border-bottom-left-radius: 5px; } .ph-b.me { align-self: flex-end; background: var(--p); color: #fff; } .ph-b.me.last { border-bottom-right-radius: 5px; } .ph-b.emo { font-size: 24px; background: none; box-shadow: none; padding: 2px 4px; }
+.ph-log > .ph-b:last-child { animation: phB 0.2s ease-out; } @keyframes phB { from { opacity: 0; transform: translateY(8px); } }
+.dots { display: flex; gap: 4px; padding: 12px 14px; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: #8a80a8; animation: phD 1s infinite; } .dots i:nth-child(2) { animation-delay: 0.15s; } .dots i:nth-child(3) { animation-delay: 0.3s; } @keyframes phD { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-4px); } }
+.ph-ans { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 10px; border-top: 1px solid var(--pl); } #menu-phone .ph-ans button { flex: 1 1 auto; min-height: 42px; padding: 6px 14px; border-radius: 21px; font-size: 14.5px; font-weight: 700; line-height: 1.2; color: #4a24a8; background: #fff; box-shadow: inset 0 0 0 2px var(--p); } #menu-phone .ph-ans button:active { background: var(--p); color: #fff; }
+/* botões, pedidos e notícias */
+#menu-phone .ph-btn { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 16px; border-radius: 21px; font-size: 14.5px; font-weight: 800; color: #fff; background: var(--p); } .ph-btn i { display: grid; } .ph-btn svg { width: 18px; height: 18px; } #menu-phone .ph-btn.red { background: #c52f3a; } #menu-phone .ph-btn.ghost { color: #4a24a8; background: #fff; box-shadow: inset 0 0 0 2px var(--p); } .ph-btn:active { transform: scale(0.97); }
+.ph-photo { display: block; width: 100%; height: auto; }
+.ph-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .ph-card { overflow: hidden; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--pl); display: flex; flex-direction: column; } .ph-ct { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 14px; } .ph-ct h3 { font-size: 17px; font-weight: 900; line-height: 1.15; } .ph-ct p { font-size: 14px; line-height: 1.4; } #menu-phone .ph-meta { font-size: 12.5px; color: var(--pd); } .ph-ct .ph-btn { margin-top: auto; }
+.ph-none { max-width: 380px; margin: 34px auto 0; text-align: center; } .ph-none b { font-size: 17px; } .ph-none p { margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--pd); }
+.ph-mast { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; margin-bottom: 10px; padding: 7px 0 6px; border-bottom: 3px double var(--pi); } .ph-mast h2 { font: 900 25px/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; } .ph-mast span { font-size: 12.5px; color: var(--pd); }
+.ph-feed { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px 16px; align-items: start; } #menu-phone .ph-it { display: flex; gap: 10px; align-items: center; text-align: left; } .ph-it .ph-photo { flex: none; width: 104px; border-radius: 10px; } .ph-it.big { grid-row: span 4; } #menu-phone .ph-it.big { flex-direction: column; align-items: stretch; gap: 8px; } .ph-it.big .ph-photo { width: 100%; border-radius: 14px; }
+.ph-nt { min-width: 0; display: flex; flex-direction: column; gap: 3px; } .ph-nt b { font: 800 14.5px/1.22 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; } .ph-it.big b { font-size: 20px; } .ph-nt span { font-size: 14px; line-height: 1.4; } .ph-nt time { font-size: 12px; color: var(--pd); }
+.ph-art { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; align-items: start; } .ph-art .ph-photo { border-radius: 16px; } .ph-art h3 { font: 900 24px/1.15 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; } .ph-art p { font-size: 16px; line-height: 1.5; } #menu-phone .ph-art .ph-meta { margin: 6px 0 8px; }
+/* contatos */
+.ph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; } #menu-phone .ph-p { min-height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 8px 4px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--pl); } .ph-p b { font-size: 13.5px; font-weight: 800; } #menu-phone .ph-p.off { background: none; box-shadow: inset 0 0 0 2px #e3deef; } .ph-p.off i { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: #e3deef; color: #6c6289; font: 900 25px system-ui, sans-serif; } .ph-p.off b { color: var(--pd); font-weight: 600; }
+#menu-phone .ph-note { margin-top: 12px; font-size: 13.5px; color: var(--pd); text-align: center; }
+.ph-pro { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; } .ph-pf { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; } .ph-pro dl { display: grid; gap: 8px; } .ph-pro dt { font-size: 12.5px; font-weight: 700; color: var(--pd); } .ph-pro dd { font-size: 15.5px; line-height: 1.3; font-weight: 700; } .ph-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+/* capinhas */
+.ph-dev::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.ph-dev[data-cap="1"], .ph-cap[data-cap="1"] i { background: linear-gradient(150deg, #a98bff, #6f45e0 46%, #4a26a8); } .ph-dev[data-cap="2"], .ph-cap[data-cap="2"] i { background: linear-gradient(150deg, #8fd8ff, #3a9fe0 46%, #1f6fb0); } .ph-dev[data-cap="3"], .ph-cap[data-cap="3"] i { background: linear-gradient(150deg, #a5e08a, #4fa45a 46%, #2d7540); }
+.ph-dev[data-cap="4"], .ph-cap[data-cap="4"] i { background: linear-gradient(150deg, #c99160, #a06a3c 46%, #7a4a26); } .ph-dev[data-cap="5"], .ph-cap[data-cap="5"] i { background: radial-gradient(circle at 12% 0, #1b1520 0 11px, transparent 12px), radial-gradient(circle at 0 52%, #1b1520 0 11px, transparent 12px), radial-gradient(circle at 38% 100%, #1b1520 0 11px, transparent 12px), radial-gradient(circle at 66% 0, #1b1520 0 11px, transparent 12px), radial-gradient(circle at 100% 70%, #1b1520 0 11px, transparent 12px), radial-gradient(circle at 80% 100%, #1b1520 0 11px, transparent 12px), linear-gradient(150deg, #ff6a5f, #d42f3a 46%, #a51d2b); }
+.ph-dev[data-cap="4"]::before { inset: auto auto calc(100% - 9px) 34px; width: 92px; height: 20px; border-radius: 0; background: radial-gradient(circle at 14px 16px, #e8cda6 0 6px, #7a4a26 6.5px 14px, transparent 14.5px), radial-gradient(circle at 78px 16px, #e8cda6 0 6px, #7a4a26 6.5px 14px, transparent 14.5px); }
+.ph-moon { font-size: 12px; margin: 0 auto 0 8px; } .ph-moon[hidden] { display: none; }
+/* tela inicial */
+.ph-scr { background-size: cover; background-position: center; } .ph-scr.home .ph-stat { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); } .ph-scr.home .ph-rail { display: none; }
+.ph-home { min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px; align-items: center; padding: 4px 8px 0; } .ph-scr.home .ph-clock { visibility: hidden; } .ph-now { min-width: 0; display: flex; flex-direction: column; color: #fff; } .ph-now strong { font-size: 52px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); } .ph-now > span { font-size: 15px; font-weight: 700; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7); } .ph-wids { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+#menu-phone .ph-wid { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px 6px 7px; border-radius: 17px; text-align: left; background: rgba(255, 255, 255, 0.94); color: var(--pi); } .ph-wid > span:last-child { min-width: 0; flex: 1; display: flex; flex-direction: column; line-height: 1.22; } .ph-wid b { font-size: 14px; font-weight: 800; } .ph-wid small { font-size: 13px; color: #4b4168; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ph-wid .ph-photo { flex: none; width: 40px; height: 40px; border-radius: 12px; }
+.ph-apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 6px; } #menu-phone .ph-app { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); } .ph-app i { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 18px; background: var(--c); color: #fff; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35), inset 0 0 0 1.5px rgba(255, 255, 255, 0.22); transition: transform 0.14s; } .ph-app svg { width: 34px; height: 34px; } .ph-app:active i { transform: scale(0.9); }
+.ph-app em { position: absolute; top: -6px; left: calc(50% + 15px); min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: #e0313f; color: #fff; font: 800 12.5px/22px system-ui, sans-serif; text-shadow: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
+/* grupo e fotos nas conversas */
+.ph-gr { position: relative; background: #d8cff5; } .ph-gr > * { position: absolute; box-shadow: 0 0 0 1.5px #f5f3fb; } .ph-gr > :nth-child(1) { left: 0; top: 0; } .ph-gr > :nth-child(2) { right: 0; top: 14%; } .ph-gr > :nth-child(3) { left: 16%; bottom: -2%; }
+.ph-g { display: flex; gap: 7px; align-items: flex-start; } .ph-g > i { flex: none; width: 28px; } .ph-g > div { min-width: 0; max-width: 84%; display: flex; flex-direction: column; align-items: flex-start; } .ph-g small { margin: 2px 0 2px 4px; font-size: 12px; font-weight: 800; color: #5a34b0; } .ph-g .ph-b { max-width: 100%; } .ph-sys { align-self: center; margin: 4px 0 8px !important; padding: 3px 12px; border-radius: 99px; font-size: 12.5px; color: var(--pd); background: #e9e4f6; }
+.ph-b.img { flex: none; width: 200px; max-width: 74%; padding: 4px; overflow: hidden; } .ph-b.img > * { display: block; width: 100%; border-radius: 12px; }
+/* mapa */
+.ph-body.a-map { position: relative; overflow: hidden; padding: 0; } .ph-mapv { height: 100%; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; background: #6cc3ec; } .ph-map { position: relative; } .ph-map > img { display: block; width: 100%; height: auto; }
+#menu-phone .ph-pin { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; } .ph-pin > * { transition: transform 0.15s; } .ph-pin.gen > * { box-shadow: 0 0 0 2.5px #fff, 0 2px 7px rgba(0, 0, 0, 0.5); } .ph-pin.gen { z-index: 2; } .ph-pin.lug > span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; font-size: 17px; background: #fff; box-shadow: 0 2px 7px rgba(0, 0, 0, 0.45); } .ph-pin.ped { z-index: 3; } .ph-pin.ped > span { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; font: 900 19px system-ui, sans-serif; color: #fff; background: #d23b45; box-shadow: 0 0 0 2.5px #fff, 0 2px 7px rgba(0, 0, 0, 0.5); } .ph-pin.on { z-index: 5; } .ph-pin.on > * { transform: scale(1.28); }
+.ph-me { position: absolute; z-index: 4; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #ff3d8f; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); pointer-events: none; } .ph-me::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 3px solid #ff3d8f; animation: phMe 1.8s ease-out infinite; } @keyframes phMe { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.1); opacity: 0; } }
+.ph-chips { position: absolute; top: 6px; left: 10px; right: 46px; z-index: 6; display: flex; align-items: center; gap: 6px; pointer-events: none; } .ph-chips > * { pointer-events: auto; } .ph-chips h2 { margin-right: auto !important; padding: 5px 14px; border-radius: 99px; font-size: 16px; font-weight: 900; background: rgba(255, 255, 255, 0.95); }
+#menu-phone .ph-chip { min-height: 38px; padding: 5px 15px; border-radius: 99px; font-size: 14px; font-weight: 800; color: #4b4168; background: rgba(255, 255, 255, 0.95); box-shadow: 0 0 0 1.5px var(--pl); } #menu-phone .ph-chip.on { color: #fff; background: var(--p); box-shadow: none; }
+.ph-sel { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px 16px; border-radius: 20px; background: #fff; box-shadow: 0 6px 22px rgba(10, 4, 30, 0.4); } .ph-sel > div { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; } .ph-sel b { font-size: 16px; font-weight: 900; } .ph-sel small { font-size: 13px; color: var(--pd); }
+/* fotos e ajustes */
+.ph-pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .ph-pics button { border-radius: 12px; overflow: hidden; } .ph-pics img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; } .ph-big { grid-template-columns: 1.5fr 1fr; } .ph-acts.col { flex-direction: column; align-items: stretch; }
+.ph-sec { margin-bottom: 16px; } .ph-sec h3 { margin-bottom: 8px !important; font-size: 15px; font-weight: 800; } .ph-opts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; } .ph-line { display: flex; flex-wrap: wrap; gap: 8px; } #menu-phone .ph-cap, #menu-phone .ph-wall { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 6px 3px; border-radius: 14px; font-size: 12.5px; font-weight: 700; line-height: 1.15; } #menu-phone .ph-cap.on, #menu-phone .ph-wall.on { background: #e6dffa; box-shadow: inset 0 0 0 2.5px var(--p); }
+.ph-cap i { width: 62px; height: 38px; border-radius: 11px; background: linear-gradient(150deg, #ff7fb0, #d43d7f 46%, #a3286a); position: relative; overflow: hidden; } .ph-cap i::after { content: ""; position: absolute; inset: 5px; border-radius: 7px; background: #f5f3fb; } .ph-wall img, .ph-wall i { width: 100%; max-width: 92px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 9px; } .ph-wall i { display: grid; place-items: center; background: #e3deef; color: #6c6289; --c: #e3deef; } .ph-wall i svg { width: 26px; height: 26px; }
+#menu-phone .ph-sw { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 16px; text-align: left; background: #fff; box-shadow: 0 0 0 1px var(--pl); } .ph-sw span { flex: 1; display: flex; flex-direction: column; } .ph-sw b { font-size: 15px; } .ph-sw small { font-size: 13px; color: var(--pd); } .ph-sw i { flex: none; position: relative; width: 50px; height: 30px; border-radius: 99px; background: #b9b0d0; transition: background 0.2s; } .ph-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform 0.2s; } .ph-sw.on i { background: #1f8a5b; } .ph-sw.on i::after { transform: translateX(20px); }
+/* câmera */
+#menu-camera { position: fixed; inset: 0; z-index: 30; overflow: hidden; color: #fff; font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; } #menu-camera[hidden] { display: none; } #menu-camera button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; pointer-events: auto; } #menu-camera button:focus-visible { outline: 3px solid #f4a23a; outline-offset: 2px; }
+body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; pointer-events: none !important; } body.cam-on .hud *, body.cam-on #minimap-wrap * { pointer-events: none !important; }
+.cm-fr { position: absolute; border-radius: 16px; box-shadow: 0 0 0 3px #fff, 0 0 0 200vmax rgba(12, 6, 26, 0.72); pointer-events: none; } .cm-fr i { position: absolute; background: rgba(255, 255, 255, 0.35); } .cm-fr i:nth-child(1) { left: 33.33%; top: 0; bottom: 0; width: 1px; } .cm-fr i:nth-child(2) { left: 66.66%; top: 0; bottom: 0; width: 1px; } .cm-fr i:nth-child(3) { top: 33.33%; left: 0; right: 0; height: 1px; } .cm-fr i:nth-child(4) { top: 66.66%; left: 0; right: 0; height: 1px; } .cm-fr::after { content: ""; position: absolute; inset: 0; border-radius: 16px; background: #fff; opacity: 0; } .cm-fr.flash::after { animation: cmF 0.32s ease-out; } @keyframes cmF { from { opacity: 0.95; } to { opacity: 0; } }
+.cm-lab { position: absolute; left: 50%; bottom: calc(22px + var(--safe-b)); transform: translateX(-50%); margin: 0; max-width: 60vw; padding: 5px 15px; border-radius: 99px; font-size: 14px; font-weight: 700; background: rgba(12, 6, 26, 0.75); pointer-events: none; text-align: center; }
+#menu-camera .cm-x { position: absolute; top: calc(10px + var(--safe-t)); right: calc(12px + var(--safe-r)); width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: rgba(12, 6, 26, 0.8); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5); } .cm-x svg { width: 23px; height: 23px; }
+.cm-l { position: absolute; left: calc(12px + var(--safe-l)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px; } #menu-camera .cm-b { width: 80px; min-height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 18px; background: rgba(12, 6, 26, 0.8); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35); } .cm-b b { font-size: 21px; line-height: 1.1; } .cm-b span { font-size: 12px; font-weight: 700; line-height: 1.1; } .cm-b:active { transform: scale(0.95); }
+.cm-r { position: absolute; right: calc(14px + var(--safe-r)); top: 50%; transform: translateY(-36px); display: flex; flex-direction: column-reverse; align-items: center; gap: 18px; } #menu-camera .cm-go { width: 74px; height: 74px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 7px #1a1230, 0 0 0 4px rgba(255, 255, 255, 0.35); } .cm-go:active { transform: scale(0.92); } #menu-camera .cm-th { width: 66px; height: 44px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; background: #3a3550; box-shadow: 0 0 0 2.5px #fff; --c: #3a3550; } .cm-th img { width: 100%; height: 100%; object-fit: cover; display: block; } .cm-th svg { width: 26px; height: 26px; display: block; }
+@media (orientation: portrait) {
+  .ph-dev { width: min(430px, 100%); height: min(800px, 100%); } .ph-main { flex-direction: column-reverse; } .ph-rail { width: auto; flex-direction: row; justify-content: space-around; padding: 4px 4px 6px; border-right: 0; border-top: 1px solid var(--pl); } #menu-phone .ph-rail button { flex: 1; font-size: 11.5px; } .ph-home { grid-template-columns: minmax(0, 1fr); align-content: space-between; padding: 14px 4px 18px; } .ph-now strong { font-size: 68px; } .ph-app i { width: 62px; height: 62px; } .ph-opts { grid-template-columns: repeat(3, 1fr); } .ph-pics { grid-template-columns: 1fr 1fr; } .ph-big { grid-template-columns: 1fr; } .ph-chips h2 { display: none; } .ph-map { height: 100%; min-width: 100%; width: max-content; } .ph-map > img { height: 100%; width: auto; min-width: 100%; } .ph-mapv { overflow: auto; touch-action: pan-x pan-y; }
+  .cm-l { left: 50%; top: auto; bottom: calc(132px + var(--safe-b)); transform: translateX(-50%); flex-direction: row; } .cm-r { right: 0; left: 0; top: auto; bottom: calc(28px + var(--safe-b)); transform: none; flex-direction: row; justify-content: center; gap: 30px; padding-right: 96px; } .cm-lab { bottom: calc(214px + var(--safe-b)); max-width: 84vw; }
+  .ph-split:not(.solo) .ph-left { display: none; } .only-up { display: grid !important; } .ph-cards, .ph-feed, .ph-art, .ph-pro { grid-template-columns: 1fr; } .ph-pro { text-align: left; } #menu-phone .ph-ans button { flex-basis: 100%; }
+}
+@media (orientation: landscape) { .ph-cards { grid-template-columns: 1fr; gap: 9px; } .ph-card { flex-direction: row; min-height: 112px; } .ph-card .ph-photo { flex: none; width: 172px; height: auto; object-fit: cover; aspect-ratio: auto !important; } .ph-ct { display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: center; gap: 3px 14px; padding: 10px 14px; } .ph-ct .ph-btn { grid-column: 2; grid-row: 1 / span 3; margin: 0; } }
+@media (orientation: landscape) and (max-height: 380px) { .ph-dev { border-radius: 28px; padding: 7px; } .ph-scr { border-radius: 22px; } .ph-stat { height: 21px; } .ph-now strong { font-size: 42px; } .ph-wids { margin-top: 8px; gap: 5px; } #menu-phone .ph-wid { min-height: 48px; } .ph-app i { width: 54px; height: 54px; } #menu-phone .ph-app { font-size: 12px; } .ph-home { gap: 14px; padding: 0 0 6px; } #menu-camera .cm-b { min-height: 58px; } .cm-l { gap: 7px; } #menu-phone .ph-ans button { min-height: 38px; padding: 5px 12px; font-size: 14px; } .ph-ans { padding: 6px 10px 8px; } .ph-log { padding: 8px 12px; } }
+@media (prefers-reduced-motion: reduce) { .ph-dev, #ph-ban.in, .ph-log > .ph-b:last-child, .dots i, .ph-me::after, .cm-fr.flash::after { animation: none; } }
+
 /* ---------- tela do celular: aviso de deitar e espaço dos painéis ---------- */
 #tilt { position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: calc(24px + var(--safe-t)) 28px calc(24px + var(--safe-b)); text-align: center; color: #fff; background: radial-gradient(circle at 50% 32%, #4a2f86 0%, #241548 52%, #150c2e 100%); touch-action: none; }
 #tilt[hidden] { display: none; }
@@ -1082,6 +1183,8 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     <div id="menu-box" role="dialog" hidden></div>
     <div id="menu-closet" role="dialog" aria-label="Meu closet" hidden></div>
     <div id="menu-trophies" role="dialog" aria-label="Meus troféus" hidden></div>
+    <div id="menu-phone" role="dialog" aria-label="Celular" hidden></div>
+    <div id="menu-camera" role="dialog" aria-label="Câmera" hidden></div>
     <div id="radial" hidden></div>
     <div id="toast" role="status" aria-live="polite"></div>
   </div>
@@ -25805,7 +25908,9 @@ body.menu-open .pw-ball { opacity: 0; pointer-events: none !important; }
     brpower: { el: 'menu-brpower', mod: function () { return G.BRPowerUI; }, needs: 'hero' },
     adoration: { el: 'menu-adoration', mod: function () { return G.AdorationUI; }, needs: 'hero' },
     closet: { el: 'menu-closet', mod: function () { return G.Closet; }, needs: 'civil' },
-    trophies: { el: 'menu-trophies', mod: function () { return G.Trophies; }, needs: 'any' }
+    trophies: { el: 'menu-trophies', mod: function () { return G.Trophies; }, needs: 'any' },
+    phone: { el: 'menu-phone', mod: function () { return G.Phone; }, needs: 'any' },
+    camera: { el: 'menu-camera', mod: function () { return G.PhoneCam; }, needs: 'any' }
   };
 
   function setMode(identity) {
@@ -26906,6 +27011,9 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     bird: function (E, t) { const p = rnd(-0.8, 0.8), n = 2 + Math.floor(Math.random() * 4), f = rnd(2300, 3500), v = rnd(0.012, 0.03); for (let i = 0; i < n; i++) E.osc('sine', f * rnd(0.92, 1.08), t + i * rnd(0.11, 0.17), 0.09, v, { a: 0.012, r: 0.03, f1: f * rnd(0.75, 1.35), pan: p, rev: 0.5 }); },
     cricket: function (E, t) { const p = rnd(-0.8, 0.8), f = rnd(4100, 4700); for (let k = 0; k < 3; k++) for (let i = 0; i < 3; i++) E.osc('sine', f, t + k * 0.42 + i * 0.045, 0.03, 0.03, { a: 0.006, r: 0.012, pan: p }); },
     ask: function (E, t) { E.bell('E6', t, 0.12, { d: 0.9 }); E.bell('A6', t + 0.13, 0.12, { d: 1.2 }); },
+    msg: function (E, t, o) { const k = (o && o.k) || 0; if (k === 1) { [76, 79, 84].forEach(function (n, i) { INS.acc(E, n, t + i * 0.09, i === 2 ? 0.3 : 0.08, 1.1, E.sfx); }); } else if (k === 2) { E.drop(t, 620, 0.26, {}); E.drop(t + 0.12, 930, 0.22, {}); } else { E.bell('A5', t, 0.11, { d: 0.5 }); E.bell('E6', t + 0.09, 0.1, { d: 0.7 }); } },
+    shutter: function (E, t) { E.noise('highpass', 2600, t, 0.035, 0.3, { perc: true, a: 0.001 }); E.noise('bandpass', 1500, t + 0.07, 0.05, 0.26, { perc: true, a: 0.001 }); E.osc('sine', 1900, t + 0.02, 0.03, 0.06, { perc: true }); },
+    msgOut: function (E, t) { E.osc('sine', 520, t, 0.09, 0.12, { perc: true, f1: 980 }); },
     bump: function (E, t) { E.osc('sine', 260, t, 0.1, 0.2, { perc: true, f1: 150 }); },
     whoosh: function (E, t, o) { E.noise('bandpass', o.f || 500, t, o.d || 0.28, o.v || 0.3, { a: (o.d || 0.28) * 0.45, r: 0.1, f1: (o.f || 500) * 3.4, q: 1.1, rev: 0.15 }); },
     wear: function (E, t) { E.noise('bandpass', 1300, t, 0.2, 0.2, { a: 0.06, r: 0.1, f1: 3200 }); E.noise('bandpass', 1700, t + 0.17, 0.2, 0.17, { a: 0.05, r: 0.1, f1: 900 }); ['D6', 'F#6', 'A6'].forEach(function (n, i) { E.bell(n, t + 0.3 + i * 0.07, 0.07, { d: 0.8 }); }); },
@@ -27046,8 +27154,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   G.Tilt = { on: function () { return !!(el && !el.hidden); }, check: check };
 
   /* ---------- lugar de cada painel ---------- */
-  const FIX = ['.card', '#joystick', '#cfg-btn', '#cp-btn', '#minimap', '#region', '#cp-pill', '.actions > button', '.pw-ball', '.quickbar button'];
-  const MOVE = ['.jw-chip', '.held-chip', '.ilu-dock', '#br-hud', '.hr-panel', '#cb-hud', '.pf-pill', '.jb-bar', '.mg-pill', '.it-pill', '.zb-pill', '.tm-watch', '.pt-pill', '.ad-pill', '.gh-acts', '#stash-btn', '#me-throw'];
+  const FIX = ['.card', '#joystick', '#cfg-btn', '#cp-btn', '#ph-btn', '#minimap', '#region', '#cp-pill', '.actions > button', '.pw-ball', '.quickbar button'];
+  const MOVE = ['.jw-chip', '.held-chip', '.ilu-dock', '#br-hud', '.hr-panel', '#cb-hud', '.pf-pill', '.jb-bar', '.mg-pill', '.it-pill', '.zb-pill', '.tm-watch', '.pt-pill', '.ad-pill', '.gh-acts', '#stash-btn', '#me-throw', '#ph-ban'];
   const GAP = 6; let moved = [];
   function seen(e) { if (e.hidden || !e.getClientRects().length) return false; for (let x = e; x && x !== document.body; x = x.parentElement) { const c = getComputedStyle(x); if (c.visibility === 'hidden' || +c.opacity < 0.05) return false; } return true; }
   function all(list) { let o = []; list.forEach(function (q) { o = o.concat(Array.from(document.querySelectorAll(q))); }); return o.filter(function (e, i) { return o.indexOf(e) === i && seen(e); }); }
@@ -27076,6 +27184,628 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 
   let tm = 0; const again = function () { check(); clearTimeout(tm); tm = setTimeout(function () { check(); run(); }, 260); };
   window.addEventListener('resize', again); window.addEventListener('orientationchange', again); check(); setInterval(run, 280);
+})(window.Game = window.Game || {});
+</script>
+<script>
+/* CELULAR — CONVERSAS E NOTÍCIAS (G.PhoneText). Só texto: para uma conversa nova, acrescente uma linha em TALKS.
+   m(id, abertura, [[o que ela responde, o que a pessoa diz depois, ação], ...], condições)
+     abertura e resposta: um texto ou uma lista (vira vários balões) · ação 'go': marca a pessoa no mapa; depois vêm a fala da chegada e a mensagem de despedida
+     '#pic:tipo/id/como' manda uma foto (os mesmos desenhos da Gazeta) · no grupo, cada fala é [quem, texto]
+     condições: d = de dia · n = à noite · u = só quem NÃO sabe do segredo · k = só quem sabe · h = fala do assunto "quem é a heroína"
+                1 = uma vez só · met / nomet = já falou ou ainda não falou com o Guardião · r:pato = depois desse pedido
+   Nos textos: {nome} · {o} (a/o) · {heroi} (heroína/herói) · {ele} (ela/ele) · {g} (a/o de quem escreve). */
+(function (G) {
+  'use strict';
+  function m(id, open, r, c) { return { id: id, open: [].concat(open), r: r.map(function (q) { return { me: q[0], them: [].concat(q[1]), act: q[2] || null, arr: q[3] || null, bye: q[4] || null }; }), c: (c || '').split(' ').filter(Boolean) }; }
+  const TALKS = {
+    'Caio': [
+      m('oi', ['Oi, {nome}! Testando o seu celular novo. Chegou?', 'Vou te mandar as novidades por aqui.'], [['Chegou! Manda tudo.', 'Pode deixar! E quando você conhece alguém na rua, a pessoa entra nos seus contatos.'], ['Quem é?', 'Muito engraçad{o}. É o Caio, seu melhor amigo. Salva aí!'], ['Agora não dá, depois falo.', 'Tranquilo. O celular fica do lado do mapa.']], '1'),
+      m('croissant', ['Comprei dois croissants e já comi um.', 'O outro é seu, mas não prometo por quanto tempo.'], [['Estou indo agora!', 'Corre! Ele está olhando para mim.', 'go', 'Chegou! Olha ele aqui. Só dei uma mordidinha.', 'Na próxima eu compro quatro.'], ['Pode comer, eu deixo.', 'Você é a melhor pessoa do mundo.'], ['Só um?!', 'Eu disse que comprei dois. Não disse que era forte.']]),
+      m('some', ['Já reparou que {o} {heroi} sempre aparece quando você some?', 'Coincidência, né?'], [['Total coincidência!', 'Foi o que eu pensei. Quase.'], ['Que história é essa?', 'Nada, nada. Esquece. (Não esquece, não.)'], ['Eu só tenho azar.', 'Ou muita sorte!']], 'u h 1'),
+      m('dentista', ['Olá, pessoa completamente comum que não esconde nada.', 'Precisa de cobertura hoje? Posso dizer que você está no dentista.'], [['Você é o melhor!', 'Eu sei. Só que já usei o dentista três vezes este mês. Preciso de outra ideia.'], ['Diz que estou estudando.', 'Ninguém vai acreditar, mas eu tento.'], ['Hoje está tudo calmo.', 'Não fala isso! Sempre que alguém fala isso, acontece alguma coisa.']], 'k'),
+      m('gibi', ['#pic:req/bau/chave', 'Terminei o gibi novo. Quer que eu conte o final?'], [['Conta!', 'O vilão era o cachorro. EU SEI.'], ['Nem pense nisso!', 'Está bem, está bem. Mas presta atenção no cachorro.'], ['Me empresta?', 'Empresto. Com as mãos limpas, por favor.']])],
+    'Marta': [
+      m('bolinho', ['Estou testando um bolinho novo.', '#pic:req/forno/fosforos', 'Laranja com canela ou laranja com chocolate?'], [['Canela!', 'Ótimo. A Dona Cida também votou em canela.'], ['Chocolate!', 'Sabia! Já vou ligar o forno.'], ['Os dois juntos.', 'Isso é coragem. Vou tentar, mas a culpa é sua.']]),
+      m('bolsa', ['{nome}, você viu a minha bolsa?', 'Procurei na casa inteira.'], [['Já olhou no seu ombro?', ['…', 'Ninguém precisa saber disso.']], ['Vou ficar de olho.', 'Achei! Estava no meu ombro. Que vergonha.'], ['Refaz o seu caminho.', 'Casa, padaria, praça… Ah! Está no meu ombro.']]),
+      m('confeitaria', ['Um dia vou abrir a minha própria confeitaria.', 'Que nome você daria?'], [['Doce Paris', 'Anotado com letra bonita!'], ['Marta e Companhia', 'E quem é a Companhia? Você?'], ['Capivara Confeitada', 'É estranho. Eu amei.']]),
+      m('geleia', ['Ainda acordada, fazendo a lista de compras.', 'Você prefere geleia de morango ou de amora?'], [['Morango', 'Clássica. Vai para o topo da lista.'], ['Amora', 'Escolha de gente fina.'], ['Vai dormir, Marta!', 'Já vou, já vou. Só mais uma receita.']], 'n')],
+    'Otávio': [
+      m('planeta', ['Olha para o céu agora.', 'Aquele ponto que não pisca não é estrela. É um planeta!'], [['Que lindo!', 'Um dia eu piso em um desses. Você vai ver.'], ['Não é um avião?', 'Não. Quer dizer… ele se mexeu.'], ['Qual planeta?', 'Vou conferir no caderno. Acho que é Júpiter!']], 'n'),
+      m('venus', ['Sabia que em Vênus um dia dura mais do que um ano?'], [['Como assim?!', 'Vênus gira tão devagar que dá a volta no Sol antes de completar um giro!'], ['Imagina a segunda-feira lá.', 'Nunca tinha pensado por esse lado. Que planeta horrível.'], ['Você é muito inteligente.', 'Eu… obrigado. Fiquei sem graça.']]),
+      m('cronometro', ['Estou medindo a velocidade d{o} {heroi} com um cronômetro.', 'Até agora só consegui um torcicolo.'], [['Cuidado com o pescoço!', 'Vou passar a usar uma câmera.'], ['Qual foi o resultado?', 'Entre “muito rápido” e “cadê?”.'], ['Deixa {o} {heroi} em paz.', 'É pela ciência! Mas está bem, só mais uma vez.']], 'u h'),
+      m('desafio', ['O Renan me desafiou a passar uma hora sem falar de estrelas.', 'Já faz quatro minutos.'], [['Você consegue!', 'Consigo. Igual uma estrela consegue… droga.'], ['Fala comigo, eu não conto.', 'O Sol também é uma estrela! Ufa. Eu precisava disso.'], ['Desiste logo.', 'Desisti. Foi por uma boa causa.']]),
+      m('luneta', ['Montei a luneta na calçada.', '#pic:nota/lua', 'Dá para ver as crateras da Lua!'], [['Quero ver!', 'Vem! Só não encosta, que ela desregula.', 'go', 'Olha por aqui. Está vendo? Aquela é a maior cratera!', 'Anotei no caderno: primeira visita à luneta.'], ['Dá para ver a bandeira?', 'Não, ela é pequena demais. Eu tentei a noite toda.'], ['Hoje não, mas amanhã!', 'A Lua espera. Ela é pontual.']], 'n')],
+    'Júlia': [
+      m('mar', ['O mar está com uma cor que não existe.', 'Vem ver antes que mude!'], [['Já vou!', 'Vem logo! Eu te espero.', 'go', 'Ih, já mudou de cor! Mas olha as fotos que eu tirei!', 'Da próxima vez eu seguro o mar no lugar.'], ['Tira uma foto para mim.', 'Tirei. Ficou tremida, mas é com amor.'], ['Que cor?', 'Azul com vontade de ser verde.']], 'd'),
+      m('gaivota', ['Qual foto eu penduro na sala?', '#pic:nota/gaivota', 'A gaivota roubando o pão ou a gaivota fugindo?'], [['Roubando!', 'É a minha favorita também. Olha a cara dela.'], ['Fugindo!', 'Movimento, emoção, crime. Perfeita.'], ['As duas, em ordem.', 'Uma história em dois quadros. Gênio!']]),
+      m('mergulho', ['Vou aprender a mergulhar de verdade, com cilindro e tudo.', 'Estou com um pouquinho de medo.'], [['Medo faz parte. Vai!', 'Vou! Obrigada, eu precisava ouvir isso.'], ['Começa pelo raso.', 'Boa ideia. O raso também tem peixe.'], ['Leva alguém com você.', 'O Fábio vai junto. Ele está mais nervoso do que eu.']], '1'),
+      m('cotovelo', ['Consegui uma foto d{o} {heroi}!', 'Quer dizer, do cotovelo d{ele}.'], [['Um cotovelo muito elegante.', 'Foi o que eu disse! Vou emoldurar.'], ['Na próxima você consegue.', 'Da próxima vez eu corro antes.'], ['Tem certeza de que é d{ele}?', 'Absoluta. Uns setenta por cento.']], 'u h')],
+    'Seu Antônio': [
+      m('carinha', ['Aqui é o Antônio. Meu neto me ensinou a mandar mensagem.', 'Como coloca carinha?'], [['Assim: 😄', ['😄😄😄😄😄😄😄', 'Agora não sei parar.']], ['Parabéns, Seu Antônio!', 'Obrigado. Demorei onze minutos.'], ['É só procurar no teclado.', 'Achei um polvo. Serve? 🐙']], '1'),
+      m('valsa', ['Hoje tocou no rádio uma valsa do meu tempo.', 'Dancei com a vassoura.'], [['Devia chamar a Dona Cida.', 'E se ela disser sim? Aí eu tenho que engraxar os sapatos.'], ['Como foi a vassoura?', 'Leve nos pés. Mas conversa pouco.'], ['Me ensina a dançar?', 'Um, dois, três. Um, dois, três. Pronto, o resto é coração.']]),
+      m('flores', ['{nome}, preciso de um conselho.', 'Para a Dona Cida: flores ou bombons?'], [['Flores!', 'Rosas amarelas, então. São as que ela mais gosta.'], ['Bombons!', 'Bom que ela sempre divide.'], ['Um convite para dançar.', 'Agora foi o meu coração que dançou.']]),
+      m('manha', ['Já reguei as plantas, já li o jornal e já andei na praça.', 'E você?'], [['Acabei de acordar.', 'A juventude é uma beleza.'], ['Já fiz muita coisa!', 'Assim que eu gosto de ver.'], ['Estou com preguiça.', 'Preguiça é descanso adiantado. Eu aprovo.']], 'd')],
+    'Paula': [
+      m('show', ['EMERGÊNCIA!!!', 'Vermelho ou dourado para o show de sábado?'], [['Vermelho!', 'Vermelho! Vou brilhar!'], ['Dourado!', 'Vão me ver lá da Torre!'], ['Os dois.', 'É por isso que eu te pergunto as coisas.']]),
+      m('refrao', ['Compus uma música nova!', 'O refrão é “lá lá lá” porque ainda não tem letra.'], [['Fala sobre a cidade.', '“Paris, lá lá lá”. Já está melhor!'], ['Deixa só o lá lá lá.', 'Simples. Moderno. Gostei.'], ['Fala sobre capivaras.', 'Rima com tiara! Nasceu um sucesso.']]),
+      m('ensaio', ['Vem me ouvir ensaiar? Preciso de plateia.'], [['Estou indo!', 'Primeira fila reservada para você!', 'go', 'Que bom que você veio! Atenção: lá, lá, láááá!', 'Você é a melhor plateia que eu já tive. E a única de hoje.'], ['Hoje não dá.', 'Vou cantar mais alto, então. Abre a janela!'], ['A Lara não vai?', 'Vai, mas ela fecha os olhos e eu nunca sei se é emoção ou sono.']]),
+      m('roupa', ['Quem será que faz a roupa d{o} {heroi}??', 'Preciso do contato.'], [['Deve ser mágica.', 'Mágica costura MUITO bem.'], ['Combinaria com você.', 'Eu sei!! Com mais brilho.'], ['Nem imagino.', 'Se souber, me conta. É questão de moda e de vida.']], 'u h')],
+    'Renan': [
+      m('corrida', ['corrida até a fonte. quem perder paga o sorvete'], [['Fechado!', 'espera, eu já estou correndo'], ['Você vai trapacear.', 'isso é calúnia. e é verdade'], ['Prefiro o sorvete sem corrida.', 'pensando bem, eu também']]),
+      m('tranca', ['troquei a tranca da bicicleta', 'agora perdi a chave da tranca nova'], [['De novo?!', 'não é de novo. é outra chave'], ['Já olhou na mochila?', ['…', 'tem três chaves aqui']], ['Usa tranca com senha.', 'boa! vai ser 1234, não conta pra ninguém']]),
+      m('parque', ['se você montasse um parque de diversões, qual seria o primeiro brinquedo?'], [['Montanha-russa', 'com loop!! você entende tudo'], ['Roda-gigante', 'romântico. e dá pra ver quem furou a fila'], ['Barraca de doces', 'isso nem é brinquedo. aprovado']]),
+      m('sorvete', ['sorvete hoje. eu pago', 'mentira, cada um paga o seu'], [['Estou indo!', 'corre que derrete', 'go', 'chegou! escolhi o seu: três bolas, sem juízo', 'minha testa congelou. valeu a pena'], ['Qual sabor?', 'todos. é um estilo de vida'], ['Agora não dá.', 'derreteu. que tragédia']], 'd'),
+      m('poste', ['EU VI {o} {heroi} HOJE', 'acenei e bati num poste'], [['Você se machucou?', 'só a dignidade'], ['E {ele} viu?', 'espero muito que não'], ['Kkkkkk', 'o poste está bem, obrigado por perguntar']], 'u h')],
+    'Dona Cida': [
+      m('sopa', ['Meu bem, você já comeu hoje?', 'Fiz sopa.'], [['Já comi, Dona Cida.', 'Come de novo. Você está magrinh{o}.'], ['Estou indo!', 'Vou esquentar de novo.', 'go', 'Que bom que você veio, meu bem! Está quentinha.', 'Você comeu pouco. Amanhã tem mais.'], ['Guarda um pouco para mim?', 'Já guardei. Sempre guardo.']]),
+      m('cachecol', ['O cachecol está quase pronto.', '#pic:nota/trico', 'Que cor você quer na barra?'], [['Amarelo', 'Amarelo, então. Vai combinar com o seu sorriso.'], ['Azul', 'Azul da cor do céu de manhã. Boa escolha.'], ['A que a senhora gostar.', 'Então vai de todas as cores. Sobrou muita lã.']]),
+      m('roseiras', ['As roseiras abriram hoje cedo.', 'Queria que você visse.'], [['Vou passar aí.', 'Vem sem pressa. Elas esperam.', 'go', 'Olha que lindeza! Esta aqui abriu para você.', 'As roseiras gostaram da visita. Eu também.'], ['Manda uma foto?', ['Mandei uma do meu dedo. Espera.', 'Agora foi. Quer dizer, foi o dedo de novo.']], ['Que notícia boa!', 'Notícia boa a gente divide, não é?']], 'd'),
+      m('tarde', ['Já está tarde. Vocês, jovens, não dormem?'], [['Já vou dormir.', 'Dorme com os anjos, meu bem.'], ['Só mais um pouquinho.', 'Um pouquinho de cinco minutos. Estou contando.'], ['E a senhora?', 'Eu estou terminando uma carreira do tricô. É diferente.']], 'n')],
+    'Igor': [
+      m('reino', ['Saudações, {nome}!', 'O reino precisa de um nome. Alguma ideia?'], [['Igorlândia', 'Humilde e direto. Aprovado.'], ['Reino das Nuvens', 'A Lara vai querer morar lá!'], ['Capivárnia', 'Já sei até qual animal vai na bandeira.']]),
+      m('dragao', ['Se um dragão aparecesse na praça, o que você faria?'], [['Daria um nome para ele.', 'O primeiro passo de toda grande amizade.'], ['Sairia correndo!', 'Estratégia clássica. Muitos cavaleiros sobreviveram assim.'], ['Montaria nele.', 'Você é oficialmente a pessoa mais corajosa do reino.']]),
+      m('historia', ['Estou escrevendo uma história e travei.', 'O cavaleiro chega a um castelo sem porta. E agora?'], [['Ele bate na parede.', 'E a parede responde! Isso muda tudo.'], ['Ele entra pela janela.', 'Esperto. E, de armadura, vai ser engraçado.'], ['Ele espera.', 'Dramático. Vinte páginas de espera. Vou fazer.']]),
+      m('realeza', ['Acho que {o} {heroi} é da realeza.', 'Repara no jeito de andar.'], [['Pode ser!', 'Eu sabia. Vou treinar a reverência.'], ['Acho que é gente comum.', 'Gente comum que ajuda todo mundo? Isso é até mais bonito.'], ['Você lê livros demais.', 'Impossível. Não existe isso.']], 'u h')],
+    'Lara': [
+      m('decima', ['Desenhei a cidade vista de cima.', 'Como nunca vi de cima, inventei.'], [['Quero ver!', 'Mostro quando a gente se encontrar. Ficou com mais nuvens do que casas.'], ['Inventar é a melhor parte.', 'Eu também acho.'], ['Ficou parecido?', 'Com a cidade, não. Com o que eu sinto, sim.']]),
+      m('passarinho', ['Tem um passarinho que vem à minha janela todo dia às sete.', 'Hoje ele trouxe um amigo.'], [['Já deu nome?', 'Ele é o Sete. O amigo virou Sete e Meia.'], ['Deixa umas sementinhas.', 'Já deixei. Eles preferem girassol.'], ['Que jeito bom de acordar.', 'Melhor do que despertador. Só não aceita soneca.']]),
+      m('opiniao', ['A Paula pediu a minha opinião sobre a música nova.', 'É boa, mas é “lá lá lá” do começo ao fim.'], [['Fala a verdade com carinho.', 'Vou dizer que o “lá” do meio é o meu preferido.'], ['Diz que é moderna.', 'Perfeito. Ela vai amar essa palavra.'], ['Canta junto.', 'Cantei. Agora não sai da minha cabeça.']]),
+      m('retrato', ['Terminei o seu retrato.', 'Quer ver ou está com medo?'], [['Quero ver!', 'Vem! Estou por perto.', 'go', 'Aqui! Ficou com mais estrelas do que eu planejei.', 'Colei uma cópia na minha janela.'], ['Estou com medo.', 'Justo. Mas ficou bonito.'], ['Eu estou sorrindo?', 'Está. Do jeito que você sorri quando acha que ninguém vê.']], '1'),
+      m('patinho', ['#pic:req/pato/puca', 'Lembra do patinho da poça? Já está crescendo!', 'Agora ele me segue até a padaria.'], [['Ele já tem nome?', 'Girassol. Combina com a cor.'], ['Ele come pão?', 'Pão faz mal para pato. Eu levo aveia.'], ['Que amizade linda!', 'Ele anda atrás de mim, e a mãe anda atrás dele. É um desfile.']], 'r:pato 1')],
+    'Fábio': [
+      m('flexoes', ['Cinquenta flexões antes do café!', 'E você, já se mexeu hoje?'], [['Andei a cidade inteira.', 'É isso! Perna de quem ganha corrida.'], ['Levantei do sofá.', 'Conta como uma. Faltam quarenta e nove.'], ['Amanhã eu começo.', 'Amanhã eu te cobro. Já anotei.']], 'd'),
+      m('neve', ['Será que neva aqui este ano?', 'Eu nunca vi neve. Já estou com o trenó pronto.'], [['Vai nevar, sim!', 'Vou dormir de gorro, por garantia.'], ['De onde saiu esse trenó?', 'É uma prancha com uma corda. Tem futuro.'], ['E se não nevar?', 'Eu desço um monte de areia. Já tenho plano B.']]),
+      m('suco', ['A barraca vai ter suco novo.', '#pic:req/placa/martelo', 'Manga com hortelã ou abacaxi com gengibre?'], [['Manga com hortelã', 'Refrescante! Você entende de praia.'], ['Abacaxi com gengibre', 'Esse acorda até estátua!'], ['Me surpreende.', 'Vou misturar os quatro. Depois me conta se sobreviveu.']]),
+      m('chinelo', ['Perdi a corrida para a Júlia.', 'Ela correu de chinelo.'], [['Acontece com os melhores.', 'Vou dizer que foi estratégia.'], ['Quero ver a revanche!', 'Amanhã cedo, na orla. Traz o cronômetro.'], ['De chinelo?!', 'Não precisa repetir.']])],
+    'Helena': [
+      m('ladeira', ['Descobri a ladeira mais rápida da cidade.', 'Sete segundos até o fim. Recorde meu.'], [['Usa capacete!', 'Sempre. Capacete, luva e torcida.'], ['Quero ver isso!', 'Vem! Só fica do lado de fora da curva.', 'go', 'Viu? Sete segundos! Você piscou, não piscou?', 'Fiz em seis e meio depois que você foi embora!!'], ['E em seis segundos?', 'Agora é pessoal.']]),
+      m('rampa', ['Fizeram uma rampa nova na rua das lojas.', 'Finalmente alguém leu a minha carta!'], [['Você escreveu para eles?', 'Nove vezes. A nona tinha desenho.'], ['Parabéns!', 'Rampa boa serve para todo mundo: carrinho, mala, bicicleta…'], ['Qual é o próximo pedido?', 'A calçada da praça. Já estou desenhando.']], '1'),
+      m('rodas', ['Vou pintar as rodas da cadeira.', 'Raios dourados ou roxos?'], [['Dourados', 'Vou parecer uma carruagem. Perfeito.'], ['Roxos', 'Combina com a minha blusa. Fechado.'], ['Metade de cada', 'Quando eu correr, vai virar uma cor nova!']])],
+    'Bianca': [
+      m('bola', ['Ele falou a primeira palavra!!!', 'Foi “bola”. Eu esperava “mamãe”.'], [['Que fofura!', 'Já mostrei a bola para ele nove vezes.'], ['“Mamãe” vem logo.', 'Vou repetir até amanhã: ma-mãe.'], ['“Bola” é uma ótima palavra.', 'Ele também acha. Não fala outra coisa.']], '1'),
+      m('shhh', ['Ele dormiu. Shhh.', 'Estou escrevendo bem baixinho.'], [['(baixinho) Boa noite!', 'Boa noite. Shhh.'], ['Descansa também!', 'Vou tentar. Quarenta minutos já me salvam.'], ['Precisa de alguma coisa?', 'Só de silêncio. Mas obrigada por perguntar.']], 'n'),
+      m('ninar', ['Você conhece alguma música de ninar?', 'As minhas acabaram na terceira volta.'], [['Pede para a Paula.', 'Pedi. Ele acordou e bateu palmas.'], ['Canta qualquer uma, devagar.', 'Cantei a lista do mercado. Funcionou!'], ['Só balança.', 'Estou balançando até sem ele no colo.']])],
+    'Rafael': [
+      m('jantar', ['O Gustavo disse que o jantar de hoje é surpresa.', 'Devo me preocupar?'], [['Com certeza.', 'Já deixei o telefone da pizzaria por perto.'], ['Confia nele!', 'Confio. Só não confio no tempero.'], ['Finge que não sabe de nada.', 'Estou treinando a cara de surpresa no espelho.']]),
+      m('cafe', ['Hoje faz três anos que eu e o Gustavo nos conhecemos.', 'Ele derrubou café em mim.'], [['Que história linda!', 'A camisa nunca mais foi a mesma. Eu também não.'], ['O que vocês vão fazer?', 'Voltar ao mesmo café. Vou de camisa escura.'], ['Parabéns para os dois!', 'Obrigado! Ele está aqui te mandando um abraço.']], '1'),
+      m('presente', ['Preciso de um presente para o Gustavo.', 'Ele já tem cinco moletons.'], [['O sexto moletom.', 'É o que ele quer, sim.'], ['Um passeio de barco.', 'Ele enjoa. Mas enjoa feliz. Gostei.'], ['Uma carta.', '…Vou precisar de um lenço para escrever.']])],
+    'Gustavo': [
+      m('arroz', ['Queimei o arroz.', 'O Rafael não pode saber. O que eu digo?'], [['Que é arroz defumado.', 'Chique! Vou servir com a mão na cintura.'], ['Pede uma pizza.', 'Já está a caminho. Somos um time.'], ['Conta a verdade.', 'Contei. Ele riu tanto que valeu o arroz.']]),
+      m('espelho', ['O Rafael está fazendo umas caras estranhas no espelho.', 'Será que ele sabe da surpresa?'], [['Não faço ideia!', 'Você respondeu rápido demais.'], ['Deve ser impressão sua.', 'Pode ser. Vou acreditar em você.'], ['Melhor caprichar, então.', 'Vou pôr até guardanapo de pano.']]),
+      m('poste', ['Esbarrei em um poste de novo.', 'Pedi desculpas para ele.'], [['Educação é tudo.', 'Ele não respondeu. Que grosseria.'], ['Olha para a frente, Gustavo!', 'Você e o Rafael ensaiam isso?'], ['Você está bem?', 'Estou! O poste também.']])],
+    'Guardião': [
+      m('ola', ['Aqui é o Guardião. Sim, eu tenho celular.', 'Venha à minha casa quando puder. Precisamos conversar.'], [['Já estou a caminho!', 'Traga paciência. A caixa tem muitas gavetas.', 'go', null, 'Foi bom ver você por aqui.'], ['Quem passou o meu número?', 'Eu guardo segredos antigos. Um número de celular é fácil.'], ['O senhor sabe usar celular?', 'Aprendi ontem. Foi mais difícil do que a caixa.']], 'nomet 1'),
+      m('cuida', ['Uma joia não escolhe quem é mais forte.', 'Escolhe quem cuida.'], [['Que bonito.', 'Pensei nessa frase a manhã inteira.'], ['Posso ver as joias?', 'A caixa está aqui em casa. Venha quando quiser.', 'go', null, 'Escolha sem pressa. As joias esperam há séculos.'], ['E quem não cuida?', 'Esse devolve a joia mais cedo do que imagina.']], 'met'),
+      m('metros', ['Um conselho, {nome}: antes de se transformar, veja se não há ninguém por perto.', 'Seis metros. Eu medi.'], [['Pode deixar!', 'Dentro da sua casa também é um lugar seguro.'], ['E se alguém vir?', 'A Destruição sabe apagar essa lembrança. Use com juízo.'], ['Por que seis?', 'Com sete, eles já precisam de óculos.']], 'met 1'),
+      m('cha', ['Fiz chá para dois.', 'O segundo é para quem aparecer.', '#pic:nota/cha'], [['Vou aparecer!', 'Então já não está sobrando.', 'go', null, 'Obrigado pela companhia. O chá ficou melhor.'], ['Guarda para mim?', 'Chá guardado é só água triste. Faço outro.'], ['De que é o chá?', 'De capim-limão. A capivara aprovou.']], 'met')]
+  };
+
+  TALKS['Vizinhos'] = [
+    m('gaivota', [['Paula', 'ALGUÉM viu a gaivota com um croissant INTEIRO?'], ['Júlia', 'Tenho foto.'], ['Fábio', 'Ela corre mais do que eu.']], [['Deixem a gaivota em paz.', [['Júlia', 'Ela agradece.']]], ['Era o MEU croissant.', [['Caio', '…era o meu, na verdade.']]], ['Quero ver a foto!', [['Júlia', '#pic:nota/gaivota'], ['Júlia', 'Repara: nem um pingo de culpa.']]]]),
+    m('bomdia', [['Seu Antônio', 'Bom dia, grupo! 🌹🌹🌹'], ['Renan', 'bom dia, seu antônio'], ['Seu Antônio', 'Bom dia, Renan! 🌹🌹🌹']], [['Bom dia! 🌹', [['Seu Antônio', 'Mais uma rosa! 🌹🌹🌹🌹']]], ['Que horas são?', [['Renan', 'hora do bom dia do seu antônio']]], ['Bom dia, todo mundo!', [['Dona Cida', 'Bom dia, meu bem. Já tomou café?']]]], 'd'),
+    m('corrida', [['Fábio', 'Corrida na orla no sábado. Quem vem?'], ['Helena', 'Eu. De rodas. Preparem-se.'], ['Gustavo', 'Posso só levar a água?']], [['Eu vou!', [['Helena', 'Mais alguém para eu ultrapassar!']]], ['Vou torcer.', [['Fábio', 'Torcida também corre, hein?']]], ['Levo o lanche.', [['Igor', 'A função mais nobre de todas.']]]]),
+    m('poder', [['Otávio', 'Pesquisa rápida: qual é o poder mais legal d{o} {heroi}?'], ['Igor', 'O dragão. Nem precisa perguntar.'], ['Paula', 'A ROUPA.']], [['O dragão!', [['Igor', 'Eu sabia que você era do reino.']]], ['As cópias pequenininhas.', [['Bianca', 'São fofas demais. O bebê concorda.']]], ['Ajudar todo mundo.', [['Dona Cida', 'É isso, meu bem. É isso.']]]], 'h'),
+    m('bolinho', [['Marta', 'Sobrou bolinho. Quem quer?'], ['Renan', 'eu'], ['Caio', 'eu'], ['Renan', 'eu falei primeiro']], [['Divide entre os dois.', [['Marta', 'Dividi. O Renan ficou com a metade maior e nega.']]], ['Eu também quero!', [['Marta', 'Guardei um para você antes de avisar aqui.']]], ['Sobrou por quê?', [['Rafael', 'O Gustavo queimou a língua no primeiro.']]]]),
+    m('baixinho', [['Bianca', 'Gente, baixinho. O bebê dormiu.'], ['Paula', 'TÁ BOM'], ['Paula', 'tá bom']], [['Boa noite, baixinho.', [['Bianca', 'Boa noite. Shhh.']]], ['(silêncio)', [['Igor', '(silêncio também)']]], ['Paula!', [['Paula', 'desculpa. eu digito cantando']]]], 'n'),
+    m('desenho', [['Lara', 'Desenhei todo mundo do grupo.'], ['Seu Antônio', 'Eu fiquei bonito?'], ['Lara', 'Ficou de chapéu.']], [['E eu?', [['Lara', 'Você está no meio, sorrindo.']]], ['Põe na parede da praça!', [['Helena', 'Eu escolho a parede.']]], ['O chapéu ajudou.', [['Seu Antônio', 'O chapéu sempre ajuda.']]]]),
+    m('camisa', [['Gustavo', 'Alguém sabe tirar mancha de café de camisa?'], ['Rafael', 'Por quê, Gustavo?'], ['Gustavo', 'Por nada.']], [['Água fria e sabão, rápido!', [['Gustavo', 'Funcionou! Quer dizer… que mancha?']]], ['Que camisa?', [['Rafael', 'A minha. Eu sei que é a minha.']]], ['Compra outra igual.', [['Gustavo', 'Já é a terceira igual.']]]])
+  ];
+
+  /* depois que a heroína atende o pedido: a pessoa conta para a Luna (ou agradece, se souber do segredo) */
+  const HELPED = {
+    forno: ['{O} {heroi} acendeu o meu forno! Os bolinhos estão salvos.'], pipa: ['{O} {heroi} tirou a pipa do meu neto lá de cima do poste!'], buraco: ['{O} {heroi} tirou um cachorrinho do buraco. Ele abanou o rabo o caminho todo!'],
+    la: ['{O} {heroi} achou as minhas agulhas no meio da grama, meu bem.'], bike: ['{o} {heroi} soltou a minha bicicleta!! cheguei na hora pela primeira vez na vida'], hidrante: ['{O} {heroi} salvou os meus livros da água! Nenhuma página molhada!'],
+    lixeira: ['{O} {heroi} apagou o fogo da lixeira. Foi digno de um livro!'], pato: ['{O} {heroi} salvou um patinho. A mãe dele ficou tão feliz que eu chorei.'], placa: ['{O} {heroi} consertou a placa da barraca. Ficou mais reta do que antes.'],
+    cabine: ['{O} {heroi} ajudou um morcego a sair da cabine telefônica. Anotei tudo no caderno.'], rampa: ['{O} {heroi} tirou a placa de ferro da rampa. Passei a toda velocidade!'], manta: ['{O} {heroi} fez sombra na mantinha, e o bebê dormiu na hora.'],
+    jantar: ['{O} {heroi} iluminou o nosso jantar. O Gustavo chorou. Eu também, mas não conta.'], bau: ['{O} {heroi} abriu o meu baú de gibis!']
+  };
+  const AFTER = {
+    open: ['{nome}, você não vai acreditar!', 'Preciso te contar uma coisa!', 'Adivinha o que aconteceu hoje!'],
+    r: [['Como {ele} é de perto?', ['Sorriso gentil, passo rápido. E some do nada.', 'Mais simpátic{o} do que eu imaginava.', 'Engraçado… me lembrou alguém que eu conheço.']], ['Eu queria ter visto!', ['Da próxima vez eu te ligo na hora.', 'Você sempre perde essas coisas, {nome}!', 'Foi tudo muito rápido. Pisquei e acabou.']], ['A cidade tem sorte.', ['Tem mesmo. Dá até para dormir em paz.', 'Muita sorte.', 'Tem, sim. E eu nem consegui agradecer direito.']]]
+  };
+  const KNOWS = { open: ['Valeu por hoje, {nome}. Foi muito importante para mim.', 'O seu segredo está guardado comigo. 🤫'], r: [['Obrigad{o} por guardar!', ['Boca fechada e celular com senha.']], ['Que segredo?', ['Isso. Continua assim. Perfeito.']], ['Quando precisar, me chama.', ['Vou chamar. Sem dar bandeira.']]] };
+  const HELLO = ['Oi, {nome}! Agora estou na rua. Depois te conto as novidades.', 'Oi! Que bom que você escreveu. Por aqui tudo tranquilo.', 'Oi, {nome}! Já já eu te respondo com calma.'];
+
+  /* quando ela manda uma foto: quem aparece nela · foto da heroína para quem não sabe · qualquer outra */
+  const PIC = { me: ['Olha a gente! Vou guardar para sempre.', 'Eu saí bem nessa!', 'Fechei o olho? Fechei. Adorei mesmo assim.'], hero: ['Você tirou foto d{o} {heroi}?! De PERTO?', 'ESPERA. É {o} {heroi} mesmo?! Como você conseguiu?'], any: ['Que foto linda!', 'Onde é isso? Quero ir!', 'Você leva jeito para isso.'], know: ['Cuidado com quem vê essa foto, hein? 🤫', 'Ficou incrível. Só não manda para o grupo.'] };
+  const SURPRISE = '{O} {heroi}?! Que honra! Mas… eu estava esperando a {nome}.';
+
+  /* ---------- Gazeta da Praça ---------- */
+  const NEWS_REQ = {
+    forno: ['Bolinhos salvos no último minuto', 'O forno a lenha de Marta apagou bem na hora da fornada. {O} {heroi} apareceu, a lenha voltou a queimar, e a fila deu a volta na esquina.'],
+    pipa: ['Pipa desce do poste sem um arranhão', 'O neto de Seu Antônio já perguntou quando pode empinar de novo. O avô respondeu: “Longe dos postes”.'],
+    buraco: ['Cachorrinho é tirado de buraco na rua', 'Assustado, mas inteiro, ele ganhou colo de Júlia, que pediu socorro, e um apelido novo: Toupeira.'],
+    la: ['Agulhas de tricô são achadas na grama', 'Dona Cida prometeu um cachecol para quem ajudasse. {O} {heroi} ajudou e foi embora antes do chá.'],
+    bike: ['Bicicleta é solta, e dono chega na hora', 'Renan perdeu a chave, mas não perdeu o horário. Os amigos ainda pedem provas.'],
+    hidrante: ['Hidrante estoura, e livros escapam ilesos', 'As caixas de Paula ficaram a um palmo da água. “Nenhuma página molhada!”, comemorou ela.'],
+    lixeira: ['Fogo em lixeira dura poucos minutos', 'Igor deu o alarme, e {o} {heroi} fez o resto. A lixeira passa bem.'],
+    pato: ['Patinho reencontra a mãe', 'Ele caiu em uma poça funda e não alcançava a borda. Lara, que pediu socorro, saiu de lá com os olhos molhados.'],
+    placa: ['Placa da barraca de sucos volta ao lugar', 'O letreiro estava pendurado por um prego só. Para comemorar, Fábio avisou: hoje tem desconto.'],
+    cabine: ['Morcego entra em cabine e não completa a ligação', 'O visitante foi embora por conta própria, com uma ajudinha. Otávio enfim conseguiu telefonar.'],
+    rampa: ['Rampa livre outra vez', 'Uma placa de ferro bloqueava a passagem. Helena deixa o recado: “Rampa não é depósito”.'],
+    manta: ['Sombra sob medida para um bebê', 'O sol apertou, e o cantinho de Bianca ganhou proteção. O pequeno dormiu na mesma hora.'],
+    jantar: ['Jantar no escuro termina bem iluminado', 'As luzes falharam pouco antes de Gustavo chegar. Rafael garante que foi tudo planejado. Não foi.'],
+    bau: ['Coleção de gibis é libertada', 'Caio perdeu a chave do baú e quase perdeu a calma. Agora relê tudo, desde o número um.']
+  };
+  const NEWS_SITU = {
+    gato: ['Gato da praça desce da árvore', 'Depois de muito miado e pouca coragem, ele voltou ao chão com a ajuda d{o} {heroi}. Já está olhando para outra árvore.'],
+    portao: ['Portão trancado enfim se abre', 'Ninguém achava a chave, e {o} {heroi} achou um jeito. O caminho está livre.'],
+    arco: ['Arco escuro ganha luz e revela surpresa', 'Lá dentro havia uma alavanca e um cristal. Ninguém sabe há quanto tempo.'],
+    jardim: ['Canteiro murcho volta a florir', 'Bastou um pouco de cuidado. Seu Antônio passou por lá só para conferir e saiu sorrindo.'],
+    grade: ['Carrinho perdido sai de trás da grade', 'O brinquedo estava preso havia dias. O dono prometeu dirigir com mais cuidado.']
+  };
+  const BIO = {   // quem não tem ficha no resto do jogo
+    'Caio': { p: 'engraçado e leal', i: ['gibis', 'croissant', 'boas histórias'], r: 'seu melhor amigo' }, 'Helena': { p: 'veloz e decidida', i: ['ladeiras', 'corrida', 'pintura'], r: 'moradora do sul da cidade' },
+    'Bianca': { p: 'doce e bem-humorada', i: ['passeios', 'música de ninar', 'sonecas'], r: 'mãe de um bebê que adora bola' }, 'Rafael': { p: 'organizado e romântico', i: ['jantares', 'livros', 'café'], r: 'vive com o Gustavo' },
+    'Gustavo': { p: 'distraído e carinhoso', i: ['cozinhar', 'moletons', 'surpresas'], r: 'vive com o Rafael' }, 'Guardião': { p: 'sábio e paciente', i: ['joias antigas', 'chá', 'silêncio'], r: 'cuida da caixa das joias' }
+  };
+  const REL = { 'Marta': 'amiga de infância da Paula', 'Otávio': 'primo do Renan', 'Júlia': 'parceira de praia do Fábio', 'Seu Antônio': 'amigo de muitos anos da Dona Cida', 'Paula': 'melhor amiga da Lara', 'Renan': 'primo do Otávio', 'Dona Cida': 'quem ensinou as receitas para a Marta', 'Igor': 'colega de escola da Lara', 'Lara': 'melhor amiga da Paula', 'Fábio': 'parceiro de praia da Júlia' };
+  const SEEN = {   // o que as pessoas viram, por poder
+    1: 'um objeto que surgiu do nada', 2: 'uma energia escura no ar', 3: 'imagens que não estavam lá', 4: 'um escudo feito de luz', 5: 'um brilho amarelo muito rápido', 6: 'uma criatura mágica no meio da rua', 7: 'um contorno azul brilhante', 8: 'várias pessoas iguais e pequenininhas', 9: 'um dragão',
+    10: 'uma borboleta lilás brilhante', 11: 'um presente brilhante', 12: 'um buraco aberto no ar', 13: 'objetos que saíram de lugar nenhum', 14: 'um relógio que brilhava', 15: 'um golpe que fez o chão tremer', 16: 'uma bola azul flutuante', 17: 'uma porta de luz no meio da rua', 18: 'um pato de borracha voador', 19: 'um poder que ninguém tinha visto', br: 'um poder que ninguém tinha visto'
+  };
+  const POWER = [['Moradores relatam {x}', 'Foi {lugar}, durante {hora}. “Eu pisquei e quase perdi”, contou {quem}. {O} {heroi} da cidade estava por perto.'], ['“Eu vi {x}”, diz testemunha', '{quem} estava {lugar} quando tudo aconteceu. “Ninguém vai acreditar em mim”, reclamou. A Gazeta acredita.'], ['Cena rara: {x}', 'O caso foi {lugar}, durante {hora}. {quem} viu de perto e ainda está contando a história para quem quiser ouvir.']];
+  const FIXED = [['Tudo de volta ao lugar', 'Rachaduras, bancos e postes quebrados voltaram ao normal em um piscar de luz. {O} {heroi} saiu sem dar entrevista.'], ['Estragos somem em segundos', 'Uma onda de luz passou pela cidade e consertou o que estava quebrado. A prefeitura agradece a economia.']];
+  const REVEAL = ['“{nome} é {o} {heroi}”, garantem moradores', 'O boato corre de boca em boca, e as fotos já estão na TV da Praça Central. {nome} ainda não falou com a Gazeta.'];
+  const FORGOT = ['Gazeta tinha uma manchete, mas esqueceu qual', 'A redação inteira ficou parada, olhando para uma página em branco. “Era importante”, disse alguém. Ninguém lembra por quê.'];
+  const FIRST = [['Gazeta da Praça agora cabe no bolso', 'O jornal da cidade chegou ao celular. O que acontece por aqui aparece nesta página logo depois.', 'jornal'], ['Gato escolhe a árvore da praça para morar', 'Ele sobe sozinho, mas descer é outra história. Quem passar por lá pode ajudar.', 'gato']];
+  const BRIEFS = [['Gaivota furta o terceiro croissant da semana', 'A padaria já conhece a suspeita. Ela não demonstra arrependimento.', 'gaivota'], ['Fonte da praça junta moedas e pedidos', 'O desejo mais comum, segundo quem limpa a fonte, é “mais sobremesa”.', 'fonte'], ['Concurso de tricô tem uma única inscrita', 'Dona Cida é a favorita. Também é a jurada.', 'trico'], ['Capivara é vista tomando sol na orla', 'Ela ficou três horas parada. Os turistas acharam que era uma estátua.', 'capivara'], ['Coral da praça procura vozes', 'Paula avisa que já tem a voz principal. Faltam todas as outras.', 'nota'], ['Observadores do céu se reúnem hoje à noite', 'Otávio leva o caderno. Pede que alguém leve o chá.', 'lua'], ['Feira de flores enche a rua de cores', 'As rosas amarelas acabaram primeiro. Seu Antônio não quis comentar.', 'flor'], ['Corrida da orla tem final inesperado', 'Júlia venceu de chinelo. Fábio pede revanche.', 'corrida']];
+
+  G.PhoneText = { PIC: PIC, SURPRISE: SURPRISE, TALKS: TALKS, HELPED: HELPED, AFTER: AFTER, KNOWS: KNOWS, HELLO: HELLO, NEWS_REQ: NEWS_REQ, NEWS_SITU: NEWS_SITU, BIO: BIO, REL: REL, SEEN: SEEN, POWER: POWER, FIXED: FIXED, REVEAL: REVEAL, FORGOT: FORGOT, FIRST: FIRST, BRIEFS: BRIEFS };
+})(window.Game = window.Game || {});
+</script>
+<script>
+/* CELULAR (G.Phone) — só no Roleplay. Botão 📱 ao lado do mapa (tecla T).
+   Mensagens: os moradores que ela já conheceu escrevem, e ela escolhe uma de 3 respostas. Quem não sabe do segredo fala d"a heroína" sem desconfiar.
+   Pedidos: os pedidos abertos (G.Requests), com "Marcar no mapa". Notícias: a Gazeta da Praça, escrita pelo que acontece no jogo.
+   Contatos: quem ela já conheceu (chegando perto na forma civil).
+   Mapa: a cidade com os amigos, os pedidos e os lugares. Câmera e Fotos: retrato do que está na tela, guardado na galeria (localStorage 'anelMagico.fotos'),
+   que dá para mandar para alguém ou usar de papel de parede. Ajustes: capinha, papel de parede, toque e não perturbe.
+   Salvo em S.progress.phone = { ch: { nome: [[0|1, texto, quando]] }, un: { nome: não lidas }, wait: { nome: respostas possíveis }, q: { nome: [balões a chegar] },
+   used, met, news, nn (notícias não lidas), bi, tv, cfg, grp (está no grupo), vis (visitas por pessoa) }. Os textos ficam em G.PhoneText. */
+(function (G) {
+  'use strict';
+  const S = G.State, T = G.Config.TILE, TAU = Math.PI * 2, X = G.PhoneText, h = G.Dom.h, GD = 'Guardião', GR = 'Vizinhos';
+  const KEEP = 40, KNEWS = 20;
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function one(L) { return L[Math.floor(Math.random() * L.length)]; }
+  function rp() { return !!(G.Mode && G.Mode.is('roleplay') && S.progress && G.NPC); }
+  function on() { return rp() && !(G.Evolution && (G.Evolution.inToca() || G.Evolution.era() !== 'present')); }   // em outra época não há sinal
+  function save() { G.Events.emit('progress:changed', {}); }
+  function sfx(n, o) { if (G.sfx) G.sfx(n, o); }
+
+  /* ---------- dados ---------- */
+  let P0 = null;
+  function P() {
+    let p = S.progress.phone; if (p && p === P0) return p;
+    if (!p || typeof p !== 'object') p = S.progress.phone = {};
+    ['ch', 'un', 'wait', 'q', 'used', 'met', 'cfg', 'vis'].forEach(function (k) { if (!p[k] || typeof p[k] !== 'object' || Array.isArray(p[k])) p[k] = {}; });
+    Object.keys(p.ch).forEach(function (k) { if (!Array.isArray(p.ch[k])) delete p.ch[k]; }); Object.keys(p.q).forEach(function (k) { if (!Array.isArray(p.q[k]) || !p.q[k].length) delete p.q[k]; });
+    Object.keys(p.wait).forEach(function (k) { if (!p.wait[k] || !Array.isArray(p.wait[k].r)) delete p.wait[k]; });
+    p.nn = +p.nn || 0; p.bi = +p.bi || 0;
+    if (!Array.isArray(p.news)) {   // primeira vez: jornal com duas notícias e quem ela já ajudou nos contatos
+      p.news = []; p.nn = 0; P0 = p; const cat = G.Challenges.list.filter(function (c) { return c.def.id === 'gato'; })[0];
+      X.FIRST.slice().reverse().forEach(function (n) { if (n[2] !== 'gato' || (cat && !cat.solved)) article(n[0], n[1], { k: 'nota', e: n[2] }, true); });
+      const dn = (S.progress.requests && S.progress.requests.done) || {}; G.Requests.DEF.forEach(function (d) { if (dn[d.id]) p.met[d.who] = Date.now(); });
+      p.tv = !!S.progress.revealTV;
+    }
+    P0 = p; return p;
+  }
+  function npc(name) { return G.NPC.list().filter(function (n) { return n.name === name; })[0]; }
+  function people() { return Object.keys(X.TALKS).filter(function (k) { return k === GD || !!npc(k); }); }
+  function chats() { return P().grp ? people().concat([GR]) : people(); }
+  function met(name) { return name === GR ? !!P().grp : name === GD || name === 'Caio' || !!P().met[name]; }
+  function knows(name) { if (name === GD) return true; if (name === GR) return false; const n = npc(name); return !!(n && ((G.Secret && G.Secret.knows(n)) || n.gfHero)); }
+  function gend(name) { const n = npc(name); return n && n.look && n.look.gender === 'f' ? 'a' : 'o'; }
+  function he() { return !!(S.civilLook && S.civilLook.gender === 'm'); }
+  function fmt(s, name, ex) {
+    const m = { nome: S.name || 'amiga', o: he() ? 'o' : 'a', O: he() ? 'O' : 'A', heroi: he() ? 'herói' : 'heroína', ele: he() ? 'ele' : 'ela', g: name ? gend(name) : 'a' };
+    return s.replace(/\{(\w+)\}/g, function (q, k) { return ex && ex[k] !== undefined ? ex[k] : m[k] !== undefined ? m[k] : q; });
+  }
+  function place(x, y) { const r = G.World.regionAt(x, y); return r === 'Avenidas' ? 'em uma das avenidas' : r === 'Docas' ? 'nas Docas' : (/^(Praça|Vila|Rua|Orla|Escola|Minha|Casa)/.test(r) ? 'na ' : 'no ') + r; }
+  function hour() { return { day: 'o dia', dusk: 'o entardecer', night: 'a noite', dawn: 'o amanhecer' }[G.DayNight ? G.DayNight.phase() : 'day']; }
+  function ago(t) { const s = Math.max(0, (Date.now() - t) / 1000); return s < 60 ? 'agora' : s < 3600 ? 'há ' + Math.floor(s / 60) + ' min' : s < 86400 ? 'há ' + Math.floor(s / 3600) + ' h' : 'há ' + Math.floor(s / 86400) + (s < 172800 ? ' dia' : ' dias'); }
+  function clock() {   // a hora do jogo; com o ciclo de dia e noite desligado, a hora de verdade
+    if (!G.DayNight || !G.DayNight.enabled()) { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+    const x = G.DayNight.time() % G.DayNight.CYCLE, K = [[0, 7], [180, 17], [240, 19.5], [300, 29], [360, 31]]; let v = 7;
+    for (let i = 1; i < K.length; i++) if (x <= K[i][0]) { v = K[i - 1][1] + (x - K[i - 1][0]) / (K[i][0] - K[i - 1][0]) * (K[i][1] - K[i - 1][1]); break; }
+    const m = Math.floor(v * 60 / 10) * 10 % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  }
+
+  /* ---------- mensagens ---------- */
+  const tm = {}, lastHi = {}; let auto = 16, recent = [], later = [];
+  function push(name, who, text, by) { const p = P(), L = p.ch[name] || (p.ch[name] = []); L.push(by ? [who, text, Date.now(), by] : [who, text, Date.now()]); if (L.length > KEEP) L.splice(0, L.length - KEEP); }
+  function sendAll(name, L) { const p = P(); p.q[name] = (p.q[name] || []).concat(L); if (tm[name] === undefined) tm[name] = 0.5; }
+  function deliver(dt) {   // os balões chegam um a um, como quem está digitando
+    const p = P(); Object.keys(p.q).forEach(function (name) {
+      if (tm[name] === undefined) tm[name] = 0.8; tm[name] -= dt; if (tm[name] > 0) return;
+      const it = p.q[name].shift(), text = it.t || it; push(name, 0, text, it.s); if (p.q[name].length) { const nx = p.q[name][0]; tm[name] = Math.min(2.2, 0.8 + (nx.t || nx).length * 0.018); } else { delete p.q[name]; delete tm[name]; }
+      const look = open && app === 'msg' && cur === name; if (!look) { p.un[name] = (p.un[name] || 0) + 1; if (!open && !p.cfg.dnd) banner(name, (it.s ? it.s + ': ' : '') + peek(text)); }
+      ring(); save(); refresh(true); badge();
+    });
+  }
+  function ring() { const c = P().cfg; if (!c.dnd && c.tone !== 3 && G.sfx) G.sfx('msg', { k: c.tone || 0 }); }
+  function peek(s) { return s.indexOf('#pic:') === 0 || s.indexOf('#foto:') === 0 ? '📷 Foto' : s; }
+  function line(x, name) { return Array.isArray(x) ? { s: x[0], t: fmt(x[1], x[0]) } : fmt(x, name); }
+  function fits(t, name) {
+    const nt = G.DayNight ? G.DayNight.phase() : 'day', k = knows(name), dn = (S.progress.requests && S.progress.requests.done) || {}, gm = !!S.progress.guardianMet;
+    return t.c.every(function (c) { return c === 'd' ? nt === 'day' || nt === 'dawn' : c === 'n' ? nt === 'night' || nt === 'dusk' : c === 'u' ? !k : c === 'k' ? k : c === 'h' ? !S.progress.revealTV : c === 'met' ? gm : c === 'nomet' ? !gm : c.indexOf('r:') === 0 ? !!dn[c.slice(2)] : true; });
+  }
+  function choose(name) {   // próxima conversa dessa pessoa: primeiro as novas; depois as que podem voltar
+    const p = P(), key = function (t) { return name + ':' + t.id; }, L = X.TALKS[name].filter(function (t) { return fits(t, name); }), fresh = L.filter(function (t) { return !p.used[key(t)]; });
+    if (fresh.length) return X.TALKS[name][0].id === fresh[0].id && fresh[0].c.indexOf('1') >= 0 ? fresh[0] : one(fresh);
+    const old = L.filter(function (t) { return t.c.indexOf('1') < 0; }); if (!old.length) return null;
+    old.sort(function (a, b) { return p.used[key(a)] - p.used[key(b)]; }); return old[0];   // a usada há mais tempo
+  }
+  function free(name) { const p = P(); return !p.wait[name] && !p.q[name]; }
+  function talk(name, t) {
+    const p = P(); p.used[name + ':' + t.id] = Date.now(); p.wait[name] = { r: t.r.map(function (q) { return [fmt(q.me, name), q.them.map(function (s) { return line(s, name); }), q.act, q.arr && fmt(q.arr, name), q.bye && fmt(q.bye, name)]; }) };
+    sendAll(name, t.open.map(function (s) { return line(s, name); })); recent.push(name); if (recent.length > 3) recent.shift();
+  }
+  function answer(name, i) {
+    const p = P(), w = p.wait[name]; if (!w || !w.r[i] || p.q[name]) return; const r = w.r[i]; delete p.wait[name]; push(name, 1, r[0]); tm[name] = 1.2; sendAll(name, r[1]); sfx('msgOut');
+    if (r[2] === 'go') setMark(name === GD ? { k: 'gd', name: GD, bye: r[4] } : { k: 'npc', name: name, arr: r[3], bye: r[4] }, true); save(); refresh(true); badge();
+  }
+  function hello(name) {   // ela puxa assunto
+    if (!free(name) || (lastHi[name] || -99) > S.time - 40) return; lastHi[name] = S.time; const t = choose(name);
+    push(name, 1, name === GR ? 'Oi, gente!' : name === GD ? 'Olá, Guardião! Tudo bem?' : 'Oi, ' + name + '! Tudo bem?'); tm[name] = 1.4; sfx('msgOut'); if (t) talk(name, t); else sendAll(name, name === GR ? [{ s: 'Dona Cida', t: 'Oi, meu bem!' }] : [fmt(one(X.HELLO), name)]); save(); refresh(true);
+  }
+  function autoTalk() {
+    const p = P(); auto = rnd(100, 170); if (Object.keys(p.wait).length >= 4) { auto = 40; return; }
+    if (!p.used['Caio:oi'] && npc('Caio') && free('Caio')) { talk('Caio', X.TALKS['Caio'][0]); auto = 50; save(); return; }
+    if (!S.progress.guardianMet && !p.used[GD + ':ola'] && free(GD)) { talk(GD, X.TALKS[GD][0]); save(); return; }
+    if (!p.grp && p.used['Caio:oi'] && people().filter(met).length >= 4) {   // com alguns contatos, o Caio coloca ela no grupo
+      p.grp = true; push(GR, 2, 'Caio colocou você no grupo Vizinhos'); const g = X.TALKS[GR].filter(function (t) { return fits(t, GR); })[0]; if (g) talk(GR, g); save(); return;
+    }
+    const L = chats().filter(function (n) { return met(n) && free(n) && recent.indexOf(n) < 0 && !(npc(n) && npc(n).req); }), fresh = L.filter(function (n) { return X.TALKS[n].some(function (t) { return !p.used[n + ':' + t.id] && fits(t, n); }); });
+    const from = fresh.length ? fresh : L; if (!from.length) { auto = 45; return; } const name = one(from), t = choose(name); if (t) { talk(name, t); save(); } else auto = 20;
+  }
+  /* visita: ela aceitou o convite e chegou */
+  function visit(m) {
+    const n = npc(m.name), p = P(); p.vis[m.name] = (p.vis[m.name] || 0) + 1; save(); if (m.bye) later.push({ t: 15, fn: function () { if (free(m.name)) { sendAll(m.name, [m.bye]); save(); } } }); if (!n || !m.arr) return;
+    const hero = S.identity === 'hero' && !knows(m.name), q = S.player, dx = q.x - n.x, dy = q.y - n.y; n.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'); n.target = null; n.detour = null; n.wait = Math.max(n.wait || 0, 5.5); if (!n.lift) n._hop = 0.28;
+    G.React.say(n, hero ? fmt(X.SURPRISE, m.name) : m.arr, 5.5); sfx('trophy');
+    for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; G.Fx.spawn({ x: n.x + Math.cos(a) * 14, y: n.y - 30 + Math.sin(a) * 16, vx: Math.cos(a) * 34, vy: Math.sin(a) * 30 - 24, life: 0.9, size: 2.6, color: i % 2 ? '#ff8ab4' : '#ffe27a', shape: 'star', spin: 3 }); }
+  }
+  /* mandar uma foto da galeria */
+  function sendPic(name, f) {
+    if (p0q(name)) return; const inIt = f.who.indexOf(name) >= 0, k = knows(name), pool = f.hero ? (k ? X.PIC.know : S.progress.revealTV ? X.PIC.any : X.PIC.hero) : inIt ? X.PIC.me : X.PIC.any;
+    push(name, 1, '#foto:' + f.id); tm[name] = 1.6; const by = name === GR ? one((f.who.length ? f.who : ['Paula', 'Júlia', 'Igor']).filter(function (n) { return X.TALKS[n]; }).concat(['Paula'])) : null, t = fmt(one(by && f.who.indexOf(by) >= 0 && !f.hero ? X.PIC.me : pool), by || name); sendAll(name, [by ? { s: by, t: t } : t]); sfx('msgOut'); save();
+  }
+  function p0q(name) { return !!P().q[name]; }
+  function helped(id) {   // depois do pedido: conta para a Luna o que aconteceu (ou agradece, se souber quem ela é)
+    const d = G.Requests.DEF.filter(function (q) { return q.id === id; })[0]; if (!d || !met(d.who) || !free(d.who) || !X.TALKS[d.who]) return;
+    const k = knows(d.who), W = k ? X.KNOWS : X.AFTER, p = P(); if (!k && S.progress.revealTV) return;
+    p.wait[d.who] = { r: W.r.map(function (q) { return [fmt(q[0], d.who), [fmt(one(q[1]), d.who)], null]; }) };
+    sendAll(d.who, (k ? W.open : [one(W.open)].concat(X.HELPED[id])).map(function (s) { return fmt(s, d.who); })); recent.push(d.who); if (recent.length > 3) recent.shift(); save();
+  }
+
+  /* ---------- notícias ---------- */
+  let sinceNews = 0, powAt = -999; const powSeen = {}, was = {};
+  function article(title, body, art, quiet) { const p = S.progress.phone; p.news.unshift({ t: title, b: body, a: art, at: Date.now() }); if (p.news.length > KNEWS) p.news.length = KNEWS; p.nn = Math.min(KNEWS, p.nn + 1); sinceNews = 0; if (!quiet) { save(); refresh(); badge(); } }
+  function news(pair, art, ex) { P(); article(cap(fmt(pair[0], null, ex)), cap(fmt(pair[1], null, ex)), art); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  G.Events.on('creation:solved', function (e) {
+    if (!on() || !e) return; const id = String(e.challenge);
+    if (id.indexOf('pedido-') === 0) { const q = id.slice(7); later.push({ t: 5, fn: function () { if (X.NEWS_REQ[q]) news(X.NEWS_REQ[q], { k: 'req', id: q, how: e.obj }); } }, { t: rnd(13, 20), fn: function () { helped(q); } }); }
+    else if (X.NEWS_SITU[id]) later.push({ t: 5, fn: function () { news(X.NEWS_SITU[id], { k: 'situ', id: id }); } });
+  });
+  G.Events.on('restoration:end', function (e) { if (on() && e && e.count > 0) later.push({ t: 4, fn: function () { news(one(X.FIXED), { k: 'hero', id: 1 }); } }); });
+  function watchPowers() {   // só vira notícia o que alguém pôde ver
+    const p = S.player; for (let id = 1; id <= 19; id++) {
+      const r = G.Powers.running(id), first = r && !was[id]; was[id] = r; if (!first || S.identity !== 'hero' || (G.Pretension && G.Pretension.hidden()) || (G.Illusion && G.Illusion.invisible())) continue;
+      if (S.time - powAt < 90 || S.time - (powSeen[id] === undefined ? -999 : powSeen[id]) < 480) continue;
+      const w = G.NPC.list().filter(function (n) { return !n.disguiser && !n.rvPhoto && X.TALKS[n.name] && G.React.able(n) && Math.hypot(n.x - p.x, n.y - p.y) < 300 && G.Nav.clear(p, n); })[0]; if (!w) continue;
+      powAt = powSeen[id] = S.time; const ex = { x: X.SEEN[id] || X.SEEN.br, lugar: place(p.x, p.y), hora: hour(), quem: w.name }; later.push({ t: 8, fn: function () { news(one(X.POWER), { k: 'hero', id: id }, ex); } });
+    }
+  }
+
+  /* ---------- marcação no mapa ---------- */
+  let mark = null;
+  function pos(m) {
+    if (m.k === 'gd') { const d = G.Guardian.house.door; return { x: d.x, y: d.y + 14 }; }
+    if (m.k === 'req') return G.Requests.live().indexOf(m.m) >= 0 && m.m.ph !== 'done' ? { x: m.m.x, y: m.m.y + 14 } : null;
+    if (m.k === 'pt') return { x: m.x, y: m.y };
+    const n = npc(m.name); return n && !n.arcHidden && !n.nightIn ? { x: n.x, y: n.y } : null;
+  }
+  function setMark(m, quiet) { if (!pos(m)) { G.Dom.toast(m.name + ' está em casa agora. Tente mais tarde.', 2600); return false; } mark = m; if (!quiet) G.UI.closeMenu(); G.Dom.toast('📍 Siga a seta azul para encontrar ' + (m.k === 'gd' ? 'o Guardião.' : m.k === 'pt' ? 'o lugar: ' + m.name + '.' : m.name + '.'), 2800); return true; }
+  function markUpdate() {
+    if (!mark) return; const q = pos(mark), p = S.player;
+    if (!q) { G.Dom.toast(mark.k === 'req' ? (mark.m.ph === 'done' ? '' : mark.name + ' já conseguiu resolver.') : mark.name + ' foi para casa.', 2600); if (mark.k === 'req' && mark.m.ph === 'done') document.getElementById('toast').classList.remove('show'); mark = null; return; }
+    if (mark.k === 'req' && !mark.m.told) mark.m.t = Math.min(mark.m.t, 200);   // pedido marcado: a pessoa espera por ela
+    if (Math.hypot(q.x - p.x, q.y - p.y) < (mark.k === 'gd' || mark.k === 'pt' ? 52 : 84) || (mark.k === 'gd' && G.Guardian.playerInside())) { const m = mark; if (m.k === 'gd' && m.bye && !G.Guardian.playerInside()) return; mark = null; if (m.arr || m.bye) visit(m); }
+  }
+  function label(c, s, x, y, z) { c.font = '800 ' + z + 'px system-ui'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineWidth = 3; c.lineJoin = 'round'; c.strokeStyle = 'rgba(6,24,48,.85)'; c.strokeText(s, x, y); c.fillStyle = '#fff'; c.fillText(s, x, y); }
+  const bo = G.Guardian.drawOverlay;
+  G.Guardian.drawOverlay = function (c) {
+    bo(c); if (!mark || !on() || S.menu || S.busy) return; const q = pos(mark); if (!q) return;
+    const p = S.player, dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, by = q.y - 104 + Math.sin(S.time * 4) * 3;
+    c.save(); c.fillStyle = '#38a9f0'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.moveTo(q.x, by + 18); c.bezierCurveTo(q.x - 4, by + 9, q.x - 11, by + 6, q.x - 11, by - 2); c.arc(q.x, by - 2, 11, Math.PI, 0); c.bezierCurveTo(q.x + 11, by + 6, q.x + 4, by + 9, q.x, by + 18); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(q.x, by - 2, 4, 0, TAU); c.fill(); c.restore();
+    if (d < 190) return; const ux = dx / d, uy = dy / d, x = p.x + ux * 88, y = p.y - 30 + uy * 80;
+    c.save(); c.translate(x, y); c.rotate(Math.atan2(uy, ux)); c.fillStyle = '#38a9f0'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.moveTo(18, 0); c.lineTo(-8, -11); c.lineTo(-3, 0); c.lineTo(-8, 11); c.closePath(); c.fill(); c.stroke(); c.restore();
+    c.save(); label(c, mark.k === 'gd' ? 'Guardião' : mark.name, p.x + ux * 136, p.y - 28 + uy * 118 - 3, 11.5); label(c, Math.round(d / T) + ' m', p.x + ux * 136, p.y - 28 + uy * 118 + 10, 11); c.restore();
+  };
+  const bm = G.Guardian.minimap;
+  G.Guardian.minimap = function (c, sx, sy) { bm(c, sx, sy); if (!mark || !on()) return; const q = pos(mark); if (!q) return; c.save(); c.beginPath(); c.arc(q.x * sx, q.y * sy, 4, 0, TAU); c.fillStyle = '#38a9f0'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#fff'; c.stroke(); c.beginPath(); c.arc(q.x * sx, q.y * sy, 7 + Math.sin(S.time * 4) * 1.5, 0, TAU); c.strokeStyle = '#38a9f0'; c.stroke(); c.restore(); };
+
+  /* ---------- desenhos ---------- */
+  const faces = {};
+  function face(name, size) {
+    if (name === GR) return h('span', { class: 'ph-av ph-gr', 'aria-hidden': 'true', style: { width: size + 'px', height: size + 'px' } }, ['Paula', 'Seu Antônio', 'Lara'].filter(npc).map(function (n) { return face(n, Math.round(size * 0.56)); }));
+    if (!faces[name]) {
+      const cn = document.createElement('canvas'), z = 2; cn.width = cn.height = 64 * z; const c = cn.getContext('2d'), n = npc(name); c.scale(z, z);
+      const base = name === GD ? '#d9c39a' : n ? G.Util.shade(n.look.top.color, 0.55) : '#cfc8e6'; c.fillStyle = base; c.fillRect(0, 0, 64, 64); c.fillStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.arc(32, 74, 36, 0, TAU); c.fill();
+      if (name === GD) G.Guardian.drawFigure(c, { x: 32, y: 124, facing: 'down', moving: false, phase: 0 }, 2.050); else if (n) G.Character.draw(c, 32, 124, n.look, { facing: 'down', moving: false, phase: 0 }, {}, 2.050);
+      faces[name] = cn.toDataURL('image/png');
+    }
+    return h('img', { class: 'ph-av', src: faces[name], alt: '', width: size, height: size, draggable: 'false', style: { width: size + 'px', height: size + 'px' } });
+  }
+  function hash(s) { let v = 7; for (let i = 0; i < s.length; i++) v = (v * 31 + s.charCodeAt(i)) >>> 0; return v; }
+  function street(c, w, hh, dk) {   // fundo das fotos: céu, telhados de Paris e calçada
+    const g = c.createLinearGradient(0, 0, 0, hh); g.addColorStop(0, dk ? '#2a2558' : '#9fd6f2'); g.addColorStop(1, dk ? '#6a5a9c' : '#fbe9cf'); c.fillStyle = g; c.fillRect(0, 0, w, hh); const y = hh * 0.66;
+    for (let i = 0, x = -10; x < w; i++) { const bw = 34 + (i * 17) % 22, bh = hh * (0.24 + ((i * 7) % 5) * 0.035); c.fillStyle = dk ? '#43397a' : '#efdcc0'; c.fillRect(x, y - bh, bw, bh); c.fillStyle = dk ? '#2f2860' : '#7f93ad'; c.beginPath(); c.moveTo(x - 1, y - bh); c.lineTo(x + 4, y - bh - 11); c.lineTo(x + bw - 4, y - bh - 11); c.lineTo(x + bw + 1, y - bh); c.fill(); c.fillStyle = dk ? '#ffd98a' : '#9fb8cf'; for (let k = 6; k < bw - 7; k += 11) for (let j = 6; j < bh - 7; j += 14) c.fillRect(x + k, y - bh + j, 5, 7); x += bw; }
+    c.fillStyle = dk ? '#5a5288' : '#e3d8c6'; c.fillRect(0, y, w, hh - y); c.fillStyle = 'rgba(0,0,0,.08)'; c.fillRect(0, y, w, 2);
+  }
+  function capy(c, x, y, k) { c.save(); c.translate(x, y); c.scale(k, k); const e = G.Util.ell, b = '#a9713f', d = '#8a5a30'; e(c, 0, 2, 34, 5, 'rgba(0,0,0,.18)'); [-17, -8, 12, 20].forEach(function (q) { G.Util.rr(c, q, -12, 6, 13, 2.5, d); }); e(c, 0, -20, 29, 15, b); e(c, 27, -31, 14, 11, b); G.Util.rr(c, 28, -36, 16, 13, 6, b); e(c, 41, -33, 2.4, 2, '#3b2414'); e(c, 19, -41, 3.6, 4, d); e(c, 29, -36, 1.6, 0.8, '#2a1a10'); e(c, 24, -47, 6, 5.5, '#f4a23a'); e(c, 26, -52, 2.6, 1.4, '#6bbf59'); c.restore(); }
+  function photo(a, w, hh) {
+    const cn = h('canvas', { class: 'ph-photo', 'aria-hidden': 'true' }), z = Math.min(window.devicePixelRatio || 1, 2); cn.width = Math.round(w * z); cn.height = Math.round(hh * z); cn.style.aspectRatio = w + ' / ' + hh; const c = cn.getContext('2d'); c.scale(z, z); c.beginPath(); c.rect(0, 0, w, hh); c.clip(); street(c, w, hh, a.k === 'hero' && hash(String(a.id)) % 3 === 0);
+    try {
+      if (a.k === 'req' || a.k === 'ask') { c.save(); c.translate(w / 2, hh * 0.86); const q = hh / 118; c.scale(q, q); G.Requests._draw(c, a.id, a.k === 'req' ? 1 : 0, a.k === 'req' ? a.how : null, 0.6); c.restore(); }
+      else if (a.k === 'hero') G.Character.draw(c, w / 2, hh * 0.95, G.JewelLooks.build(he() ? 'm' : 'f', a.id) || G.Hero.lookFor(he() ? 'm' : 'f'), { facing: 'down', moving: false, phase: 0 }, {}, hh / 74);
+      else if (a.k === 'situ') { const v = { gato: [0.36, 0.92, 175], portao: [0.5, 0.9, 118], arco: [0.5, 0.95, 250], jardim: [0.5, 0.74, 118], grade: [0.5, 0.62, 92] }[a.id]; c.save(); c.translate(w * v[0], hh * v[1]); c.scale(hh / v[2], hh / v[2]); const s = G.Challenges.get(a.id); s.def.scene(c, { solved: true, how: s.how, at: s.at, sa: 999, hint: 0, def: s.def }, 1); c.restore(); }
+      else if (a.e === 'capivara') capy(c, w * 0.46, hh * 0.88, hh / 74);
+      else { c.fillStyle = '#1a1230'; c.font = Math.round(hh * 0.5) + 'px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText({ jornal: '📰', gato: '🐈', gaivota: '🥐', fonte: '⛲', trico: '🧶', nota: '🎶', lua: '🔭', cha: '🍵', flor: '💐', corrida: '🩴' }[a.e] || '📰', w / 2, hh * 0.56); }
+    } catch (err) { /* a foto fica só com a rua */ }
+    return cn;
+  }
+
+  /* ---------- tela ---------- */
+  const I = {
+    msg: '<svg viewBox="0 0 24 24"><path d="M12 3.500c-5 0-9 3.300-9 7.400 0 2.400 1.400 4.500 3.500 5.900l-.8 3.700 4-2.200c.7.100 1.500.200 2.300.200 5 0 9-3.300 9-7.600s-4-7.400-9-7.400Z" fill="currentColor"/></svg>',
+    ask: '<svg viewBox="0 0 24 24"><path d="M10.300 3h3.400l-.5 11h-2.400Z" fill="currentColor"/><circle cx="12" cy="18.600" r="2.100" fill="currentColor"/></svg>',
+    news: '<svg viewBox="0 0 24 24"><path d="M4 4.500h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2Zm14.500 4H20a1 1 0 0 1 1 1v8.200a1.250 1.250 0 0 1-2.500 0Z" fill="currentColor"/><path d="M6.700 7.300h7.600v3.500H6.700Zm0 5.700h7.600m-7.600 2.800h5" fill="none" stroke="var(--c)" stroke-width="1.300"/></svg>',
+    who: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.200" r="4.200" fill="currentColor"/><path d="M3.800 20c.5-4.300 4-6.700 8.200-6.700s7.700 2.400 8.200 6.700Z" fill="currentColor"/></svg>',
+    back: '<svg viewBox="0 0 24 24"><path d="m14.500 5.500-6.500 6.500 6.500 6.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    pin: '<svg viewBox="0 0 24 24"><path d="M12 2.500a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7Zm0 9.500a2.600 2.600 0 1 1 0-5.200 2.600 2.600 0 0 1 0 5.200Z" fill="currentColor"/></svg>'
+  };
+  Object.assign(I, {
+    home: '<svg viewBox="0 0 24 24"><path d="M12 3 2.800 11h2.700v9h5v-5.500h3V20h5v-9h2.700Z" fill="currentColor"/></svg>',
+    map: '<svg viewBox="0 0 24 24"><path d="M9 3.500 3.500 5.500v15L9 18.500l6 2 5.500-2v-15L15 5.500Zm.900 2.300 4.200 1.400v11L9.900 16.800Z" fill="currentColor"/></svg>',
+    cam: '<svg viewBox="0 0 24 24"><path d="M8.300 5 9.600 3h4.800l1.300 2H19a2.200 2.200 0 0 1 2.200 2.200v10A2.200 2.200 0 0 1 19 19.500H5a2.200 2.200 0 0 1-2.200-2.300v-10A2.200 2.200 0 0 1 5 5Z" fill="currentColor"/><circle cx="12" cy="12" r="4" fill="none" stroke="var(--c, #1a1230)" stroke-width="2"/></svg>',
+    pics: '<svg viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="2.600" fill="currentColor"/><circle cx="8.300" cy="9.300" r="1.900" fill="var(--c)"/><path d="m5.500 17 4.700-5 3 3 2.600-2.600 3.200 4.600Z" fill="var(--c)"/></svg>',
+    set: '<svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 12h2m5 0h9M4 17h7m5 0h4" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><circle cx="15.500" cy="7" r="2.400" fill="currentColor"/><circle cx="8.500" cy="12" r="2.400" fill="currentColor"/><circle cx="13.500" cy="17" r="2.400" fill="currentColor"/></svg>'
+  });
+  const APPS = [['home', 'Início', '#4b3a86'], ['msg', 'Mensagens', '#1f8a5b'], ['ask', 'Pedidos', '#d23b45'], ['news', 'Notícias', '#2a63c4'], ['who', 'Contatos', '#8a45c9']];
+  const MORE = [['map', 'Mapa', '#187f8c'], ['cam', 'Câmera', '#3a3550'], ['pics', 'Fotos', '#c0588a'], ['set', 'Ajustes', '#5f6478']];
+  let el, clk, rail, body, btn, bdg, ban, scr, open = false, app = 'home', cur = null, art = null, pro = null, banT = 0, tick = 0, slow = 0, acc = 0; const askSeen = new WeakSet();
+  function asks() { return on() ? G.Requests.live().filter(function (m) { return m.ph === 'open'; }) : []; }
+  function unread() { const u = P().un; return Object.keys(u).reduce(function (a, k) { return a + (u[k] || 0); }, 0); }
+  function counts() { return { msg: unread(), ask: asks().filter(function (m) { return !askSeen.has(m); }).length, news: P().nn, who: 0, home: 0 }; }
+  function wide() { return window.innerWidth > window.innerHeight; }
+  function badge() { if (!bdg || !rp()) return; const c = counts(), n = c.msg + c.ask, s = n > 9 ? '9+' : n ? String(n) : ''; if (bdg.textContent !== s) { bdg.textContent = s; bdg.hidden = !s; btn.setAttribute('aria-label', 'Celular' + (n ? ', ' + n + (n > 1 ? ' avisos' : ' aviso') : '')); } }
+  function go(a) { if (a === 'cam') { G.UI.closeMenu(); G.UI.openMenu('camera'); return; } app = a; art = null; pro = null; pic = null; send = false; pin = null; if (a === 'msg' && cur) read(cur); render(true); body.scrollTop = 0; }
+  function read(name) { const p = P(); if (p.un[name]) { delete p.un[name]; save(); badge(); } }
+  function thread(name) { app = 'msg'; cur = name; read(name); render(true); }
+  function act(cls, text, fn, ic, k) { return h('button', { type: 'button', class: 'ph-btn' + (cls ? ' ' + cls : ''), onclick: fn, 'data-k': k || text }, [ic ? h('i', { html: I[ic] }) : null, h('span', { text: text })]); }
+  function top(title, back, extra) { return h('div', { class: 'ph-top' }, [back ? h('button', { type: 'button', class: 'ph-back', 'aria-label': 'Voltar', html: I.back, onclick: back, 'data-k': 'back' }) : null, h('h2', { text: title }), extra]); }
+
+  function shot(id) { return pics().filter(function (f) { return f.id === id; })[0]; }
+  function bubble(m, last) {
+    const c = 'ph-b ' + (m[0] ? 'me' : 'them') + (last ? ' last' : ''), t = m[1];
+    if (t.indexOf('#pic:') === 0) { const a = t.slice(5).split('/'); return h('div', { class: c + ' img', role: 'img', 'aria-label': 'Foto' }, [photo(a[0] === 'nota' ? { k: 'nota', e: a[1] } : { k: a[0], id: a[1], how: a[2] }, 220, 128)]); }
+    if (t.indexOf('#foto:') === 0) { const f = shot(t.slice(6)); return f ? h('div', { class: c + ' img' }, [h('img', { src: f.src, alt: 'Foto: ' + f.pl })]) : h('div', { class: c, text: '📷 Foto apagada' }); }
+    return h('div', { class: c + (/^\p{Extended_Pictographic}+$/u.test(t) ? ' emo' : ''), text: t });
+  }
+  function vMsg() {
+    const p = P(), names = chats().filter(function (n) { return p.ch[n] && p.ch[n].length; }).sort(function (a, b) { return p.ch[b][p.ch[b].length - 1][2] - p.ch[a][p.ch[a].length - 1][2]; });
+    if (cur && !chats().some(function (n) { return n === cur; })) cur = null; if (wide() && !cur && names.length) { cur = names[0]; read(cur); }
+    const list = h('div', { class: 'ph-list', 'data-s': 'list' }, names.length ? names.map(function (n) {
+      const L = p.ch[n], l = L[L.length - 1], u = p.un[n] || 0;
+      return h('button', { type: 'button', class: 'ph-row' + (n === cur ? ' on' : '') + (u ? ' new' : ''), onclick: function () { thread(n); }, 'data-k': 'c' + n }, [face(n, 42), h('span', { class: 'ph-rt' }, [h('b', { text: n }), h('small', { text: p.q[n] ? 'digitando…' : (l[0] === 1 ? 'Você: ' : l[3] ? l[3] + ': ' : '') + peek(l[1]) })]), h('span', { class: 'ph-rs' }, [h('time', { text: ago(l[2]) }), u ? h('em', { text: String(u), 'aria-label': u + ' não lidas' }) : p.wait[n] ? h('em', { class: 'dot', title: 'Esperando a sua resposta', 'aria-label': 'Esperando a sua resposta' }) : null])]);
+    }) : [h('p', { class: 'ph-empty', text: 'Nenhuma mensagem ainda. Já já alguém escreve!' })]);
+    if (!cur) return [h('div', { class: 'ph-split solo' }, [h('div', { class: 'ph-col' }, [top('Mensagens'), list])])];
+    const L = p.ch[cur] || [], typing = !!p.q[cur], w = p.wait[cur], n = cur;
+    const log = h('div', { class: 'ph-log', 'data-s': 'log', role: 'log', 'aria-live': 'polite', 'aria-label': 'Conversa com ' + n }, L.map(function (m, i) {
+      if (m[0] === 2) return h('p', { class: 'ph-sys', text: m[1] }); const nx = L[i + 1], pv = L[i - 1], last = !nx || nx[0] !== m[0] || nx[3] !== m[3], first = !pv || pv[0] !== m[0] || pv[3] !== m[3], b = bubble(m, last); if (!m[3]) return b;
+      return h('div', { class: 'ph-g' + (last ? ' last' : '') }, [first ? face(m[3], 28) : h('i'), h('div', {}, [first ? h('small', { text: m[3] }) : null, b])]);
+    }).concat(typing ? [h('div', { class: 'ph-b them last dots', 'aria-label': 'digitando' }, [h('i'), h('i'), h('i')])] : []).concat(!L.length && !typing ? [h('p', { class: 'ph-empty', text: 'Vocês ainda não conversaram por aqui.' })] : []));
+    const rs = typing ? null : w ? h('div', { class: 'ph-ans', role: 'group', 'aria-label': 'Escolha uma resposta' }, w.r.map(function (r, i) { return h('button', { type: 'button', text: r[0], 'data-k': 'r' + i, onclick: function () { answer(n, i); } }); }))
+      : (lastHi[n] || -99) > S.time - 40 || !met(n) ? null : h('div', { class: 'ph-ans hi' }, [h('button', { type: 'button', text: 'Mandar um oi', 'data-k': 'hi', onclick: function () { hello(n); } })]);
+    const right = h('div', { class: 'ph-col ph-chat' }, [h('div', { class: 'ph-top' }, [h('button', { type: 'button', class: 'ph-back only-up', 'aria-label': 'Voltar', html: I.back, onclick: function () { cur = null; render(); }, 'data-k': 'back' }), face(n, 32), h('div', { class: 'ph-who' }, [h('h2', { text: n }), h('small', { text: typing ? 'digitando…' : n === GR ? 'Caio, Paula, Igor e mais 12' : knows(n) && n !== GD ? 'sabe do seu segredo' : 'online' })])]), log, rs]);
+    return [h('div', { class: 'ph-split' }, [h('div', { class: 'ph-col ph-left' }, [top('Mensagens'), list]), right])];
+  }
+  function vAsk() {
+    const L = asks(), tot = G.Requests.total(); L.forEach(function (m) { askSeen.add(m); });
+    const cards = L.map(function (m) {
+      const d = Math.round(Math.hypot(m.x - S.player.x, m.y - S.player.y) / T), mine = mark && mark.k === 'req' && mark.m === m;
+      return h('article', { class: 'ph-card' }, [photo({ k: 'ask', id: m.d.id }, 200, 118), h('div', { class: 'ph-ct' }, [h('h3', { text: m.d.title }), h('p', { class: 'ph-meta', text: m.d.who + ' · ' + G.World.regionAt(m.x, m.y) + ' · ' + d + ' m' }), h('p', { text: '“' + fmt(m.d.ask, m.d.who) + '”' }),
+        mine ? act('ghost', 'Tirar a marca', function () { mark = null; render(); }, null, 'm' + m.d.id) : act('red', 'Marcar no mapa', function () { setMark({ k: 'req', m: m, name: m.d.who }); }, 'pin', 'm' + m.d.id)])]);
+    });
+    return [top('Pedidos', null, h('span', { class: 'ph-tag', text: tot + (tot === 1 ? ' atendido' : ' atendidos') })), L.length ? h('div', { class: 'ph-cards' }, cards) : h('div', { class: 'ph-none' }, [h('b', { text: 'Ninguém está precisando de ajuda agora.' }), h('p', { text: 'Quando alguém pedir, aparece aqui e no mapa. Leve a joia da Criação: ela sente do que a pessoa precisa.' })])];
+  }
+  function vNews() {
+    const p = P(); if (p.nn) { p.nn = 0; save(); badge(); }
+    if (art) return [top('Gazeta da Praça', function () { art = null; render(true); }), h('article', { class: 'ph-art' }, [photo(art.a, 420, 220), h('div', {}, [h('h3', { text: art.t }), h('p', { class: 'ph-meta', text: 'Gazeta da Praça · ' + ago(art.at) }), h('p', { text: art.b })])])];
+    const go1 = function (n) { return function () { art = n; render(true); body.scrollTop = 0; }; };
+    return [h('div', { class: 'ph-mast' }, [h('h2', { text: 'Gazeta da Praça' }), h('span', { text: 'Notícias da cidade, sem demora' })]), h('div', { class: 'ph-feed' }, p.news.map(function (n, i) { return h('button', { type: 'button', class: 'ph-it' + (i ? '' : ' big'), onclick: go1(n), 'data-k': 'n' + n.at + n.t }, [photo(n.a, i ? 104 : 320, i ? 72 : 168), h('span', { class: 'ph-nt' }, [h('b', { text: n.t }), i ? null : h('span', { text: n.b }), h('time', { text: ago(n.at) })])]); }))];
+  }
+  function bio(n) { const q = X.BIO[n]; if (q) return q; const r = ((G.Jubilation && G.Jubilation.PROFILES) || {})[n]; return r ? { p: r.personality, i: r.interests, r: X.REL[n] || '' } : null; }
+  function vWho() {
+    if (pro) {
+      const n = pro, b = bio(n), q = npc(n), k = pos(n === GD ? { k: 'gd' } : { k: 'npc', name: n }), dl = function (t, v) { return v ? h('div', {}, [h('dt', { text: t }), h('dd', { text: v })]) : null; };
+      return [top(n, function () { pro = null; render(true); }), h('div', { class: 'ph-pro' }, [h('div', { class: 'ph-pf' }, [face(n, 104), knows(n) && n !== GD ? h('span', { class: 'ph-tag sec', text: '🤫 Sabe do seu segredo' }) : null]), h('div', {}, [
+        h('dl', {}, [dl('Quem é', b && b.r ? cap(b.r) : ''), dl('Jeito', b ? cap(b.p) : ''), dl('Gosta de', b ? cap(b.i.join(', ')) : ''), dl('Visitas', P().vis[n] ? String(P().vis[n]) : ''), dl('Agora está', n === GD ? 'Na casa dele' : k ? cap(place(q.x, q.y)) : 'Em casa')]),
+        h('div', { class: 'ph-acts' }, [act('', 'Mensagem', function () { thread(n); }, 'msg'), act('ghost', 'Marcar no mapa', function () { setMark(n === GD ? { k: 'gd', name: GD } : { k: 'npc', name: n }); }, 'pin')])])])];
+    }
+    const all = people(), got = all.filter(met);
+    return [top('Contatos', null, h('span', { class: 'ph-tag', text: got.length + ' de ' + all.length })), h('div', { class: 'ph-grid' }, got.map(function (n) { return h('button', { type: 'button', class: 'ph-p', onclick: function () { pro = n; render(true); body.scrollTop = 0; }, 'data-k': 'p' + n }, [face(n, 60), h('b', { text: n })]); }).concat(all.filter(function (n) { return !met(n); }).map(function () { return h('div', { class: 'ph-p off' }, [h('i', { text: '?' }), h('b', { text: 'Ainda não' })]); }))),
+      got.length < all.length ? h('p', { class: 'ph-note', text: 'Para conhecer alguém, chegue perto sem estar ' + (he() ? 'transformado.' : 'transformada.') }) : null].filter(Boolean);
+  }
+  /* ---------- tela inicial ---------- */
+  function appIcon(a, n) { const b = h('button', { type: 'button', class: 'ph-app', onclick: function () { go(a[0]); }, 'data-k': 'i' + a[0], 'aria-label': a[1] + (n ? ', ' + n + (n > 1 ? ' avisos' : ' aviso') : '') }, [h('i', { html: I[a[0]] }), h('span', { text: a[1] }), n ? h('em', { text: n > 9 ? '9+' : String(n) }) : null]); b.style.setProperty('--c', a[2]); return b; }
+  function wid(pic, title, text, fn, k) { return h('button', { type: 'button', class: 'ph-wid', onclick: fn, 'data-k': k }, [pic, h('span', {}, [h('b', { text: title }), h('small', { text: text })])]); }
+  function vHome() {
+    const p = P(), c = counts(), W = [], L = chats().filter(function (n) { return p.ch[n] && p.ch[n].length; }).sort(function (a, b) { return (p.un[b] ? 1e15 : 0) + p.ch[b][p.ch[b].length - 1][2] - (p.un[a] ? 1e15 : 0) - p.ch[a][p.ch[a].length - 1][2]; });
+    if (L[0]) { const m = p.ch[L[0]][p.ch[L[0]].length - 1]; W.push(wid(face(L[0], 40), L[0], (m[0] === 1 ? 'Você: ' : m[3] ? m[3] + ': ' : '') + peek(m[1]), function () { thread(L[0]); }, 'w1')); }
+    const A = asks().sort(function (a, b) { return Math.hypot(a.x - S.player.x, a.y - S.player.y) - Math.hypot(b.x - S.player.x, b.y - S.player.y); })[0];
+    if (A) W.push(wid(face(A.d.who, 40), A.d.title, A.d.who + ' precisa de ajuda a ' + Math.round(Math.hypot(A.x - S.player.x, A.y - S.player.y) / T) + ' m', function () { go('ask'); }, 'w2'));
+    if (p.news[0]) W.push(wid(photo(p.news[0].a, 64, 64), 'Gazeta da Praça', p.news[0].t, function () { go('news'); art = p.news[0]; render(true); }, 'w3'));
+    big = h('strong', { text: clock() }); return [h('div', { class: 'ph-home' }, [h('div', { class: 'ph-now' }, [big, h('span', { text: cap(hour().slice(2)) + ' em Paris' }), h('div', { class: 'ph-wids' }, W)]), h('div', { class: 'ph-apps' }, APPS.slice(1).concat(MORE).map(function (a) { return appIcon(a, c[a[0]]); }))])];
+  }
+
+  /* ---------- mapa da cidade ---------- */
+  let base = null, pin = null; const lay = { p: true, a: true, l: true };
+  function places() {
+    const o = [], d = function (n, e, k) { if (k && k.door) o.push({ n: n, e: e, x: k.door.x, y: k.door.y + 16 }); };
+    d('Minha casa', '🏠', G.MyHome); d('Casa do Caio', '🎮', G.FriendHome); d('Casa da Dona Cida', '🌹', G.HouseCida); d('Casa do Guardião', '💎', G.Guardian.house); d('Padaria', '🥐', G.Bakery); d('Floricultura', '💐', G.ShopFlor); d('Banca de jornal', '📰', G.ShopNews); d('Escola', '🎒', G.School); if (G.PlazaTV) o.push({ n: 'Praça Central', e: '⛲', x: G.PlazaTV.pos.x, y: G.PlazaTV.pos.y + 60 }); return o;
+  }
+  function vMap() {
+    const W = G.World.width, H = G.World.height; if (!base) base = G.World.makeMinimap(912, 848).toDataURL('image/png');
+    const put = function (x, y, cls, kid, name, fn, on1) { return h('button', { type: 'button', class: 'ph-pin ' + cls + (on1 ? ' on' : ''), style: { left: (x / W * 100).toFixed(2) + '%', top: (y / H * 100).toFixed(2) + '%' }, 'aria-label': name, onclick: fn, 'data-k': 'pin' + name }, [kid]); }, K = [];
+    const pk = function (o) { return function () { pin = pin && pin.id === o.id ? null : o; render(); const v = body.querySelector('.ph-mapv'), m = v && v.firstChild; if (pin && m) { const y = m.clientHeight * o.y / H - v.scrollTop; if (y < 70 || y > v.clientHeight - 110) v.scrollTo({ top: m.clientHeight * o.y / H - v.clientHeight * 0.42, behavior: 'smooth' }); } }; }, is = function (id) { return !!pin && pin.id === id; };
+    if (lay.l) places().forEach(function (q) { const o = { id: 'l' + q.n, name: q.n, sub: 'Lugar da cidade', x: q.x, y: q.y, m: q.n === 'Casa do Guardião' ? { k: 'gd', name: GD } : { k: 'pt', name: q.n, x: q.x, y: q.y } }; K.push(put(q.x, q.y, 'lug', h('span', { text: q.e }), q.n, pk(o), is(o.id))); });
+    if (lay.p) people().filter(function (n) { return n !== GD && met(n); }).forEach(function (n) { const q = pos({ k: 'npc', name: n }); if (!q) return; const o = { id: 'p' + n, name: n, sub: cap(place(q.x, q.y)), who: n, x: q.x, y: q.y, m: { k: 'npc', name: n } }; K.push(put(q.x, q.y, 'gen', face(n, 28), n, pk(o), is(o.id))); });
+    if (lay.a) asks().forEach(function (m) { const o = { id: 'a' + m.d.id, name: m.d.title, sub: m.d.who + ' precisa de ajuda', x: m.x, y: m.y, m: { k: 'req', m: m, name: m.d.who } }; K.push(put(m.x, m.y, 'ped', h('span', { text: '!' }), m.d.title, pk(o), is(o.id))); });
+    K.push(h('span', { class: 'ph-me', style: { left: (S.player.x / W * 100) + '%', top: (S.player.y / H * 100) + '%' }, role: 'img', 'aria-label': 'Você está aqui' }));
+    const chip = function (k, t) { return h('button', { type: 'button', class: 'ph-chip' + (lay[k] ? ' on' : ''), 'aria-pressed': lay[k] ? 'true' : 'false', text: t, 'data-k': 'ch' + k, onclick: function () { lay[k] = !lay[k]; pin = null; render(); } }); };
+    return [h('div', { class: 'ph-mapv', 'data-s': 'map' }, [h('div', { class: 'ph-map' }, [h('img', { src: base, alt: 'Mapa da cidade', draggable: 'false' })].concat(K))]), h('div', { class: 'ph-chips' }, [h('h2', { text: 'Mapa' }), chip('p', 'Amigos'), chip('a', 'Pedidos'), chip('l', 'Lugares')]),
+      pin ? h('div', { class: 'ph-sel' }, [h('div', {}, [h('b', { text: pin.name }), h('small', { text: pin.sub })]), pin.who ? act('ghost', 'Mensagem', function () { thread(pin.who); }) : null, act('', 'Marcar', function () { setMark(pin.m); }, 'pin')]) : null].filter(Boolean);
+  }
+
+  /* ---------- fotos ---------- */
+  const PK = 'anelMagico.fotos', PMAX = 20; let shots = null, pic = null, send = false, del = false;
+  function pics() { if (!shots) { try { shots = JSON.parse(localStorage.getItem(PK) || '[]'); } catch (e) { shots = []; } if (!Array.isArray(shots)) shots = []; shots = shots.filter(function (f) { return f && f.id && f.src; }); shots.forEach(function (f) { if (!Array.isArray(f.who)) f.who = []; }); } return shots; }
+  function keepPics() { try { localStorage.setItem(PK, JSON.stringify(shots)); return true; } catch (e) { return false; } }
+  function addPic(f) { pics().unshift(f); if (shots.length > PMAX) shots.length = PMAX; while (!keepPics()) { if (shots.length <= 1) { shots.shift(); return false; } shots.pop(); } return true; }
+  function names(L) { return L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' e ' + L[L.length - 1]; }
+  function vPics() {
+    const L = pics(); if (pic && L.indexOf(pic) < 0) pic = null;
+    if (pic && send) return [top('Mandar para quem?', function () { send = false; render(true); }), h('div', { class: 'ph-grid' }, chats().filter(met).map(function (n) { return h('button', { type: 'button', class: 'ph-p', 'data-k': 's' + n, onclick: function () { if (P().q[n]) { G.Dom.toast(n + ' está digitando. Espere um pouquinho.', 2200); return; } sendPic(n, pic); send = false; pic = null; thread(n); } }, [face(n, 60), h('b', { text: n })]); }))];
+    if (pic) return [top(cap(pic.pl), function () { pic = null; del = false; render(true); }), h('div', { class: 'ph-art ph-big' }, [h('img', { class: 'ph-photo', src: pic.src, alt: pic.pl }), h('div', {}, [pic.who.length ? h('p', { text: 'Com ' + names(pic.who) }) : null, h('p', { class: 'ph-meta', text: ago(pic.at) }), h('div', { class: 'ph-acts col' }, [act('', 'Mandar para alguém', function () { send = true; render(true); }, 'msg'), act('ghost', P().cfg.wall === 'foto:' + pic.id ? 'É o papel de parede' : 'Usar no papel de parede', function () { P().cfg.wall = 'foto:' + pic.id; save(); render(); }, null, 'wall'), act(del ? 'red' : 'ghost', del ? 'Apagar mesmo?' : 'Apagar', function () { if (!del) { del = true; render(); return; } del = false; if (P().cfg.wall === 'foto:' + pic.id) { P().cfg.wall = 0; save(); } shots.splice(shots.indexOf(pic), 1); keepPics(); pic = null; render(true); }, null, 'del')])])])];
+    return [top('Fotos', null, act('', 'Abrir a câmera', function () { go('cam'); }, 'cam')), L.length ? h('div', { class: 'ph-pics' }, L.map(function (f) { return h('button', { type: 'button', 'aria-label': 'Foto: ' + f.pl, 'data-k': f.id, onclick: function () { pic = f; del = false; render(true); body.scrollTop = 0; } }, [h('img', { src: f.src, alt: '' })]); })) : h('div', { class: 'ph-none' }, [h('b', { text: 'Nenhuma foto ainda.' }), h('p', { text: 'Vá até um lugar bonito ou chegue perto de um amigo e abra a câmera. Cabem ' + PMAX + ' fotos; depois, a mais antiga sai.' })])];
+  }
+
+  /* ---------- ajustes ---------- */
+  const CAPS = ['Rosa', 'Violeta', 'Céu', 'Folha', 'Capivara', 'Joaninha'], WALLS = ['Paris de dia', 'Paris à noite', 'Banho de capivara', 'Jardim', 'Joias'], TONES = ['Sininho', 'Sanfona', 'Gota', 'Sem som'], wc = {};
+  function wallArt(i) {
+    if (typeof i === 'string') { const f = shot(i.slice(5)); if (f) return f.src; i = 0; } if (wc[i]) return wc[i];
+    const w = 800, hh = 450, cn = document.createElement('canvas'); cn.width = w; cn.height = hh; const c = cn.getContext('2d'), e = G.Util.ell;
+    if (i < 2) {
+      const dk = i === 1; c.save(); c.scale(2, 2); street(c, 400, 225, dk); c.restore(); if (dk) { for (let k = 0; k < 60; k++) e(c, (k * 137) % w, (k * 71) % 190, 1 + k % 3 * 0.6, 1 + k % 3 * 0.6, 'rgba(255,255,255,.8)'); e(c, 640, 76, 34, 34, '#fff3c4'); e(c, 654, 68, 30, 30, '#352d68'); }
+      c.save(); c.translate(560, 300); c.strokeStyle = c.fillStyle = dk ? '#ffcf6b' : '#8a6a4f'; c.lineWidth = 7; c.beginPath(); c.moveTo(-62, 0); c.quadraticCurveTo(-16, -110, -5, -250); c.moveTo(62, 0); c.quadraticCurveTo(16, -110, 5, -250); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(-40, -58); c.lineTo(40, -58); c.moveTo(-21, -132); c.lineTo(21, -132); c.stroke(); c.beginPath(); c.arc(0, 0, 34, Math.PI, 0); c.stroke(); c.lineWidth = 2; for (let k = 0; k < 9; k++) { const y = -66 - k * 20, r = 34 - k * 3.4; c.beginPath(); c.moveTo(-r, y); c.lineTo(r - 3, y - 20); c.moveTo(r, y); c.lineTo(-r + 3, y - 20); c.stroke(); } c.fillRect(-2, -276, 4, 30); c.restore();
+    } else if (i === 2) {
+      const g = c.createLinearGradient(0, 0, 0, hh); g.addColorStop(0, '#9fdcd2'); g.addColorStop(1, '#3d9c9b'); c.fillStyle = g; c.fillRect(0, 0, w, hh); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 4; for (let k = 0; k < 14; k++) { const x = (k * 197) % w, y = 60 + (k * 83) % 370; c.beginPath(); c.arc(x, y, 26, 0.2, 2.6); c.stroke(); }
+      [[190, 200, 2.1], [600, 330, 2.7], [560, 130, 1.5]].forEach(function (q) { c.save(); c.beginPath(); c.rect(0, 0, w, q[1] - 14 * q[2]); c.clip(); capy(c, q[0], q[1], q[2]); c.restore(); e(c, q[0] + 6 * q[2], q[1] - 14 * q[2], 42 * q[2], 6 * q[2], 'rgba(255,255,255,.45)'); }); for (let k = 0; k < 13; k++) { const x = (k * 263 + 40) % w, y = (k * 149 + 60) % hh; e(c, x, y, 19, 18, '#f4a23a'); e(c, x - 6, y - 6, 5, 4, '#ffd08a'); e(c, x + 9, y - 16, 8, 4, '#4f9f45'); }
+    } else if (i === 3) {
+      const g = c.createLinearGradient(0, 0, 0, hh); g.addColorStop(0, '#bfe8c0'); g.addColorStop(1, '#5aa866'); c.fillStyle = g; c.fillRect(0, 0, w, hh); for (let k = 0; k < 46; k++) { const x = (k * 173) % w, y = 30 + (k * 97) % (hh - 40), r = 9 + k % 4 * 3, q = ['#ff8ab4', '#ffd54a', '#ffffff', '#b28cff', '#ff7a6b'][k % 5]; for (let a = 0; a < 5; a++) e(c, x + Math.cos(a * TAU / 5) * r, y + Math.sin(a * TAU / 5) * r, r * 0.72, r * 0.72, q); e(c, x, y, r * 0.55, r * 0.55, '#f2a93b'); }
+    } else {
+      const g = c.createLinearGradient(0, 0, w, hh); g.addColorStop(0, '#3a2470'); g.addColorStop(1, '#8a3f8f'); c.fillStyle = g; c.fillRect(0, 0, w, hh); for (let k = 1; k <= 19; k++) { const x = 60 + ((k - 1) % 7) * 115 + (Math.floor((k - 1) / 7) % 2) * 50, y = 80 + Math.floor((k - 1) / 7) * 140; e(c, x, y, 42, 42, 'rgba(255,255,255,.1)'); try { c.drawImage(G.Jewels.iconCanvas(k, 72, { on: true }), x - 34, y - 34, 68, 68); } catch (er) { e(c, x, y, 14, 14, '#ffd54a'); } }
+    }
+    return (wc[i] = cn.toDataURL('image/jpeg', 0.86));
+  }
+  function skin() { const c = P().cfg; el.querySelector('.ph-dev').dataset.cap = c.cap || 0; const hm = app === 'home'; scr.classList.toggle('home', hm); scr.style.backgroundImage = hm ? 'linear-gradient(rgba(16,8,40,.30), rgba(16,8,40,.42)), url("' + wallArt(c.wall || 0) + '")' : ''; moon.hidden = !c.dnd; }
+  function vSet() {
+    const c = P().cfg, sec = function (t, kids, cls) { return h('section', { class: 'ph-sec' }, [h('h3', { text: t }), h('div', { class: cls }, kids)]); }, set = function (k, v) { return function () { c[k] = v; save(); if (k === 'tone' && v !== 3 && G.sfx) G.sfx('msg', { k: v }); render(); }; };
+    const mine = typeof c.wall === 'string' && shot(c.wall.slice(5));
+    return [top('Ajustes'), sec('Capinha', CAPS.map(function (n, i) { return h('button', { type: 'button', class: 'ph-cap' + ((c.cap || 0) === i ? ' on' : ''), 'data-cap': i, 'aria-pressed': (c.cap || 0) === i ? 'true' : 'false', onclick: set('cap', i), 'data-k': 'cap' + i }, [h('i'), h('span', { text: n })]); }), 'ph-opts'),
+      sec('Papel de parede', WALLS.map(function (n, i) { return h('button', { type: 'button', class: 'ph-wall' + ((c.wall || 0) === i ? ' on' : ''), 'aria-pressed': (c.wall || 0) === i ? 'true' : 'false', onclick: set('wall', i), 'data-k': 'wl' + i }, [h('img', { src: wallArt(i), alt: '' }), h('span', { text: n })]); }).concat([h('button', { type: 'button', class: 'ph-wall' + (mine ? ' on' : ''), onclick: function () { go('pics'); }, 'data-k': 'wlf' }, [mine ? h('img', { src: mine.src, alt: '' }) : h('i', { html: I.pics }), h('span', { text: 'Minha foto' })])]), 'ph-opts w'),
+      sec('Toque', TONES.map(function (n, i) { return h('button', { type: 'button', class: 'ph-chip' + ((c.tone || 0) === i ? ' on' : ''), text: n, 'aria-pressed': (c.tone || 0) === i ? 'true' : 'false', onclick: set('tone', i), 'data-k': 'tn' + i }); }), 'ph-line'),
+      h('button', { type: 'button', class: 'ph-sw' + (c.dnd ? ' on' : ''), role: 'switch', 'aria-checked': c.dnd ? 'true' : 'false', onclick: set('dnd', !c.dnd), 'data-k': 'dnd' }, [h('span', {}, [h('b', { text: 'Não perturbe' }), h('small', { text: 'As mensagens chegam sem som e sem aviso na tela.' })]), h('i')])];
+  }
+
+  const VIEW = { home: vHome, msg: vMsg, ask: vAsk, news: vNews, who: vWho, map: vMap, pics: vPics, set: vSet };
+  let moon, big = null;
+  function render(end) {
+    if (!open) return; const pos0 = {}; body.querySelectorAll('[data-s]').forEach(function (e) { pos0[e.dataset.s] = [e.scrollTop, e.scrollHeight - e.clientHeight - e.scrollTop < 30, e.scrollLeft]; });
+    const fk = document.activeElement && el.contains(document.activeElement) ? document.activeElement.dataset.k : null, st = body.scrollTop, c = counts();
+    body.className = 'ph-body a-' + app + (app === 'msg' && cur ? ' chat' : ''); big = null; body.replaceChildren.apply(body, (VIEW[app] || vHome)()); body.scrollTop = st; skin();
+    body.querySelectorAll('[data-s]').forEach(function (e) { const q = pos0[e.dataset.s]; e.scrollTop = e.dataset.s === 'log' ? (!q || q[1] || end ? 1e6 : q[0]) : e.dataset.s === 'map' && !q ? e.firstChild.clientHeight * S.player.y / G.World.height - e.clientHeight / 2 : q ? q[0] : 0; if (e.dataset.s === 'map') e.scrollLeft = q ? q[2] : e.firstChild.clientWidth * S.player.x / G.World.width - e.clientWidth / 2; });
+    c.ask = app === 'ask' ? 0 : c.ask; c.news = app === 'news' ? 0 : c.news; c.msg = unread();
+    rail.querySelectorAll('button').forEach(function (b) { const a = b.dataset.a, on1 = a === app, e = b.querySelector('em'); b.classList.toggle('on', on1); if (on1) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); e.textContent = c[a] > 9 ? '9+' : String(c[a] || ''); e.hidden = !c[a]; });
+    if (fk) { const f = Array.from(el.querySelectorAll('[data-k]')).filter(function (e) { return e.dataset.k === fk; })[0]; if (f) f.focus({ preventScroll: true }); }
+    clk.textContent = clock();
+  }
+  function refresh(chat) { if (open && (!chat || app === 'msg' || app === 'home')) render(); else if (open) { const e = rail.querySelector('[data-a=msg] em'), n = unread(); e.textContent = n > 9 ? '9+' : String(n || ''); e.hidden = !n; } }
+
+  function banner(name, text) { ban.replaceChildren(face(name, 34), h('span', {}, [h('b', { text: name }), h('small', { text: text })])); ban.dataset.n = name; ban.hidden = false; ban.classList.remove('in'); void ban.offsetWidth; ban.classList.add('in'); banT = 5.5; if (G.Layout) G.Layout.run(); }
+  function build() {
+    el = document.getElementById('menu-phone'); clk = h('span', { class: 'ph-clock' }); body = h('div', { class: 'ph-body' });
+    rail = h('nav', { class: 'ph-rail', 'aria-label': 'Aplicativos' }, APPS.map(function (a) { return h('button', { type: 'button', 'data-a': a[0], 'data-k': 'a' + a[0], onclick: function () { if (a[0] === 'msg' && app === 'msg' && !wide()) cur = null; go(a[0]); } }, [h('i', { html: I[a[0]] }), h('span', { text: a[1] }), h('em', { hidden: true })]); }));
+    rail.querySelectorAll('button').forEach(function (b, i) { b.style.setProperty('--c', APPS[i][2]); });
+    moon = h('span', { class: 'ph-moon', text: '🌙', hidden: true, 'aria-label': 'Não perturbe ligado' });
+    el.append(h('div', { class: 'ph-dev' }, [scr = h('div', { class: 'ph-scr' }, [h('div', { class: 'ph-stat' }, [clk, moon, h('span', { class: 'ph-sig', 'aria-hidden': 'true', html: '<svg viewBox="0 0 44 14"><path d="M1 13V9h3v4Zm5 0V6h3v7Zm5 0V3h3v10Zm5 0V0h3v13Z" fill="currentColor"/><rect x="25" y="2" width="15" height="10" rx="2.600" fill="none" stroke="currentColor" stroke-width="1.400"/><rect x="27" y="4" width="9" height="6" rx="1" fill="currentColor"/><path d="M42 5.500v3" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg>' })]), h('div', { class: 'ph-main' }, [rail, body])]), h('button', { type: 'button', class: 'ph-x', 'aria-label': 'Guardar o celular', html: G.Dom.icons.close, onclick: function () { G.UI.closeMenu(); } })]));
+    el.addEventListener('pointerdown', function (e) { if (e.target === el) G.UI.closeMenu(); });
+    const wrap = document.getElementById('minimap-wrap'); bdg = h('em', { hidden: true }); btn = h('button', { id: 'ph-btn', type: 'button', hidden: true, 'aria-label': 'Celular', onclick: function () { show(); } }, [h('span', { text: '📱', 'aria-hidden': 'true' }), bdg]); wrap.append(btn);
+    ban = h('button', { id: 'ph-ban', type: 'button', hidden: true, onclick: function () { const n = ban.dataset.n; ban.hidden = true; banT = 0; cur = n; show('msg'); } }); document.getElementById('ui').append(ban);
+    G.Events.on('key:down', function (e) { if (e.repeat || e.code !== 'KeyT' || S.busy) return; if (S.menu === 'phone') G.UI.closeMenu(); else if (!S.menu) show(); });
+    window.addEventListener('resize', function () { if (open) render(); });
+  }
+  function show(a) { if (!on()) { if (rp()) G.Dom.toast('📱 Sem sinal nesta época.', 2200); return; } app = a || 'home'; G.UI.openMenu('phone'); }
+
+  /* ---------- ciclo ---------- */
+  function update(dt) {
+    const v = on(); if (btn.hidden === v) btn.hidden = !v;
+    if (banT > 0) { banT -= dt; if (banT <= 0 || S.menu) { ban.hidden = true; banT = 0; } } if (!v) { if (!ban.hidden) ban.hidden = true; return; }
+    const calm = !S.busy && !(G.Turns && G.Turns.active()); if (calm) deliver(dt);
+    for (let i = later.length - 1; i >= 0; i--) { later[i].t -= dt; if (later[i].t <= 0 && calm) { const f = later[i].fn; later.splice(i, 1); f(); } }
+    auto -= dt; if (auto <= 0) { if (calm && (!S.menu || S.menu === 'phone')) autoTalk(); else auto = 6; }
+    sinceNews += dt; if (sinceNews > 240) { const p = P(); news(X.BRIEFS[p.bi % X.BRIEFS.length], { k: 'nota', e: X.BRIEFS[p.bi % X.BRIEFS.length][2] }); p.bi++; }
+    tick -= dt; if (tick <= 0) {
+      tick = 0.4; markUpdate(); watchPowers(); badge(); if (open) { const c = clock(); if (clk.textContent !== c) { clk.textContent = c; if (big) big.textContent = c; } }
+      const p = P(), tv = !!S.progress.revealTV; if (tv !== !!p.tv) { p.tv = tv; news(tv ? X.REVEAL : X.FORGOT, tv ? { k: 'hero', id: 1 } : { k: 'nota', e: 'jornal' }); }
+      acc -= 0.4; if (S.identity === 'civil' && calm && !S.menu && acc <= 0) {   // conhecer alguém: chegar perto na forma civil
+        const q = S.player, n = G.NPC.list().filter(function (o) { return X.TALKS[o.name] && !o.disguiser && !met(o.name) && G.React.able(o) && Math.hypot(o.x - q.x, o.y - q.y) < 74 && G.Nav.clear(q, o); })[0];
+        if (n) { p.met[n.name] = Date.now(); acc = 2.6; G.Dom.toast('📱 ' + n.name + ' está nos seus contatos.', 2400); save(); }
+      }
+    }
+    slow -= dt; if (slow <= 0) { slow = 2; if (open && app === 'ask') { const L = asks(); if (body.querySelectorAll('.ph-card').length !== L.length) render(); } if (open && app === 'map') { const m = body.querySelector('.ph-map'); if (m) { const f = document.activeElement && m.contains(document.activeElement) ? document.activeElement.dataset.k : null, n = vMap()[0].firstChild; Array.from(m.children).slice(1).forEach(function (e) { e.remove(); }); m.append.apply(m, Array.from(n.children).slice(1)); if (f) { const e = m.querySelector('[data-k="' + f + '"]'); if (e) e.focus({ preventScroll: true }); } } } }
+  }
+  G.Phone = {
+    onOpen: function () { open = true; ban.hidden = true; banT = 0; art = null; pro = null; pin = null; del = false; send = false; if (app !== 'pics') pic = null; if (app === 'msg') { if (cur && !P().un[cur] && !wide()) cur = null; if (cur) read(cur); } render(true); body.scrollTop = 0; badge(); const b = rail.querySelector('.on'); if (b) b.focus({ preventScroll: true }); },
+    onClose: function () { open = false; if (document.activeElement) document.activeElement.blur(); badge(); },
+    show: show, data: P, talk: function (n, id) { const t = X.TALKS[n].filter(function (q) { return q.id === id; })[0]; talk(n, t); }, helped: helped, answer: answer, hello: hello, mark: function () { return mark; }, setMark: setMark, people: people, met: met, news: news, clock: clock, place: place, bio: bio, _photo: photo, chats: chats, pics: pics, addPic: addPic, sendPic: sendPic, people0: X, openPic: function (f) { pic = f; app = 'pics'; G.UI.openMenu('phone'); }, _wall: wallArt, _auto: function () { auto = 0; }
+  };
+  build();
+
+  /* ================= CÂMERA (menu 'camera') =================
+     O jogo continua vivo atrás do visor. Arrastar move a mira; a foto é o pedaço da tela dentro da moldura, sem botões. */
+  const FL = [['Normal', 'none'], ['Sépia', 'sepia(0.85)'], ['Preto e branco', 'grayscale(1) contrast(1.08)'], ['Pôr do sol', 'sepia(0.35) saturate(1.5)']], PZ = ['Parada', 'Acenando', 'Pulando'], DR = ['down', 'right', 'up', 'left'];
+  let cel, fr, cth, clab, cOn = false, zm = 0, fil = 0, pose = 0, off = { x: 0, y: 0 }, drag = null, lastShot = null, box0 = null; const ZM = [1, 1.5, 2.1];
+  const bf = G.Camera.follow; G.Camera.follow = function (t, dt, snap) { if (!cOn) return bf(t, dt, snap); G.Camera.cam.pulse = ZM[zm] - 1; const q = box0 || frameBox(), z = G.Camera.cam.zoom * ZM[zm]; return bf({ x: t.x + off.x, y: t.y + off.y + (window.innerHeight / 2 - q.y - q.h / 2) / z }, dt, snap); };
+  const bc = G.Powers.characterFx; G.Powers.characterFx = function () { const q = bc.apply(this, arguments); return cOn && !q && pose ? (pose === 1 ? { raise: 0.9 + Math.sin(S.time * 9) * 0.1 } : { hover: Math.abs(Math.sin(S.time * 4.2)) * 13 }) : q; };
+  function frameBox() { const W = window.innerWidth, H = window.innerHeight, land = W > H, mw = land ? W - 212 : W - 24, mh = land ? H - 28 : H - 330, w = Math.min(mw, mh * 16 / 9); return { x: Math.round((W - w) / 2), y: Math.round(land ? (H - w * 9 / 16) / 2 : (H - 230 - w * 9 / 16) / 2 + 20), w: Math.round(w), h: Math.round(w * 9 / 16) }; }
+  function layCam() { const q = box0 = frameBox(); Object.assign(fr.style, { left: q.x + 'px', top: q.y + 'px', width: q.w + 'px', height: q.h + 'px' }); }
+  function inShot(q) { const c = G.Camera.cam, z = c.cssW / c.w; return G.NPC.list().filter(function (n) { if (n.arcHidden || n.nightIn || n.disguiser || !X.TALKS[n.name]) return false; const x = (n.x - c.x) * z, y = (n.y - 40 - c.y) * z; return x > q.x + 6 && x < q.x + q.w - 6 && y > q.y && y < q.y + q.h; }).map(function (n) { return n.name; }); }
+  function tint(c, w, hh) {   // o filtro é aplicado na própria foto (o ctx.filter não existe em todo celular)
+    if (!fil) return; const d = c.getImageData(0, 0, w, hh), a = d.data, lim = function (v) { return v < 0 ? 0 : v > 255 ? 255 : v; }, k = fil === 1 ? 0.85 : 0.35;
+    for (let i = 0; i < a.length; i += 4) { let r = a[i], g = a[i + 1], b = a[i + 2]; if (fil === 2) { const l = (0.2126 * r + 0.7152 * g + 0.0722 * b - 128) * 1.08 + 128; r = g = b = l; } else { const r1 = 0.393 * r + 0.769 * g + 0.189 * b, g1 = 0.349 * r + 0.686 * g + 0.168 * b, b1 = 0.272 * r + 0.534 * g + 0.131 * b; r += (r1 - r) * k; g += (g1 - g) * k; b += (b1 - b) * k; if (fil === 3) { const l = 0.213 * r + 0.715 * g + 0.072 * b; r = l + (r - l) * 1.5; g = l + (g - l) * 1.5; b = l + (b - l) * 1.5; } } a[i] = lim(r); a[i + 1] = lim(g); a[i + 2] = lim(b); }
+    c.putImageData(d, 0, 0);
+  }
+  function snap() {
+    if (!cOn || fr.classList.contains('flash')) return; const g = document.getElementById('game'), q = frameBox(), k = g.width / window.innerWidth, cn = document.createElement('canvas'); cn.width = 480; cn.height = 270; const c = cn.getContext('2d', { willReadFrequently: true }); c.imageSmoothingQuality = 'high';
+    c.drawImage(g, q.x * k, q.y * k, q.w * k, q.h * k, 0, 0, 480, 270); tint(c, 480, 270); const p = S.player, who = inShot(q), v = document.elementFromPoint ? { x: (p.x - G.Camera.cam.x) * G.Camera.cam.cssW / G.Camera.cam.w, y: (p.y - 40 - G.Camera.cam.y) * G.Camera.cam.cssW / G.Camera.cam.w } : null;
+    const inn = v && v.x > q.x && v.x < q.x + q.w && v.y > q.y && v.y < q.y + q.h, f = { id: 'f' + Date.now(), src: cn.toDataURL('image/jpeg', 0.8), at: Date.now(), pl: place(p.x + off.x, p.y + off.y), who: who, hero: inn && S.identity === 'hero' };
+    if (!addPic(f)) { G.Dom.toast('Não há espaço para guardar mais fotos neste aparelho.', 2800); return; } lastShot = f; sfx('shutter'); fr.classList.add('flash'); setTimeout(function () { fr.classList.remove('flash'); }, 320); thumb(); clab.textContent = who.length ? 'Com ' + names(who) : cap(f.pl);
+  }
+  function thumb() { const f = pics()[0]; cth.replaceChildren(f ? h('img', { src: f.src, alt: '' }) : h('i', { html: I.pics })); }
+  function buildCam() {
+    cel = document.getElementById('menu-camera'); clab = h('p', { class: 'cm-lab', 'aria-live': 'polite' }); fr = h('div', { class: 'cm-fr', 'aria-hidden': 'true' }, [h('i'), h('i'), h('i'), h('i')]); cth = h('button', { type: 'button', class: 'cm-th', 'aria-label': 'Ver as fotos', onclick: function () { const f = lastShot; G.UI.closeMenu(); if (f && pics().indexOf(f) >= 0) G.Phone.openPic(f); else show('pics'); } });
+    const ctl = function (get, fn) { const b = h('button', { type: 'button', class: 'cm-b' }), up = function () { const q = get(); b.replaceChildren(h('b', { text: q[0] }), h('span', { text: q[1] })); }; b.addEventListener('click', function () { fn(); up(); }); b._up = up; return b; };
+    const B = [ctl(function () { return [String(ZM[zm]).replace('.', ',') + '×', 'Zoom']; }, function () { zm = (zm + 1) % ZM.length; }), ctl(function () { return ['↻', 'Virar']; }, function () { const p = S.player; p.facing = DR[(DR.indexOf(p.facing) + 1) % 4]; }), ctl(function () { return [['🧍', '👋', '🤸'][pose], PZ[pose]]; }, function () { pose = (pose + 1) % 3; }), ctl(function () { return ['🎨', FL[fil][0]]; }, function () { fil = (fil + 1) % FL.length; document.getElementById('game').style.filter = FL[fil][1] === 'none' ? '' : FL[fil][1]; })];
+    cel._up = function () { B.forEach(function (b) { b._up(); }); };
+    cel.append(fr, clab, h('button', { type: 'button', class: 'cm-x', 'aria-label': 'Fechar a câmera', html: G.Dom.icons.close, onclick: function () { G.UI.closeMenu(); } }), h('div', { class: 'cm-l' }, B), h('div', { class: 'cm-r' }, [cth, h('button', { type: 'button', class: 'cm-go', 'aria-label': 'Tirar foto', onclick: snap })]));
+    cel.addEventListener('pointerdown', function (e) { if (e.target !== cel) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: off.x, oy: off.y }; try { cel.setPointerCapture(e.pointerId); } catch (er) { /* ponteiro já solto */ } });
+    cel.addEventListener('pointermove', function (e) { if (!drag || drag.id !== e.pointerId) return; const z = G.Camera.cam.cssW / G.Camera.cam.w, lim = function (v, m) { return Math.max(-m, Math.min(m, v)); }; off.x = lim(drag.ox - (e.clientX - drag.x) / z, 260); off.y = lim(drag.oy - (e.clientY - drag.y) / z, 200); });
+    ['pointerup', 'pointercancel'].forEach(function (k) { cel.addEventListener(k, function () { drag = null; }); }); window.addEventListener('resize', function () { if (cOn) layCam(); });
+    G.Events.on('key:down', function (e) { if (cOn && !e.repeat && (e.code === 'Space' || e.code === 'Enter') && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#menu-camera button'))) snap(); });
+  }
+  G.PhoneCam = {
+    onOpen: function () { cOn = true; zm = 0; fil = 0; pose = 0; off = { x: 0, y: 0 }; lastShot = null; S.player.vx = S.player.vy = 0; S.player.moving = false; document.body.classList.add('cam-on'); layCam(); cel._up(); thumb(); clab.textContent = 'Arraste para mudar a mira'; },
+    onClose: function () { cOn = false; drag = null; G.Camera.cam.pulse = 0; document.getElementById('game').style.filter = ''; document.body.classList.remove('cam-on'); if (document.activeElement) document.activeElement.blur(); }, snap: snap, box: frameBox, inShot: inShot
+  };
+  buildCam();
+  const bu = G.Guardian.update; G.Guardian.update = function (dt) { bu(dt); if (S.progress) update(dt); };
 })(window.Game = window.Game || {});
 </script>
 </body>
