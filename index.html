@@ -310,7 +310,7 @@ body.menu-open .quickbar { opacity: 0; pointer-events: none !important; }
 @keyframes qbNope { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @keyframes qbRun { 0%, 100% { box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4), 0 0 8px var(--c); } 50% { box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4), 0 0 22px var(--c); } }
 @keyframes qbSpin { to { transform: rotate(360deg); } }
-.btn-fire { border-color: #ff6a3d; background: radial-gradient(circle at 35% 28%, #ff9a5a, #b3260f 75%); animation: ringPulse 1.2s ease-in-out infinite; }
+.btn-fire { border-color: #e9e6f2; background: radial-gradient(circle at 35% 28%, #4a4654, #09070e 62%); animation: firePulse 1.2s ease-in-out infinite; } @keyframes firePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(9, 7, 14, 0.75), 0 6px 18px rgba(0, 0, 0, 0.45); } 50% { box-shadow: 0 0 0 9px rgba(9, 7, 14, 0.28), 0 6px 18px rgba(0, 0, 0, 0.45); } }
 .btn-fire[hidden] { display: none; }
 .btn-fire .ico { font-size: 22px; line-height: 24px; }
 @media (max-width: 420px), (max-height: 440px) { .quickbar { bottom: calc(var(--pad) + var(--safe-b) + 94px); } .qb { width: 52px; height: 56px; } .qb-ico svg { width: 24px; height: 24px; } .qb-lbl { font-size: 9px; } }
@@ -3077,7 +3077,8 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     const glow = fx.glow || 0;
     if (glow > 0.02) {
       const g = ctx.createRadialGradient(0, 14, 0.5, 0, 14, 6 + glow * 20);
-      g.addColorStop(0, 'rgba(255,230,250,' + (0.35 + glow * 0.6) + ')'); g.addColorStop(0.4, 'rgba(255,80,170,' + (0.25 + glow * 0.4) + ')'); g.addColorStop(1, 'rgba(255,80,170,0)');
+      if (fx.ink) { g.addColorStop(0, 'rgba(5,4,9,.8)'); g.addColorStop(1, 'rgba(5,4,9,0)'); }   // Destruir: energia preta
+      else { g.addColorStop(0, 'rgba(255,230,250,' + (0.35 + glow * 0.6) + ')'); g.addColorStop(0.4, 'rgba(255,80,170,' + (0.25 + glow * 0.4) + ')'); g.addColorStop(1, 'rgba(255,80,170,0)'); }
       ctx.fillStyle = g; ctx.fillRect(-30, -16, 60, 60);
     }
   }
@@ -3718,7 +3719,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
       const p = list[i], k = p.age / p.life;
       const a = k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85;
       const r = p.size * (p.grow ? 1 + k * p.grow : 1 - k * 0.4);
-      ctx.globalAlpha = Math.max(0, Math.min(1, a));
+      ctx.globalAlpha = Math.max(0, Math.min(1, a)); ctx.globalCompositeOperation = p.ink ? 'source-over' : 'lighter';   // ink: partícula escura
       ctx.fillStyle = p.color;
       if (p.shape === 'dot') { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.fill(); }
       else {
@@ -5252,7 +5253,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
   }
 
   /* ---------- efeitos ---------- */
-  function burst(o, level) {
+  function burst(o, level, ink) {
     const R = Math.random, b = base(o), c = cx(o), H = height(o), pal = rubblePalette(o), n = level >= 2 ? 36 : 14;
     for (let i = 0; i < n; i++) {
       const x = o.bx + R() * o.bw, y = b - R() * H * 0.8, a = Math.atan2(y - (b - H * 0.4), x - c);
@@ -5260,11 +5261,11 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
         size: 3 + R() * 7, color: pal[Math.floor(R() * pal.length)], rot: R() * 6, vr: (R() - 0.5) * 14 });
     }
     for (let i = 0; i < (level >= 2 ? 18 : 8); i++) {
-      addPart({ shape: 'smoke', x: o.bx + R() * o.bw, y: b - R() * 12, vx: (R() - 0.5) * 70, vy: -12 - R() * 36, life: 1.2 + R() * 0.9, size: 8 + R() * 10, grow: 2.4, alpha: 0.55, color: 'rgb(205,196,182)' });
+      addPart({ shape: 'smoke', x: o.bx + R() * o.bw, y: b - R() * 12, vx: (R() - 0.5) * 70, vy: -12 - R() * 36, life: 1.2 + R() * 0.9, size: 8 + R() * 10, grow: 2.4, alpha: 0.55, color: ink && i % 3 ? 'rgb(30,27,37)' : 'rgb(205,196,182)' });
     }
     for (let i = 0; i < (level >= 2 ? 22 : 9); i++) {
       const a = R() * TAU, v = 40 + R() * 150;
-      G.Fx.spawn({ x: c, y: b - H * 0.4, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: 0.5 + R() * 0.5, size: 2 + R() * 3, color: R() < 0.5 ? '#ffb347' : '#ff6a3d', shape: 'star', gravity: 120, drag: 1.4, spin: 6 });
+      G.Fx.spawn({ x: c, y: b - H * 0.4, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: 0.5 + R() * 0.5, size: 2 + R() * 3, color: ink ? (R() < 0.6 ? '#07060b' : '#34303d') : R() < 0.5 ? '#ffb347' : '#ff6a3d', ink: !!ink, shape: 'star', gravity: 120, drag: 1.4, spin: 6 });
     }
     G.Camera.cam.shake = Math.max(G.Camera.cam.shake || 0, level >= 2 ? 4 : 2);
   }
@@ -5283,7 +5284,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     setColliders(o, state < 2);
     if (state > 0) damaged.add(o); else damaged.delete(o);
   }
-  function hit(o) {
+  function hit(o, ink) {
     if (!isDestructible(o)) return false;
     const d = ensure(o);
     if (d.state >= 2) return false;
@@ -5291,7 +5292,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     d.state = sturdy(o) ? d.state + 1 : 2; d.tp = TP[d.state]; d.delay = 0; d.pending = false;
     if (d.state >= 2) setColliders(o, false);
     damaged.add(o); if (anim.indexOf(o) < 0) anim.push(o);
-    burst(o, d.state);
+    burst(o, d.state, ink);
     persist();
     G.Events.emit('damage:changed', { id: o.did, state: d.state });
     return d.state;
@@ -5454,8 +5455,8 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
   }
 
   function impact() {
-    const o = bolt.o, was = D.state(o), st = D.hit(o);
-    G.Fx.spawn({ x: bolt.tx, y: bolt.ty, life: 0.3, size: 18, color: '#fff3d0', shape: 'star', grow: 2, spin: 2 });
+    const o = bolt.o, was = D.state(o), st = D.hit(o, true);
+    G.Fx.spawn({ x: bolt.tx, y: bolt.ty, life: 0.3, size: 18, color: '#07060b', ink: true, shape: 'star', grow: 2, spin: 2 });
     if (st === 1) G.Dom.toast('Danificado! Mais um golpe e vai desmoronar.');
     else if (st === 2) {
       G.Dom.toast(D.hintShown() ? 'Destruído: ' + D.label(o) + '.' : 'Destruído! Descarte o objeto da Criação (Poder 01) para restaurar tudo.', 3200);
@@ -5500,7 +5501,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
       bolt.k += dt / bolt.dur;
       const k = clamp(bolt.k);
       bolt.x = bolt.sx + (bolt.tx - bolt.sx) * k; bolt.y = bolt.sy + (bolt.ty - bolt.sy) * k;
-      G.Fx.spawn({ x: bolt.x + (Math.random() - 0.5) * 6, y: bolt.y + (Math.random() - 0.5) * 6, vx: (Math.random() - 0.5) * 30, vy: (Math.random() - 0.5) * 30, life: 0.35, size: 3 + Math.random() * 3, color: Math.random() < 0.5 ? '#ff6a3d' : '#ffb347', shape: 'star', spin: 5 });
+      G.Fx.spawn({ x: bolt.x + (Math.random() - 0.5) * 6, y: bolt.y + (Math.random() - 0.5) * 6, vx: (Math.random() - 0.5) * 30, vy: (Math.random() - 0.5) * 30, life: 0.35, size: 3 + Math.random() * 3, color: Math.random() < 0.6 ? '#07060b' : '#34303d', ink: true, shape: 'star', spin: 5 });
       if (G.Protection && G.Protection.intercept(bolt.x, bolt.y, bolt.sx, bolt.sy)) { G.Dom.toast('🛡️ Um escudo bloqueou o golpe!'); bolt = null; return; }   // escudos do Poder 04 barram o raio
       if (bolt.k >= 1) impact();
     }
@@ -5508,7 +5509,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     t += dt;
     if (mode === 'charge') {
       const h = hand();
-      if (Math.random() < dt * 30) { const a = Math.random() * TAU, r = 26; G.Fx.spawn({ x: h.x + Math.cos(a) * r, y: h.y + Math.sin(a) * r, vx: -Math.cos(a) * r * 2.2, vy: -Math.sin(a) * r * 2.2, life: 0.45, size: 2.2, color: '#ffb347', shape: 'star', spin: 4 }); }
+      if (Math.random() < dt * 30) { const a = Math.random() * TAU, r = 26; G.Fx.spawn({ x: h.x + Math.cos(a) * r, y: h.y + Math.sin(a) * r, vx: -Math.cos(a) * r * 2.2, vy: -Math.sin(a) * r * 2.2, life: 0.45, size: 2.6, color: '#07060b', ink: true, shape: 'star', spin: 4 }); }
       if (t >= CHARGE) enterAim();
     } else {
       scan -= dt;
@@ -5518,21 +5519,20 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     }
   }
 
-  function energy(ctx, x, y, r, tt) {
-    const f = 1 + Math.sin(tt * 18) * 0.08;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.6 * f);
-    g.addColorStop(0, 'rgba(255,240,200,.95)'); g.addColorStop(0.25, 'rgba(255,150,70,.85)'); g.addColorStop(0.6, 'rgba(220,40,70,.35)'); g.addColorStop(1, 'rgba(220,40,70,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.6 * f, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#fff6df'; ctx.beginPath(); ctx.arc(x, y, r * 0.55, 0, TAU); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,200,120,.85)'; ctx.lineWidth = 1.6;
-    for (let i = 0; i < 3; i++) { const a = tt * 6 + i * 2.09; ctx.beginPath(); ctx.arc(x + Math.cos(a) * r * 1.2, y + Math.sin(a) * r * 1.2, 1.8, 0, TAU); ctx.stroke(); }
+  function energy(ctx, x, y, r, tt) {   // energia preta: névoa escura, bolhas e um fio claro na borda para não sumir no asfalto
+    const f = 1 + Math.sin(tt * 18) * 0.08, g = ctx.createRadialGradient(x, y, r * 0.3, x, y, r * 2.5 * f);
+    g.addColorStop(0, 'rgba(5,4,9,.96)'); g.addColorStop(0.4, 'rgba(8,6,13,.72)'); g.addColorStop(1, 'rgba(8,6,13,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.5 * f, 0, TAU); ctx.fill();
+    for (let i = 0; i < 6; i++) { const a = tt * 5 + i * 1.05, q = r * (0.95 + 0.3 * Math.sin(tt * 9 + i * 2)), b = r * (0.2 + 0.12 * Math.sin(tt * 12 + i)); ctx.fillStyle = '#050409'; ctx.beginPath(); ctx.arc(x + Math.cos(a) * q, y + Math.sin(a) * q, b, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = '#050409'; ctx.beginPath(); ctx.arc(x, y, r * 0.8, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(236,234,244,.72)'; ctx.lineWidth = 1.1; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.ellipse(x - r * 0.3, y - r * 0.33, r * 0.17, r * 0.1, -0.6, 0, TAU); ctx.fill();
   }
 
   function drawBack(ctx, x, y) {
     if (mode !== 'charge') return;
     const a = ease(t / 0.4);
     ctx.save(); ctx.translate(x, y + 2); ctx.scale(1, 0.38);
-    ctx.strokeStyle = 'rgba(255,110,60,' + a + ')'; ctx.lineWidth = 2.6; ctx.rotate(S.time * 1.8);
+    ctx.fillStyle = 'rgba(8,6,13,' + 0.32 * a + ')'; ctx.beginPath(); ctx.arc(0, 0, 28, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(5,4,9,' + a + ')'; ctx.lineWidth = 3; ctx.rotate(S.time * 1.8);
     ctx.beginPath(); ctx.arc(0, 0, 28, 0, TAU); ctx.stroke(); ctx.setLineDash([5, 7]); ctx.rotate(-S.time * 3); ctx.beginPath(); ctx.arc(0, 0, 20, 0, TAU); ctx.stroke();
     ctx.restore();
   }
@@ -5541,10 +5541,10 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     const c = D.center(o), pad = 4, x0 = o.bx - pad, y0 = o.by - pad + 4, x1 = o.bx + o.bw + pad, y1 = o.by + o.bh - 2;
     const w = Math.min(x1 - x0, 130), h = Math.min(y1 - y0, 130), cx = c.x, cy = Math.max(y0 + h / 2, Math.min(y1 - h / 2, c.y)), L = 11, pu = 1 + Math.sin(S.time * 7) * 0.05;
     const l = cx - w / 2 * pu, r = cx + w / 2 * pu, tp = cy - h / 2 * pu, bt = cy + h / 2 * pu;
-    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.shadowColor = col; ctx.shadowBlur = 8;
-    [[l, tp, 1, 1], [r, tp, -1, 1], [l, bt, 1, -1], [r, bt, -1, -1]].forEach(function (q) { ctx.beginPath(); ctx.moveTo(q[0] + q[2] * L, q[1]); ctx.lineTo(q[0], q[1]); ctx.lineTo(q[0], q[1] + q[3] * L); ctx.stroke(); });
+    ctx.save(); ctx.lineCap = 'round';
+    [['rgba(240,238,248,.85)', 5.4], [col, 3]].forEach(function (w0) { ctx.strokeStyle = w0[0]; ctx.lineWidth = w0[1]; [[l, tp, 1, 1], [r, tp, -1, 1], [l, bt, 1, -1], [r, bt, -1, -1]].forEach(function (q) { ctx.beginPath(); ctx.moveTo(q[0] + q[2] * L, q[1]); ctx.lineTo(q[0], q[1]); ctx.lineTo(q[0], q[1] + q[3] * L); ctx.stroke(); }); });
     ctx.restore();
-    ctx.save(); ctx.globalAlpha = 0.14 + Math.sin(S.time * 7) * 0.05; ctx.fillStyle = col; ctx.fillRect(l, tp, r - l, bt - tp); ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.2 + Math.sin(S.time * 7) * 0.05; ctx.fillStyle = col; ctx.fillRect(l, tp, r - l, bt - tp); ctx.restore();
   }
 
   function drawFront(ctx, x, y) {
@@ -5556,17 +5556,16 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
       energy(ctx, h.x, h.y, 8 + (thrust > 0 ? 4 : 0), S.time);
       if (tg) {
         const c = D.center(tg);
-        ctx.save(); ctx.setLineDash([4, 6]); ctx.lineDashOffset = -S.time * 30; ctx.strokeStyle = 'rgba(255,140,80,.7)'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(h.x, h.y); ctx.lineTo(c.x, c.y); ctx.stroke(); ctx.restore();
-        reticle(ctx, tg, '#ff6a3d');
+        ctx.save(); ctx.setLineDash([4, 6]); ctx.lineDashOffset = -S.time * 30; ctx.beginPath(); ctx.moveTo(h.x, h.y); ctx.lineTo(c.x, c.y); ctx.strokeStyle = 'rgba(240,238,248,.55)'; ctx.lineWidth = 3.6; ctx.stroke(); ctx.strokeStyle = '#050409'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+        reticle(ctx, tg, '#050409');
       }
     }
     if (bolt) energy(ctx, bolt.x, bolt.y, 9, S.time);
   }
 
   function characterFx() {
-    if (mode === 'charge') return { raise: ease(t / 0.35) * (1 - ease((t - 0.8) / 0.2)), glow: 0.35 * ease(t / 0.6), hover: 0 };
-    if (thrust > 0) return { raise: 0.9 * clamp(thrust / 0.35), glow: 0.2, hover: 0 };
+    if (mode === 'charge') return { raise: ease(t / 0.35) * (1 - ease((t - 0.8) / 0.2)), glow: 0.35 * ease(t / 0.6), ink: true, hover: 0 };
+    if (thrust > 0) return { raise: 0.9 * clamp(thrust / 0.35), glow: 0.2, ink: true, hover: 0 };
     return null;
   }
 
@@ -11005,7 +11004,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     ]);
     bar.append(res, main);
     fireBtn = h('button', { class: 'btn-round btn-fire', type: 'button', hidden: true, 'aria-label': 'Disparar a energia de destruição', onclick: function () { G.Destruction.fire(); } },
-      [h('span', { class: 'ico', text: '🔥' }), h('span', { class: 'lbl', text: 'Disparar' })]);
+      [h('span', { class: 'ico', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.800 2.300 6.100 6-2.700-2.700 5.900 5.400 3-6.300 1.100.300 6.400-5-4.300-5 4.300.300-6.400L1 14.100l5.400-3L3.700 5.200l6 2.700Z" fill="#fff" stroke="#fff" stroke-width="1.300" stroke-linejoin="round"/></svg>' }), h('span', { class: 'lbl', text: 'Disparar' })]);
     hudEl.append(bar);
     const actions = hudEl.querySelector('.actions');
     actions.insertBefore(fireBtn, actions.firstChild);
@@ -20253,6 +20252,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
   function radius() { return st.R * (1 - Math.pow(1 - clamp(st.t / SPREAD), 2)); }
   function finish() {
     while (st.i < st.list.length) { if (G.Secret.forget(st.list[st.i].n)) st.count++; st.i++; }
+    G.Secret.knowers().forEach(function (n) { if (G.Secret.forget(n)) st.count++; });   // quem ouviu a fofoca enquanto a onda passava
     const n = st.count;
     st = null; S.busy = false; G.Input.clear(); syncBtn();
     G.Dom.toast(n ? '🌑 Memória apagada: ' + n + (n > 1 ? ' pessoas esqueceram' : ' pessoa esqueceu') + ' sua identidade secreta.' : '🌑 Ninguém conhecia sua identidade secreta.', 3600);
@@ -20346,13 +20346,13 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
   'use strict';
   let root, body;
   function opt(ico, title, text, onclick, dis) {
-    const h = G.Dom.h, b = h('button', { class: 'cr-opt', type: 'button', onclick: onclick }, [h('span', { class: 'cr-oi', text: ico }), h('span', { class: 'cr-ot' }, [h('b', { text: title }), h('small', { text: text })])]);
+    const h = G.Dom.h, b = h('button', { class: 'cr-opt', type: 'button', onclick: onclick }, [h('span', ico.charAt(0) === '<' ? { class: 'cr-oi', html: ico } : { class: 'cr-oi', text: ico }), h('span', { class: 'cr-ot' }, [h('b', { text: title }), h('small', { text: text })])]);
     if (dis) b.disabled = true; return b;
   }
   function render() {
     const busy = G.MemoryErase.active();
     body.replaceChildren(
-      opt('💥', 'Destruir', 'Energia na mão e disparo contra um elemento do cenário.', function () { G.UI.closeMenu(); G.Destruction.activate(); }, busy),
+      opt('<svg width="27" height="27" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.800 2.300 6.100 6-2.700-2.700 5.900 5.400 3-6.300 1.100.300 6.400-5-4.300-5 4.300.300-6.400L1 14.100l5.400-3L3.700 5.200l6 2.700Z" fill="#050409" stroke="#e9e6f2" stroke-width="1.300" stroke-linejoin="round"/></svg>', 'Destruir', 'Energia na mão e disparo contra um elemento do cenário.', function () { G.UI.closeMenu(); G.Destruction.activate(); }, busy),
       opt('🌑', 'Memória Apagada', 'Esfera escura lançada para cima: quem conhecia sua identidade secreta esquece.', function () { G.UI.closeMenu(); G.MemoryErase.begin(); }, busy || !G.MemoryErase.allowed()));
   }
   function init(el) {
@@ -23957,6 +23957,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     return a;
   };
 
+  (G.TimeHooks = G.TimeHooks || []).push({ name: 'reveal', get: function () { return { tv: tvOn() }; }, set: function (r) { if (!rp() || r.tv === tvOn()) return; if (!r.tv) stopMargot(); setTv(r.tv); } });   // Poder 14 — Intuição
   G.Reveal = { active: function () { return !!ev; }, phase: function () { return ev ? ev.ph : null; }, tv: tvOn, margot: function () { return marg; },
     _start: function (n) { start(n); }, _photos: function () { if (ev) { ev.ph = 'wait'; ev.t = PHOTO_DELAY + 1; } } };
   G.RevealEvent = { lose: function () { if (!ev || ev.ph !== 'photo') return false; lost(); return true; } };   // Paixão: a bomba de fumaça despista os fotógrafos
@@ -24175,7 +24176,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     if (G.Reveal && G.Reveal.tv()) L.push(['tv', k ? 'Passou na TV da praça a notícia sobre a identidade da heroína... ' + nm() + ', tá tudo bem? Fica de olho.' : 'Passou na TV que alguém descobriu quem é a heroína! Só não mostraram direito o rosto.']);
     if (G.Reveal && G.Reveal.margot()) L.push(['margot', 'Tem uma mulher de cabelo curto e jaqueta de moto olhando todo mundo de longe. Achei estranho, ' + nm() + '.']);
     if (f.hero > 0) L.push(['hero', k ? 'A cidade só fala d' + (female() ? 'a heroína' : 'o herói') + '! Eu sei de quem é... e minha boca é um túmulo. 🤐' : 'Vi umas luzes por aí... ' + heroWord() + ' apareceu de novo! Dizem que o poder dela vem de joias.']);
-    if (f.wreck > 0) L.push(['wreck', 'Tem uns prédios e coisas destruídos por aí. Alguém precisa consertar isso, a vizinhança tá comentando.']);
+    if (f.wreck > 0 && G.Damage && G.Damage.count() > 0) L.push(['wreck', 'Tem uns prédios e coisas destruídos por aí. Alguém precisa consertar isso, a vizinhança tá comentando.']);
     if (G.Clima && G.Clima.talk()) L.push(['clima', G.Clima.talk() === 'snow' ? 'Tá nevando! A praça ficou toda branquinha. Já tem gente querendo fazer boneco de neve.' : 'Olha essa chuva! Todo mundo abriu o guarda-chuva, e a praça encheu de poças.']);
     else if (night()) L.push(['night', 'Já tá escuro. Anda com cuidado, tem muita coisa estranha acontecendo.']);
     else L.push(['day', 'O dia tá bonito. Fui ver a praça e a TV tava passando umas coisas aleatórias.']);
@@ -27219,9 +27220,9 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 <script>
 /* CELULAR — CONVERSAS E NOTÍCIAS (G.PhoneText). Só texto: para uma conversa nova, acrescente uma linha em TALKS.
    m(id, abertura, [[o que ela responde, o que a pessoa diz depois, ação], ...], condições)
-     abertura e resposta: um texto ou uma lista (vira vários balões) · ação 'go': marca a pessoa no mapa; depois vêm a fala da chegada e a mensagem de despedida
+     abertura e resposta: um texto ou uma lista (vira vários balões) · ação 'vem': a pessoa vem até a jogadora · 'ped': marca o pedido no mapa · 'go': marca a pessoa no mapa; depois vêm a fala da chegada e a mensagem de despedida
      '#pic:tipo/id/como' manda uma foto (os mesmos desenhos da Gazeta) · no grupo, cada fala é [quem, texto]
-     condições: d = de dia · n = à noite · u = só quem NÃO sabe do segredo · k = só quem sabe · h = fala do assunto "quem é a heroína"
+     condições: d = de dia · n = à noite · u = só quem NÃO sabe do segredo · k = só quem sabe · ped = alguém pede ajuda agora · sab = mais alguém sabe do segredo · natv = a identidade está na TV · h = fala do assunto "quem é a heroína"
                 1 = uma vez só · semneve = antes da primeira neve · chove / neva = com esse tempo agora · a3 = com 3 corações de amizade · met / nomet = já falou ou ainda não falou com o Guardião · r:pato = depois desse pedido
    Nos textos: {nome} · {o} (a/o) · {heroi} (heroína/herói) · {ele} (ela/ele) · {g} (a/o de quem escreve). */
 (function (G) {
@@ -27232,6 +27233,15 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       m('oi', ['Oi, {nome}! Testando o seu celular novo. Chegou?', 'Vou te mandar as novidades por aqui.'], [['Chegou! Manda tudo.', 'Pode deixar! E quando você conhece alguém na rua, a pessoa entra nos seus contatos.'], ['Quem é?', 'Muito engraçad{o}. É o Caio, seu melhor amigo. Salva aí!'], ['Agora não dá, depois falo.', 'Tranquilo. O celular fica do lado do mapa.']], '1'),
       m('croissant', ['Comprei dois croissants e já comi um.', 'O outro é seu, mas não prometo por quanto tempo.'], [['Estou indo agora!', 'Corre! Ele está olhando para mim.', 'go', 'Chegou! Olha ele aqui. Só dei uma mordidinha.', 'Na próxima eu compro quatro.'], ['Pode comer, eu deixo.', 'Você é a melhor pessoa do mundo.'], ['Só um?!', 'Eu disse que comprei dois. Não disse que era forte.']]),
       m('some', ['Já reparou que {o} {heroi} sempre aparece quando você some?', 'Coincidência, né?'], [['Total coincidência!', 'Foi o que eu pensei. Quase.'], ['Que história é essa?', 'Nada, nada. Esquece. (Não esquece, não.)'], ['Eu só tenho azar.', 'Ou muita sorte!']], 'u h 1'),
+      m('soube', ['Ainda estou processando.', 'Você. {O} {heroi}. VOCÊ.'], [['Respira, Caio.', 'Estou respirando. Dentro de um saco de croissant.'], ['Pode guardar segredo?', 'Já guardei. Tranquei. Engoli a chave. De mentira.'], ['Ficou chateado comigo?', 'Chateado? Eu sou o melhor amigo d{o} {heroi}! Quer dizer, de ninguém. De uma pessoa comum.']], 'k 1'),
+      m('precisa', ['Tudo bem por aí?', 'Precisa de ajuda com alguma coisa? Qualquer coisa. Menos altura.'], [['Vem ficar comigo?', 'Já estou correndo!', 'vem'], ['Hoje não, obrigad{o}!', 'Tudo bem. Fico de plantão com um gibi.'], ['Me conta uma piada.', 'Qual é a comida preferida d{o} {heroi}? Joia de morango. Desculpa.']], 'k'),
+      m('alibi', ['Sua desculpa de hoje: você está ajudando no ensaio da Paula.', 'Ela canta tão alto que ninguém vai perceber que você saiu.'], [['Perfeito!', 'Tenho uma lista. A de amanhã envolve um pombo.'], ['E se perguntarem para a Paula?', 'Ela vai dizer que sim. Ela acha que todo mundo está no ensaio.'], ['Prefiro o dentista.', 'O dentista já desconfia de nós.']], 'k'),
+      m('sopa', ['Quase contei hoje!', 'A Dona Cida perguntou de você, e eu travei e falei “dentista”. Ela já fez sopa para os seus dentes.'], [['CAIO!', 'Mas eu não contei! E a sopa está ótima.'], ['Boa saída.', 'Obrigado. Eu suei pelos cotovelos.'], ['Guarda a sopa para mim.', 'Guardei metade. A outra metade sofreu um acidente comigo.']], 'k'),
+      m('nomeh', ['Pensei em um nome de herói para mim.', 'Capitão Croissant.'], [['Eu te chamaria.', 'Meu poder é chegar atrasado com lanche.'], ['Precisa de capa?', 'De avental. Capa enrosca na porta da padaria.'], ['Não.', 'Tudo bem. Vou guardar para uma emergência.']], 'k'),
+      m('bolso', ['Posso fazer uma pergunta de amigo?', 'O seu uniforme tem bolso?'], [['Não tem.', 'Então onde fica o lanche?! Agora estou preocupado de verdade.'], ['É segredo.', 'Mais um? Vou precisar de uma gaveta.'], ['Tem um escondido.', 'EU SABIA. Cabe um croissant?']], 'k'),
+      m('alerta', ['{Quem} está precisando de ajuda {lugar}!', 'Parece trabalho para… você sabe quem. 🤫'], [['Já estou a caminho!', 'Marquei no seu mapa. Eu fico de vigia!', 'ped'], ['Cobre para mim?', 'Cobertura oficial: você está no dentista.'], ['Já vi, obrigad{o}!', 'Que rapidez! Eu ainda estava digitando.']], 'k ped'),
+      m('sabem', ['Cuidado: acho que {sabe} também sabe quem você é.', 'Quer que eu fique de olho?'], [['Fica de olho, por favor.', 'Os dois olhos. Até o que pisca sozinho.'], ['Vou usar a Memória Apagada.', 'Boa! Só que aí eu esqueço também… Você me conta de novo depois?'], ['Será que vai contar?', 'Repara em quem sair correndo. Quem corre, conta.']], 'k sab'),
+      m('natv', ['Você está na TV da praça.', 'Eu falei para todo mundo que é montagem. Ninguém acreditou, mas eu falei.'], [['E agora?!', 'A Memória Apagada resolve. Só me conta tudo de novo depois, combinado?'], ['Obrigad{o} por tentar.', 'Sempre. Se precisar, eu digo que sou eu.'], ['Saí bem na foto?', 'Saiu ótim{o}. Isso é o que mais atrapalha a minha mentira.']], 'k natv'),
       m('dentista', ['Olá, pessoa completamente comum que não esconde nada.', 'Precisa de cobertura hoje? Posso dizer que você está no dentista.'], [['Você é o melhor!', 'Eu sei. Só que já usei o dentista três vezes este mês. Preciso de outra ideia.'], ['Diz que estou estudando.', 'Ninguém vai acreditar, mas eu tento.'], ['Hoje está tudo calmo.', 'Não fala isso! Sempre que alguém fala isso, acontece alguma coisa.']], 'k'),
       m('gibi', ['#pic:req/bau/chave', 'Terminei o gibi novo. Quer que eu conte o final?'], [['Conta!', 'O vilão era o cachorro. EU SEI.'], ['Nem pense nisso!', 'Está bem, está bem. Mas presta atenção no cachorro.'], ['Me empresta?', 'Empresto. Com as mãos limpas, por favor.']])],
     'Marta': [
@@ -27426,13 +27436,15 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function people() { return Object.keys(X.TALKS).filter(function (k) { return k === GD || !!npc(k); }); }
   function chats() { return P().grp ? people().concat([GR]) : people(); }
   function met(name) { return name === GR ? !!P().grp : name === GD || name === 'Caio' || !!P().met[name]; }
-  function knows(name) { if (name === GD) return true; if (name === GR) return false; const n = npc(name); return !!(n && ((G.Secret && G.Secret.knows(n)) || n.gfHero)); }
+  function knows(name) { if (name === GD) return true; if (name === GR) return false; const n = npc(name); return !!(n && G.Secret && G.Secret.knows(n)); }
   function gend(name) { const n = npc(name); return n && n.look && n.look.gender === 'f' ? 'a' : 'o'; }
   function he() { return !!(S.civilLook && S.civilLook.gender === 'm'); }
   function fmt(s, name, ex) {
     const m = { nome: S.name || 'amiga', o: he() ? 'o' : 'a', O: he() ? 'O' : 'A', heroi: he() ? 'herói' : 'heroína', ele: he() ? 'ele' : 'ela', g: name ? gend(name) : 'a' };
+    if (/\{(quem|Quem|lugar|sabe)\}/.test(s)) { const r = asks()[0], w = others()[0]; if (r) { m.quem = gend(r.d.who) + ' ' + r.d.who; m.Quem = cap(m.quem); m.lugar = place(r.x, r.y); } if (w) m.sabe = gend(w.name) + ' ' + w.name; }
     return s.replace(/\{(\w+)\}/g, function (q, k) { return ex && ex[k] !== undefined ? ex[k] : m[k] !== undefined ? m[k] : q; });
   }
+  function others() { return G.Secret ? G.Secret.knowers().filter(function (n) { return !n.friend && !n.disguiser && !n.rvPhoto; }) : []; }   // quem mais sabe, além do Caio
   function place(x, y) { const r = G.World.regionAt(x, y); return r === 'Avenidas' ? 'em uma das avenidas' : r === 'Docas' ? 'nas Docas' : (/^(Praça|Vila|Rua|Orla|Escola|Minha|Casa)/.test(r) ? 'na ' : 'no ') + r; }
   function hour() { return { day: 'o dia', dusk: 'o entardecer', night: 'a noite', dawn: 'o amanhecer' }[G.DayNight ? G.DayNight.phase() : 'day']; }
   function ago(t) { const s = Math.max(0, (Date.now() - t) / 1000); return s < 60 ? 'agora' : s < 3600 ? 'há ' + Math.floor(s / 60) + ' min' : s < 86400 ? 'há ' + Math.floor(s / 3600) + ' h' : 'há ' + Math.floor(s / 86400) + (s < 172800 ? ' dia' : ' dias'); }
@@ -27460,7 +27472,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function line(x, name) { return Array.isArray(x) ? { s: x[0], t: fmt(x[1], x[0]) } : fmt(x, name); }
   function fits(t, name) {
     const nt = G.DayNight ? G.DayNight.phase() : 'day', k = knows(name), dn = (S.progress.requests && S.progress.requests.done) || {}, gm = !!S.progress.guardianMet;
-    return t.c.every(function (c) { return c === 'd' ? nt === 'day' || nt === 'dawn' : c === 'n' ? nt === 'night' || nt === 'dusk' : c === 'u' ? !k : c === 'k' ? k : c === 'h' ? !S.progress.revealTV : c === 'met' ? gm : c === 'nomet' ? !gm : c === 'semneve' ? !(G.Clima && G.Clima.snowed()) : c === 'chove' ? G.Clima.talk() === 'rain' : c === 'neva' ? G.Clima.talk() === 'snow' : c === 'a3' ? G.PhonePlus.hearts(name) >= 3 : c.indexOf('r:') === 0 ? !!dn[c.slice(2)] : true; });
+    return t.c.every(function (c) { return c === 'd' ? nt === 'day' || nt === 'dawn' : c === 'n' ? nt === 'night' || nt === 'dusk' : c === 'u' ? !k : c === 'k' ? k : c === 'h' ? !S.progress.revealTV : c === 'met' ? gm : c === 'nomet' ? !gm : c === 'semneve' ? !(G.Clima && G.Clima.snowed()) : c === 'ped' ? asks().length > 0 : c === 'sab' ? !S.progress.revealTV && others().length > 0 : c === 'natv' ? !!S.progress.revealTV : c === 'chove' ? G.Clima.talk() === 'rain' : c === 'neva' ? G.Clima.talk() === 'snow' : c === 'a3' ? G.PhonePlus.hearts(name) >= 3 : c.indexOf('r:') === 0 ? !!dn[c.slice(2)] : true; });
   }
   function choose(name) {   // próxima conversa dessa pessoa: primeiro as novas; depois as que podem voltar
     const p = P(), key = function (t) { return name + ':' + t.id; }, L = X.TALKS[name].filter(function (t) { return fits(t, name); }), fresh = L.filter(function (t) { return !p.used[key(t)]; });
@@ -27475,15 +27487,24 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   }
   function answer(name, i) {
     const p = P(), w = p.wait[name]; if (!w || !w.r[i] || p.q[name]) return; const r = w.r[i]; delete p.wait[name]; push(name, 1, r[0]); G.Events.emit('phone:answer', { name: name }); tm[name] = 1.2; sendAll(name, r[1]); sfx('msgOut');
-    if (r[2] === 'go') setMark(name === GD ? { k: 'gd', name: GD, bye: r[4] } : { k: 'npc', name: name, arr: r[3], bye: r[4] }, true); save(); refresh(true); badge();
+    if (r[2] === 'go') setMark(name === GD ? { k: 'gd', name: GD, bye: r[4] } : { k: 'npc', name: name, arr: r[3], bye: r[4] }, true);
+    if (r[2] === 'vem' && !G.PhonePlus.come(name)) p.q[name] = ['Ih, agora eu não consigo sair. Me liga daqui a pouco?'];
+    if (r[2] === 'ped') { const a = asks()[0]; if (a) setMark({ k: 'req', m: a, name: a.d.who }, true); else p.q[name] = ['Ah, já resolveram! Alarme falso.']; }
+    save(); refresh(true); badge();
   }
   function hello(name) {   // ela puxa assunto
     if (!free(name) || (lastHi[name] || -99) > S.time - 40) return; lastHi[name] = S.time; const t = choose(name);
     push(name, 1, name === GR ? 'Oi, gente!' : name === GD ? 'Olá, Guardião! Tudo bem?' : 'Oi, ' + name + '! Tudo bem?'); tm[name] = 1.4; sfx('msgOut'); if (t) talk(name, t); else sendAll(name, name === GR ? [{ s: 'Dona Cida', t: 'Oi, meu bem!' }] : [fmt(one(X.HELLO), name)]); save(); refresh(true);
   }
+  /* o Caio, sabendo do segredo, avisa o que é urgente antes de puxar outro assunto */
+  function urgent() {
+    if (!npc('Caio') || !knows('Caio') || !free('Caio')) return null; const p = P(), L = X.TALKS['Caio'];
+    return ['soube', 'natv', 'sabem', 'alerta'].map(function (id) { return L.filter(function (t) { return t.id === id; })[0]; }).filter(function (t) { const u = p.used['Caio:' + t.id]; return fits(t, 'Caio') && (!u || (t.c.indexOf('1') < 0 && Date.now() - u > 420000)); })[0] || null;
+  }
   function autoTalk() {
     const p = P(); auto = rnd(100, 170); if (Object.keys(p.wait).length >= 4) { auto = 40; return; }
     if (!p.used['Caio:oi'] && npc('Caio') && free('Caio')) { talk('Caio', X.TALKS['Caio'][0]); auto = 50; save(); return; }
+    const ur = urgent(); if (ur) { talk('Caio', ur); save(); return; }
     if (!S.progress.guardianMet && !p.used[GD + ':ola'] && free(GD)) { talk(GD, X.TALKS[GD][0]); save(); return; }
     if (!p.grp && p.used['Caio:oi'] && people().filter(met).length >= 4) {   // com alguns contatos, o Caio coloca ela no grupo
       p.grp = true; push(GR, 2, 'Caio colocou você no grupo Vizinhos'); const g = X.TALKS[GR].filter(function (t) { return fits(t, GR); })[0]; if (g) talk(GR, g); save(); return;
@@ -27522,6 +27543,27 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     else if (X.NEWS_SITU[id]) later.push({ t: 5, fn: function () { news(X.NEWS_SITU[id], { k: 'situ', id: id }); } });
   });
   G.Events.on('restoration:end', function (e) { if (on() && e && e.count > 0) later.push({ t: 4, fn: function () { news(one(X.FIXED), { k: 'hero', id: 1 }); } }); });
+  /* o que revela o segredo não fica guardado em quem esqueceu: sem a revelação, a manchete some do jornal; em cada conversa somem
+     as mensagens de quem sabia (conversas com a condição k, agradecimentos de KNOWS e respostas a fotos de PIC.know) */
+  let sig = null; const kRx = {};
+  function rx(t) { return new RegExp('^' + String(t).split(/\{\w+\}/).map(function (q) { return q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('.+?') + '$', 'i'); }
+  function secretLines(name) {
+    if (kRx[name]) return kRx[name]; const them = X.KNOWS.open.concat(X.PIC.know), me = []; X.KNOWS.r.forEach(function (q) { me.push(q[0]); them.push.apply(them, q[1]); });
+    (X.TALKS[name] || []).filter(function (t) { return t.c.indexOf('k') >= 0; }).forEach(function (t) { them.push.apply(them, t.open); t.r.forEach(function (r) { me.push(r.me); them.push.apply(them, r.them); if (r.arr) them.push(r.arr); if (r.bye) them.push(r.bye); }); });
+    const ok = function (q) { return typeof q === 'string' && q.charAt(0) !== '#'; }; return (kRx[name] = { me: me.filter(ok).map(rx), them: them.filter(ok).map(rx) });
+  }
+  const HEAD = X.REVEAL.map(rx); function reveals(n) { return HEAD[0].test(n.t) || HEAD[1].test(n.b); }
+  function purge() {
+    const p = P(), ks = people().filter(knows).join(), now = (S.progress.revealTV ? 1 : 0) + ks; if (now === sig) return; sig = now; let ch = false;
+    if (!S.progress.revealTV) { const n0 = p.news.length; p.news = p.news.filter(function (n) { return !reveals(n); }); if (p.news.length !== n0) { ch = true; p.nn = Math.min(p.nn, p.news.length); if (art && reveals(art)) art = null; } }
+    people().forEach(function (name) {
+      if (name === GD || knows(name)) return; const R = secretLines(name), hit = function (who, t) { return R[who ? 'me' : 'them'].some(function (q) { return q.test(t); }); };
+      if (p.ch[name]) { const L = p.ch[name].filter(function (m) { return m[0] === 2 || !hit(m[0], m[1]); }); if (L.length !== p.ch[name].length) { ch = true; if (L.length) { p.ch[name] = L; if (p.un[name]) p.un[name] = Math.min(p.un[name], L.filter(function (m) { return !m[0]; }).length); } else { delete p.ch[name]; delete p.un[name]; if (cur === name) cur = null; } if (ban.dataset.n === name) { ban.hidden = true; banT = 0; } } }
+      if (p.q[name]) { const q = p.q[name].filter(function (it) { return !hit(0, it.t || it); }); if (q.length !== p.q[name].length) { ch = true; if (q.length) p.q[name] = q; else { delete p.q[name]; delete tm[name]; } } }
+      if (p.wait[name] && p.wait[name].r.every(function (r) { return hit(1, r[0]); })) { delete p.wait[name]; ch = true; }
+    });
+    if (ch) { save(); refresh(); badge(); }
+  }
   function watchPowers() {   // só vira notícia o que alguém pôde ver
     const p = S.player; for (let id = 1; id <= 19; id++) {
       const r = G.Powers.running(id), first = r && !was[id]; was[id] = r; if (!first || S.identity !== 'hero' || (G.Pretension && G.Pretension.hidden()) || (G.Illusion && G.Illusion.invisible())) continue;
@@ -27784,6 +27826,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     tick -= dt; if (tick <= 0) {
       tick = 0.4; markUpdate(); watchPowers(); badge(); if (open) { const c = clock(); if (clk.textContent !== c) { clk.textContent = c; if (big) big.textContent = c; } }
       const p = P(), tv = !!S.progress.revealTV; if (tv !== !!p.tv) { p.tv = tv; news(tv ? X.REVEAL : X.FORGOT, tv ? { k: 'hero', id: 1 } : { k: 'nota', e: 'jornal' }); }
+      purge(); if (auto > 9 && !(G.Guide && G.Guide.on()) && urgent()) auto = 9;
       acc -= 0.4; if (S.identity === 'civil' && calm && !S.menu && acc <= 0) {   // conhecer alguém: chegar perto na forma civil
         const q = S.player, n = G.NPC.list().filter(function (o) { return X.TALKS[o.name] && !o.disguiser && !met(o.name) && G.React.able(o) && Math.hypot(o.x - q.x, o.y - q.y) < 74 && G.Nav.clear(q, o); })[0];
         if (n) { p.met[n.name] = Date.now(); acc = 2.6; G.Dom.toast('📱 ' + n.name + ' está nos seus contatos.', 2400); save(); }
@@ -28058,7 +28101,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function row(name) { const q = hearts(name); return '❤️'.repeat(q) + '🤍'.repeat(5 - q); }
   function fmt(s, name) { const m = { nome: S.name || 'amiga', o: he() ? 'o' : 'a', heroi: he() ? 'herói' : 'heroína', ele: he() ? 'ele' : 'ela', g: g(name) }; s = s.replace(/\{(\w+)\}/g, function (q, k) { return m[k] !== undefined ? m[k] : q; }); return s.charAt(0).toUpperCase() + s.slice(1); }
   function one(L) { return L[Math.floor(Math.random() * L.length)]; }
-  function knows(n) { return !!((G.Secret && G.Secret.knows(n)) || n.gfHero); }
+  function knows(n) { return !!(G.Secret && G.Secret.knows(n)); }
   function secret(n) { return S.identity === 'hero' && !knows(n); }   // para esta pessoa, ela é só a heroína
   function hidden() { return !!((G.Pretension && G.Pretension.hidden()) || (G.Illusion && G.Illusion.invisible())); }
   function dist(n) { return Math.hypot(n.x - S.player.x, n.y - S.player.y); }
@@ -28368,7 +28411,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function spot() { const c = target(), s = fits(); if (!s) return null; const q = c.def.hotspots[s.at]; return { x: c.def.ax + q.x, y: c.def.ay + q.y, key: s.at, r: q.r }; }
   function onSpot() { const q = spot(); if (!q) return false; const n = G.Challenges.hotspotNear(S.player.x, S.player.y); return !!(n && n.key === q.key) && dist(q.x, q.y) < q.r + 24; }
   function canCreate() { return G.Jewels.has(1) || G.Jewels.available(1); }
-  function watched() { return G.NPC.list().some(function (n) { return !n.arcHidden && !n.nightIn && Math.hypot(n.x - S.player.x, n.y - S.player.y) < SAFE && !(G.Secret && G.Secret.knows(n)); }) && !G.Guardian.playerInside() && !G.MyHome.inside(); }
+  function watched() { return G.NPC.list().some(function (n) { return !n.arcHidden && !n.nightIn && Math.hypot(n.x - S.player.x, n.y - S.player.y) < SAFE && !(G.Secret && G.Secret.knows(n)); }) && !G.MyHome.inside(); }
   function catName() { const c = target(); return c && c.def.id === 'gato'; }
   function powerBtn() { return pick('.pw-ball') || Array.from(document.querySelectorAll('.quickbar button')).filter(function (b) { return /Cria/.test(b.getAttribute('aria-label') || b.title || b.innerText); })[0] || pick('.quickbar button'); }
   function pick(q) { return document.querySelector(q); }
@@ -28385,7 +28428,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     { id: 'joia', skip: function () { return !canCreate(); }, text: function () { return G.Jewels.has(1) ? 'A joia da Criação já está com você. Feche a caixa.' : G.Jewels.free() < 1 ? 'Suas 4 vagas estão cheias. Devolva uma joia na caixa para levar a da Joaninha.' : G.Guardian.nearBox() ? 'Abra a caixa das joias.' : 'Agora chegue perto da caixa vermelha, no meio da sala.'; },
       at: function () { if (S.menu !== 'jewels') return [G.Guardian.nearBox() ? Array.from(document.querySelectorAll('.gh-act:not(.talk)')).filter(vis)[0] : null, 'Toque aqui']; if (G.Jewels.has(1)) return [pick('#menu-box .bx-x'), 'Pode fechar']; if (G.Jewels.free() < 1) return null; const b = pick('#menu-box .bx-go'); return b && vis(b) ? [b, 'Leve a joia da Joaninha'] : [pick('#menu-box .bx-cell[data-id="1"]'), 'Abra a gaveta da Joaninha']; },
       go: function () { const q = box(); return G.Guardian.playerInside() && !G.Jewels.has(1) ? { x: q.x, y: q.y, mark: true, up: 62 } : null; }, done: function () { return G.Jewels.has(1) && !S.menu; } },
-    { id: 'transformar', skip: function () { return !canCreate(); }, text: function () { return S.identity === 'hero' ? 'Ative a joia da Criação no botão das joias.' : G.Guardian.playerInside() ? 'Aqui dentro ninguém vê. Toque em Transformar!' : watched() ? 'Tem gente por perto! Procure um lugar sem ninguém para guardar o seu segredo.' : 'Ninguém está olhando. Toque em Transformar!'; },
+    { id: 'transformar', skip: function () { return !canCreate(); }, text: function () { return S.identity === 'hero' ? 'Ative a joia da Criação no botão das joias.' : G.Guardian.playerInside() ? (watched() ? 'Tem alguém passando perto da casa. Espere um pouquinho, ou vão descobrir o seu segredo.' : 'Não tem ninguém por perto. Toque em Transformar!') : watched() ? 'Tem gente por perto! Procure um lugar sem ninguém para guardar o seu segredo.' : 'Ninguém está olhando. Toque em Transformar!'; },
       at: function () { return S.identity === 'hero' ? [pick('.jw-chip'), 'Ative a joia'] : watched() ? null : [pick('#btn-ring'), 'Toque aqui']; }, done: function () { return S.identity === 'hero' && !S.busy && G.Jewels.isActive(1); } },
     { id: 'gato', skip: function () { return !target() || !canCreate(); }, text: function () { return catName() ? 'Tem um gatinho preso na árvore da praça. Siga a seta até ele.' : 'Alguém precisa de ajuda: ' + target().def.title + '. Siga a seta.'; }, go: function () { const d = target().def; return { x: d.ax + 10, y: d.ay + 26, name: d.title }; }, done: function () { const d = target().def; return dist(d.ax + 10, d.ay + 26) < 78; } },
     { id: 'criar', need: 'transformar', skip: function () { return !target() || !canCreate(); }, text: function () { return G.Creation.held() && !G.Creation.casting() ? 'Este objeto não resolve aqui. Abra Poderes e crie outro.' : 'Abra os Poderes e toque em Criar Objeto. A Criação sente do que você precisa.'; },
@@ -28576,7 +28619,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     if (g.ph === 'go') {
       g.re -= dt; if (g.re <= 0) { g.re = 0.8; if (dist(g.at, out) > 110) g.at = spotNear(); }
       if (dist(n, out) < 66 && G.Nav.clear(n, out) || dist(n, g.at) < 10) {
-        g.ph = 'stay'; g.t = 0; n.speed = g.sp; n.detour = null; const k = (G.Secret && G.Secret.knows(n)) || n.gfHero, hero = S.identity === 'hero' && !k; G.React.say(n, K.fmt(hero ? 'Ué, {o} {heroi}! Você viu {o} {nome} por aí?' : L[n.name][2], n.name), 5); if (!n.lift) n._hop = 0.28; if (!hero) { P().vis[n.name] = (P().vis[n.name] || 0) + 1; save(); } sfx('trophy'); return;
+        g.ph = 'stay'; g.t = 0; n.speed = g.sp; n.detour = null; const k = G.Secret && G.Secret.knows(n), hero = S.identity === 'hero' && !k; G.React.say(n, K.fmt(hero ? 'Ué, {o} {heroi}! Você viu {o} {nome} por aí?' : L[n.name][2], n.name), 5); if (!n.lift) n._hop = 0.28; if (!hero) { P().vis[n.name] = (P().vis[n.name] || 0) + 1; save(); } sfx('trophy'); return;
       }
       if (g.t > 45) { const nm = n.name; leave(); G.Dom.toast(nm + ' se perdeu no caminho. Tente ligar de novo.', 3000); return; }
       n.wait = 0; if (!n.detour || n.detour.call !== g || Math.hypot(n.detour.x - g.at.x, n.detour.y - g.at.y) > 6) { n.stuck = 0; n.detour = { x: g.at.x, y: g.at.y, t: 2, call: g }; } n.detour.t = 2;
@@ -28722,7 +28765,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   const oc = G.Phone.onClose; G.Phone.onClose = function () { hang(); return oc.apply(this, arguments); };
 
   G.PhonePlus = {
-    song: song, hearts: hearts, call: ringUp, guest: function () { return guest && guest.n.name; }, _invite: invite, _run: function () { return R; }, points: points,
+    song: song, hearts: hearts, call: ringUp, come: function (name) { const n = npc(name); if (guest || !canCome(n)) return false; invite(n); return true; }, guest: function () { return guest && guest.n.name; }, _invite: invite, _run: function () { return R; }, points: points,
     mini: function () { const k = G.Clima.kind(); return ico(k) + ' ' + temp(k) + '°'; },
     callBtn: function (n) { return n === 'Vizinhos' || !K.met(n) ? null : h('button', { type: 'button', class: 'ph-callb', 'aria-label': 'Ligar para ' + n, title: 'Ligar', html: K.I.call, 'data-k': 'callh', onclick: function () { ringUp(n); } }); },
     actBtn: function (n) { return K.act('call', 'Ligar', function () { ringUp(n); }, 'call', 'callp'); },
