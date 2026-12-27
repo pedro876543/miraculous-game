@@ -27444,7 +27444,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     sendAll(name, t.open.map(function (s) { return line(s, name); })); recent.push(name); if (recent.length > 3) recent.shift();
   }
   function answer(name, i) {
-    const p = P(), w = p.wait[name]; if (!w || !w.r[i] || p.q[name]) return; const r = w.r[i]; delete p.wait[name]; push(name, 1, r[0]); tm[name] = 1.2; sendAll(name, r[1]); sfx('msgOut');
+    const p = P(), w = p.wait[name]; if (!w || !w.r[i] || p.q[name]) return; const r = w.r[i]; delete p.wait[name]; push(name, 1, r[0]); G.Events.emit('phone:answer', { name: name }); tm[name] = 1.2; sendAll(name, r[1]); sfx('msgOut');
     if (r[2] === 'go') setMark(name === GD ? { k: 'gd', name: GD, bye: r[4] } : { k: 'npc', name: name, arr: r[3], bye: r[4] }, true); save(); refresh(true); badge();
   }
   function hello(name) {   // ela puxa assunto
@@ -27634,8 +27634,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function vWho() {
     if (pro) {
       const n = pro, b = bio(n), q = npc(n), k = pos(n === GD ? { k: 'gd' } : { k: 'npc', name: n }), dl = function (t, v) { return v ? h('div', {}, [h('dt', { text: t }), h('dd', { text: v })]) : null; };
-      return [top(n, function () { pro = null; render(true); }), h('div', { class: 'ph-pro' }, [h('div', { class: 'ph-pf' }, [face(n, 104), knows(n) && n !== GD ? h('span', { class: 'ph-tag sec', text: '🤫 Sabe do seu segredo' }) : null]), h('div', {}, [
-        h('dl', {}, [dl('Quem é', b && b.r ? cap(b.r) : ''), dl('Jeito', b ? cap(b.p) : ''), dl('Gosta de', b ? cap(b.i.join(', ')) : ''), dl('Visitas', P().vis[n] ? String(P().vis[n]) : ''), dl('Agora está', n === GD ? 'Na casa dele' : k ? cap(place(q.x, q.y)) : 'Em casa')]),
+      return [top(n, function () { pro = null; render(true); }), h('div', { class: 'ph-pro' }, [h('div', { class: 'ph-pf' }, [face(n, 104), knows(n) && n !== GD ? h('span', { class: 'ph-tag sec', text: '🤫 Sabe do seu segredo' }) : null, G.Amigos.gift(n) ? G.Amigos.giftEl(n, 76) : null, G.Amigos.gift(n) ? h('span', { class: 'ph-meta', text: 'Presente: ' + G.Amigos.gift(n) }) : null]), h('div', {}, [
+        h('dl', {}, [dl('Quem é', b && b.r ? cap(b.r) : ''), dl('Amizade', G.Amigos.label(n)), dl('Jeito', b ? cap(b.p) : ''), dl('Gosta de', b ? cap(b.i.join(', ')) : ''), dl('Visitas', P().vis[n] ? String(P().vis[n]) : ''), dl('Agora está', n === GD ? 'Na casa dele' : k ? cap(place(q.x, q.y)) : 'Em casa')]),
         h('div', { class: 'ph-acts' }, [act('', 'Mensagem', function () { thread(n); }, 'msg'), act('ghost', 'Marcar no mapa', function () { setMark(n === GD ? { k: 'gd', name: GD } : { k: 'npc', name: n }); }, 'pin')])])])];
     }
     const all = people(), got = all.filter(met);
@@ -27764,7 +27764,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   G.Phone = {
     onOpen: function () { open = true; ban.hidden = true; banT = 0; art = null; pro = null; pin = null; del = false; send = false; if (app !== 'pics') pic = null; if (app === 'msg') { if (cur && !P().un[cur] && !wide()) cur = null; if (cur) read(cur); } render(true); body.scrollTop = 0; badge(); const b = rail.querySelector('.on'); if (b) b.focus({ preventScroll: true }); },
     onClose: function () { open = false; if (document.activeElement) document.activeElement.blur(); badge(); },
-    show: show, data: P, talk: function (n, id) { const t = X.TALKS[n].filter(function (q) { return q.id === id; })[0]; talk(n, t); }, helped: helped, answer: answer, hello: hello, mark: function () { return mark; }, setMark: setMark, people: people, met: met, news: news, clock: clock, place: place, bio: bio, _photo: photo, chats: chats, pics: pics, addPic: addPic, sendPic: sendPic, people0: X, openPic: function (f) { pic = f; app = 'pics'; G.UI.openMenu('phone'); }, _wall: wallArt, _auto: function () { auto = 0; }
+    show: show, data: P, talk: function (n, id) { const t = X.TALKS[n].filter(function (q) { return q.id === id; })[0]; talk(n, t); }, helped: helped, answer: answer, hello: hello, mark: function () { return mark; }, setMark: setMark, people: people, met: met, news: news, clock: clock, place: place, bio: bio, face: face, _photo: photo, chats: chats, pics: pics, addPic: addPic, sendPic: sendPic, people0: X, openPic: function (f) { pic = f; app = 'pics'; G.UI.openMenu('phone'); }, _wall: wallArt, _auto: function () { auto = 0; }
   };
   build();
 
@@ -27806,6 +27806,346 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   };
   buildCam();
   const bu = G.Guardian.update; G.Guardian.update = function (dt) { bu(dt); if (S.progress) update(dt); };
+})(window.Game = window.Game || {});
+</script>
+<script>
+/* AMIZADE COM OS MORADORES — TEXTOS (G.AmigosText). Só texto e o desenho dos presentes.
+   ola: primeira conversa · oi: saudação de quem já conhece · dia: como vão as coisas · gosto: do que gosta
+   rel: [sobre quem ela pergunta, falas] · mim: assuntos pessoais, um para cada coração a partir do terceiro
+   gift: { n: nome, t: o que diz ao entregar, d: desenho em um quadro de 100 x 100, com o centro em 0,0 }
+   Nos textos: {nome} · {o} (a/o) · {heroi} · {ele}, sempre sobre a jogadora. */
+(function (G) {
+  'use strict';
+  const TAU = Math.PI * 2;
+  const rr = G.Util.rr;
+  function el(c, x, y, a, b, f, rot) { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, a, b, rot || 0, 0, TAU); c.fill(); }
+  function ln(c, p, w, col) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); p.forEach(function (q, i) { c[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); c.stroke(); }
+  function pl(c, p, f) { c.fillStyle = f; c.beginPath(); p.forEach(function (q, i) { c[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); c.closePath(); c.fill(); }
+  function star(c, x, y, r, f) { const p = []; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU - Math.PI / 2, q = i % 2 ? r * 0.45 : r; p.push([x + Math.cos(a) * q, y + Math.sin(a) * q]); } pl(c, p, f); }
+
+  const D = {
+    'Marta': {
+      ola: ['Oi! Eu sou a Marta. Desculpa a farinha na manga, eu estava cozinhando.'],
+      oi: ['Oi, {nome}! Chegou na hora do bolinho.', '{nome}! Prova isto e me diz a verdade.'],
+      dia: ['Dia cheio! Três fornadas, e só uma queimou.', 'Estou procurando canela. Acabou no mercado, dá para acreditar?', 'Organizei as receitas por cor. Não ajudou em nada, mas ficou lindo.'],
+      gosto: ['De doces, claro. Mas o que eu mais gosto é o cheiro da cozinha antes de ficar pronto.', 'Gosto de flores na mesa. Até o pão simples fica com cara de festa.', 'De receita antiga, daquelas escritas à mão com mancha de manteiga.'],
+      rel: ['a Dona Cida', ['Ela me ensinou a fazer massa quando eu nem alcançava a mesa.', 'Dona Cida nunca me deu a receita do bolo de fubá inteira. Ela sempre diz que falta “uma coisinha”.']],
+      mim: ['Já escolhi até a loja onde quero abrir a confeitaria. Passo na frente dela todo dia e finjo que é minha.', 'Uma vez eu desisti de tudo e guardei as formas no armário. Durou dois dias. Fiquei com saudade do barulho.', 'Quando a confeitaria abrir, a mesa da janela é sua, {nome}. Já está decidido.'],
+      gift: { n: 'Caderno de receitas', t: 'Copiei as minhas receitas para você, {nome}. A última página ficou em branco: essa a gente ainda vai inventar.', d: function (c) {
+        rr(c, -27, -33, 56, 68, 6, '#8f3d2e'); rr(c, -23, -30, 50, 62, 3, '#fff3da'); rr(c, -29, -35, 54, 66, 6, '#c9573f'); rr(c, -29, -35, 11, 66, 5, '#8f3d2e');
+        rr(c, -11, -24, 29, 17, 3, '#fff3da'); ln(c, [[-6, -18], [13, -18]], 2.4, '#8f3d2e'); ln(c, [[-6, -13], [7, -13]], 2.4, '#8f3d2e');
+        pl(c, [[-7, 8], [15, 8], [11, 23], [-3, 23]], '#f2c94c'); el(c, 4, 7, 13, 8, '#ffb3c7'); el(c, 4, -2, 3.6, 3.6, '#d23b45'); } }
+    },
+    'Otávio': {
+      ola: ['Ah, oi. Eu sou o Otávio. Eu estava… contando nuvens. É para uma pesquisa.'],
+      oi: ['Oi, {nome}. Que bom que é você. Quer dizer… oi.', '{nome}! Descobri uma coisa e não tinha para quem contar.'],
+      dia: ['Bem. Li um livro inteiro sobre cometas e esqueci de almoçar.', 'Estou enchendo o caderno. Já é o quarto deste ano.', 'Tentei explicar buraco negro para um pombo. Ele foi embora no meio.'],
+      gosto: ['De estrelas. E de silêncio. As duas coisas costumam vir juntas.', 'Gosto de livro com mapa no começo. Mapa de planeta também conta.', 'De chá quente enquanto olho pela luneta. Só não posso espirrar.'],
+      rel: ['o Renan', ['Ele é meu primo. Fala por nós dois, e eu acho ótimo.', 'O Renan me levou na montanha-russa. Eu calculei a força da curva para não gritar. Gritei mesmo assim.']],
+      mim: ['Eu treino para falar com as pessoas, sabia? Com você eu já não treino mais.', 'Mandei uma carta para o centro espacial quando tinha nove anos. Responderam. Eu guardo até hoje.', 'Dei o seu nome a uma estrela, {nome}. Não é oficial. Mas está no caderno, a caneta.'],
+      gift: { n: 'Mapa das estrelas', t: 'Desenhei o céu desta cidade, {nome}. A sua estrela está marcada com um círculo. Assim você sempre encontra.', d: function (c) {
+        rr(c, -36, -27, 72, 54, 3, '#1f2a5c'); const s = [[-24, 10], [-12, -8], [2, -2], [14, -16], [26, 4]]; ln(c, s, 1.6, '#7f94d8'); s.forEach(function (q) { star(c, q[0], q[1], 5, '#ffe27a'); });
+        [[-26, -17], [-4, 16], [8, 12], [28, -20], [-16, 19]].forEach(function (q) { el(c, q[0], q[1], 1.5, 1.5, '#fff'); });
+        c.strokeStyle = '#ff8ab4'; c.lineWidth = 2; c.beginPath(); c.arc(14, -16, 9, 0, TAU); c.stroke(); rr(c, -42, -31, 9, 62, 4.5, '#c8a06a'); rr(c, 33, -31, 9, 62, 4.5, '#c8a06a'); } }
+    },
+    'Júlia': {
+      ola: ['Oi! Júlia. Segura aqui a minha bolsa um segundo? Tem areia, cuidado.'],
+      oi: ['{nome}! Para aí, a luz está perfeita. Pronto, foto!', 'Oi, {nome}! Vem comigo ver o mar?'],
+      dia: ['Ótima! Tirei duzentas fotos hoje. Três prestam.', 'O vento levou o meu chapéu até a beira da água. Corri atrás e ganhei.', 'Estou com sal até na orelha. Ou seja, o dia foi bom.'],
+      gosto: ['Do mar logo cedo, quando ainda não tem ninguém e parece que é só meu.', 'De foto que ninguém posou. Sai torta, mas sai viva.', 'De picolé que derrete mais rápido do que eu consigo comer.'],
+      rel: ['o Fábio', ['Ele aposta corrida comigo todo dia. E perde todo dia. Admiro a insistência.', 'O Fábio finge que não tem medo de água-viva. Eu tenho uma foto que prova o contrário.']],
+      mim: ['Quando eu era pequena, quase não entrava no mar. Meu avô contava os degraus de onda comigo, um por um.', 'Eu queria viver de fotografia. Ainda não contei para ninguém porque dá um frio na barriga.', 'Mostrei as fotos para uma revista, {nome}. Foi por sua causa, eu quis ter coragem. Ainda estou esperando a resposta!'],
+      gift: { n: 'Concha da sorte', t: 'Achei esta concha no dia em que perdi o medo do mar. Agora ela é sua, {nome}. Encosta no ouvido!', d: function (c) {
+        el(c, 0, 30, 32, 6, 'rgba(120,90,60,.25)'); c.fillStyle = '#ffb99a'; c.beginPath(); c.moveTo(-9, 26); for (let i = 0; i <= 6; i++) { const a = Math.PI + i / 6 * Math.PI; c.quadraticCurveTo(Math.cos(a - 0.26) * 45, Math.sin(a - 0.26) * 48 + 14, Math.cos(a) * 36, Math.sin(a) * 40 + 14); } c.lineTo(9, 26); c.closePath(); c.fill();
+        for (let i = 1; i < 6; i++) { const a = Math.PI + i / 6 * Math.PI; ln(c, [[Math.cos(a) * 5, 22], [Math.cos(a) * 32, Math.sin(a) * 35 + 14]], 2.4, '#e88466'); } rr(c, -13, 21, 26, 10, 5, '#e88466'); el(c, -14, -8, 5, 9, 'rgba(255,255,255,.4)', 0.5); } }
+    },
+    'Seu Antônio': {
+      ola: ['Muito prazer! Antônio, mas todo mundo me chama de Seu Antônio. Não precisa correr, eu também não corro.'],
+      oi: ['Ora, se não é {nome}! Senta um pouquinho.', '{nome}! Já ia perguntar por você.'],
+      dia: ['Tudo em paz. O joelho reclamou, mas eu não dei ouvidos.', 'Podei as roseiras e levei três espinhos. Elas ganharam de novo.', 'Meu neto passou aqui. Me ensinou um jogo no celular, e eu perdi para o celular.'],
+      gosto: ['De uma boa valsa. Daquelas em que o salão inteiro gira e só a gente fica parado.', 'De mexer na terra. Planta escuta tudo e não espalha para ninguém.', 'De rádio ligado baixinho, com chiado. Sem chiado parece que falta alguma coisa.'],
+      rel: ['a Dona Cida', ['A Cida? É uma amiga de muitos anos… Está calor hoje, não está?', 'Ela ri das minhas piadas antes de eu terminar. Já ouviu todas, coitada.']],
+      mim: ['Fui campeão de dança do salão em um ano que nem vou dizer qual foi. O troféu está segurando a porta da cozinha.', 'Eu quase chamei a Cida para dançar no último baile. A música acabou antes da minha coragem.', 'Vou chamar a Cida para dançar na praça, {nome}. Se eu tropeçar, você finge que não viu. Combinado?'],
+      gift: { n: 'Muda de roseira amarela', t: 'Esta muda saiu da minha melhor roseira, {nome}. Um pouco de sol, um pouco de água e um pouco de conversa.', d: function (c) {
+        ln(c, [[0, 14], [1, -10], [-2, -20]], 4, '#4f8a3d'); ln(c, [[0, 2], [15, -8]], 3, '#4f8a3d'); el(c, -12, -1, 10, 5, '#6fb352', 0.5); el(c, 12, 5, 9, 4.6, '#6fb352', -0.5);
+        [[-2, -24, 1], [17, -12, 0.7]].forEach(function (q) { const r = q[2]; for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; el(c, q[0] + Math.cos(a) * 7 * r, q[1] + Math.sin(a) * 7 * r, 8 * r, 7 * r, '#ffd24a', a); } el(c, q[0], q[1], 6 * r, 6 * r, '#f0ae1e'); el(c, q[0] + 1, q[1] - 1, 2.6 * r, 2.6 * r, '#ffe58a'); });
+        pl(c, [[-19, 16], [19, 16], [14, 38], [-14, 38]], '#c96a42'); rr(c, -22, 11, 44, 9, 3, '#e0835a'); } }
+    },
+    'Paula': {
+      ola: ['OI! Eu sou a Paula! Cantora! Quer dizer, quase. Mas pode ir se acostumando!'],
+      oi: ['{nome}!!! A minha plateia chegou!', 'Oi, {nome}! Canta comigo? Lá, lá… não? Tudo bem!'],
+      dia: ['Maravilhosa! Ensaiei no chuveiro, na escada e na fila do pão. Aplaudiram na fila do pão!', 'Perdi a voz às nove e achei de volta às dez.', 'Troquei de roupa quatro vezes, e a primeira era a melhor.'],
+      gosto: ['De palco, de luz na cara e daquele segundo de silêncio antes da música começar.', 'De dançar sem ninguém pedir. Aliás, principalmente sem ninguém pedir.', 'De brilho! Se perguntarem se é demais, está quase bom.'],
+      rel: ['a Lara', ['Ela é o meu contrário, por isso dá certo. Eu grito, ela escuta.', 'A Lara desenhou todos os meus cartazes. Em um deles eu tenho asas. Eu mereci.']],
+      mim: ['Conto para todo mundo que não fico nervosa. É mentira. Minhas mãos gelam antes de cantar.', 'Uma vez eu esqueci a letra no meio do show. Cantei a lista do mercado, e pediram bis!', 'Escrevi uma música com o seu nome, {nome}. Ela tem letra de verdade, não é só “lá lá lá”. Quase não é.'],
+      gift: { n: 'Disco com a sua música', t: 'Gravei a sua música em disco, {nome}! Só existe um no mundo inteiro. Se fizer sucesso, eu divido a fama.', d: function (c) {
+        el(c, 10, 0, 32, 32, '#1c1826'); [27, 22, 17].forEach(function (r) { c.strokeStyle = '#4a4260'; c.lineWidth = 1.2; c.beginPath(); c.arc(10, 0, r, 0, TAU); c.stroke(); }); el(c, 10, 0, 11, 11, '#ff6fa3'); el(c, 10, 0, 2.6, 2.6, '#fff');
+        rr(c, -42, -31, 48, 62, 4, '#7b4fd6'); rr(c, -38, -27, 40, 54, 2, '#ff9cc0'); star(c, -18, -5, 15, '#ffe27a'); ln(c, [[-31, 18], [-6, 18]], 3, '#7b4fd6'); } }
+    },
+    'Renan': {
+      ola: ['E aí! Renan. Rápido, me diz: você prefere escorregador ou balanço? Resposta certa: os dois!'],
+      oi: ['{nome}! Bora fazer alguma coisa?', 'Opa, {nome}! Corrida até a esquina? Já perdeu, eu comecei antes.'],
+      dia: ['Correndo! Eu nem sei para onde, mas estou quase chegando.', 'Achei uma chave no bolso. Não é de nada que eu tenho.', 'Comi três sobremesas e almocei depois. Funciona do mesmo jeito.'],
+      gosto: ['De velocidade! Bicicleta, patins, carrinho de mercado…', 'De fila andando. É a coisa mais bonita que existe.', 'De bala azul. Ninguém sabe que sabor é azul, e eu respeito.'],
+      rel: ['o Otávio', ['Ele é meu primo e sabe tudo. Se eu perguntar as horas, ele me explica o Sol.', 'O Otávio me ajudava com matemática, e eu ajudava ele a fazer bagunça. Troca justa.']],
+      mim: ['Eu não paro quieto porque, quando paro, fico pensando demais. Mas com você dá para parar um pouco.', 'Quando eu era pequeno, meu pai me levou a um parque, e estava fechado. Ele brincou comigo na calçada até de noite. Foi o melhor parque.', 'Você é a única pessoa que eu deixaria ir na minha frente na fila, {nome}. Pensa no peso disso.'],
+      gift: { n: 'Pião campeão', t: 'Este pião nunca perdeu uma disputa, {nome}. Cuida dele. E treina, porque eu vou querer revanche!', d: function (c) {
+        el(c, 0, 36, 20, 4, 'rgba(60,40,90,.25)'); c.save(); c.rotate(0.16); rr(c, -4, -38, 8, 16, 3, '#c8a06a'); pl(c, [[-3, 24], [3, 24], [0, 37]], '#9aa3b5');
+        c.fillStyle = '#2a9d8f'; c.beginPath(); c.moveTo(-32, -8); c.quadraticCurveTo(-26, 16, 0, 28); c.quadraticCurveTo(26, 16, 32, -8); c.quadraticCurveTo(26, -26, 0, -26); c.quadraticCurveTo(-26, -26, -32, -8); c.fill();
+        c.strokeStyle = '#f2cc4b'; c.lineWidth = 6; c.beginPath(); c.moveTo(-31, -7); c.quadraticCurveTo(0, 4, 31, -7); c.stroke(); c.strokeStyle = '#e8575e'; c.lineWidth = 5; c.beginPath(); c.moveTo(-23, 9); c.quadraticCurveTo(0, 17, 23, 9); c.stroke(); el(c, -13, -16, 7, 3.4, 'rgba(255,255,255,.45)', -0.4); c.restore(); } }
+    },
+    'Dona Cida': {
+      ola: ['Olá, meu bem. Eu sou a Cida. Que carinha boa você tem! Já comeu hoje?'],
+      oi: ['{nome}, meu bem! Que alegria.', 'Oi, {nome}. Senta, que eu já pego um chá.'],
+      dia: ['Calma, do jeito que eu gosto. Terminei uma manga e comecei outra.', 'Abriu uma flor nova no jardim. Eu dei bom-dia para ela.', 'Procurei os óculos a manhã inteira. Estavam na cabeça, meu bem.'],
+      gosto: ['De chá de camomila e de gente que fica mais um pouquinho.', 'De cor! Quem disse que laranja não combina com lilás não conhece jardim.', 'De tricô. A mão trabalha, e a cabeça passeia.'],
+      rel: ['o Seu Antônio', ['O Antônio dança muito bem. Só que ele acha que ninguém percebeu.', 'Ele me traz uma rosa amarela e diz que “sobrou”. Toda semana sobra uma, veja só.']],
+      mim: ['Esta cidade era só um caminho de terra quando eu cheguei. Plantei a primeira flor da rua, e ela pegou.', 'Quando a casa ficou silenciosa demais, eu aprendi a fazer tricô para dar presente. Nunca mais ficou.', 'Se o Antônio me chamar para dançar, eu vou, {nome}. Mas não conta! Deixa ele tomar coragem.'],
+      gift: { n: 'Cachecol de todas as cores', t: 'Terminei, meu bem! Usei todas as cores do jardim. Se esfriar, você se lembra de mim. Se não esfriar, também.', d: function (c) {
+        const k = ['#e8575e', '#f4a261', '#f2cc4b', '#6fb352', '#3b9fc4', '#8e63d6']; c.save(); rr(c, -34, -30, 68, 26, 13); c.clip(); k.forEach(function (q, i) { rr(c, -34 + i * 11.6, -30, 12, 26, 0, q); }); c.restore();
+        [[-24, 0.12, 42], [2, -0.08, 34]].forEach(function (q) { c.save(); c.translate(q[0] + 10, -10); c.rotate(q[1]); for (let i = 0; i < 6; i++) rr(c, -10, i * q[2] / 6, 20, q[2] / 6 + 0.6, 0, k[(i + (q[2] > 40 ? 0 : 3)) % 6]); for (let i = 0; i < 5; i++) ln(c, [[-8 + i * 4, q[2]], [-8 + i * 4, q[2] + 6]], 1.8, '#fff3da'); c.restore(); });
+        c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(-28, -21); c.quadraticCurveTo(0, -14, 28, -21); c.stroke(); } }
+    },
+    'Igor': {
+      ola: ['Saudações, viajante! Igor, cavaleiro destas ruas. Nas horas vagas eu só leio.'],
+      oi: ['{nome}, nobre companhia! Que novas trazes?', '{nome}! O reino estava muito parado sem você.'],
+      dia: ['Escrevi três páginas e apaguei quatro. Não sei como isso é possível.', 'Enfrentei um terrível monstro: a louça do jantar.', 'Vi uma nuvem com forma de dragão. Fiz reverência, por educação.'],
+      gosto: ['De histórias em que o dragão é bonzinho e ninguém acredita.', 'De jogo de tabuleiro. Eu nunca trapaceio. Eu interpreto as regras.', 'De capa. Toda roupa melhora com uma capa.'],
+      rel: ['a Lara', ['Ela desenha o mapa do meu reino. Sem ela, os meus cavaleiros viveriam perdidos.', 'A Lara diz que voar é melhor do que montar dragão. A gente discute isso desde a escola.']],
+      mim: ['Eu invento coragem nas histórias porque, na vida, às vezes falta. Aí eu leio de novo e pego um pouco emprestada.', 'Na escola riam da minha espada de papelão. A Lara fez uma para ela no dia seguinte, e ninguém riu mais.', 'Coloquei você no meu livro, {nome}. É quem abre o castelo sem porta. Eu só não conto como.'],
+      gift: { n: 'Escudo do reino', t: 'De joelhos! Brincadeira, fica de pé. {nome}, este escudo é de quem defende o reino. Eu mesmo pintei.', d: function (c) {
+        const p = function (k) { c.beginPath(); c.moveTo(0, -36 * k); c.quadraticCurveTo(18 * k, -26 * k, 32 * k, -28 * k); c.quadraticCurveTo(34 * k, 14 * k, 0, 38 * k); c.quadraticCurveTo(-34 * k, 14 * k, -32 * k, -28 * k); c.quadraticCurveTo(-18 * k, -26 * k, 0, -36 * k); c.closePath(); };
+        c.fillStyle = '#e0b04a'; p(1); c.fill(); c.save(); p(0.87); c.clip(); rr(c, -34, -36, 34, 76, 0, '#7b5cd6'); rr(c, 0, -36, 34, 76, 0, '#3f7fd0'); c.restore(); star(c, 0, -3, 17, '#ffe58a'); [[-24, -21], [24, -21], [0, 30]].forEach(function (q) { el(c, q[0], q[1], 2.4, 2.4, '#fff3da'); }); } }
+    },
+    'Lara': {
+      ola: ['Oi. Eu sou a Lara. Fica um pouquinho aí? Tem um passarinho atrás de você, e eu estou desenhando.'],
+      oi: ['Oi, {nome}. Estava pensando em você.', '{nome}! Olha aquela nuvem comigo.'],
+      dia: ['Tranquila. O céu mudou de cor cinco vezes, e eu anotei todas.', 'Acabou o meu lápis azul. Hoje o céu vai ser roxo.', 'Fiquei uma hora parada, e um pardal pousou no meu sapato.'],
+      gosto: ['De altura. Qualquer telhado já serve.', 'Do som que fica quando os pássaros voam todos juntos.', 'De caderno novo. A primeira folha me dá medo e vontade ao mesmo tempo.'],
+      rel: ['a Paula', ['A Paula ocupa o silêncio para eu poder pensar. Funciona muito bem.', 'Ela me fez subir no palco uma vez. Eu segurei o pandeiro e não toquei. Foi perfeito.']],
+      mim: ['Eu sonho que estou voando quase toda noite. Acordo e fico olhando para o teto, meio decepcionada.', 'Tenho uma caixa de desenhos que nunca mostrei para ninguém. Talvez eu mostre para você.', 'Mostrei a caixa inteira para você, {nome}. Doeu bem menos do que eu pensava. Obrigada por não ter pressa.'],
+      gift: { n: 'Desenho nas nuvens', t: 'Este era o último desenho da caixa. É a gente, {nome}, sentada numa nuvem. Já pode sair da caixa, porque agora é seu.', d: function (c) {
+        rr(c, -38, -31, 76, 62, 4, '#b98a52'); rr(c, -32, -25, 64, 50, 1, '#a9dbf5'); el(c, 20, -14, 7, 7, '#ffe27a'); [[-14, 13, 13], [2, 9, 16], [18, 14, 12]].forEach(function (q) { el(c, q[0], q[1], q[2], q[2] * 0.62, '#fff'); });
+        [[-7, '#e85d8a', '#1b1b1f'], [10, '#7b5cd6', '#6b3f24']].forEach(function (q) { rr(c, q[0] - 4.5, -8, 9, 13, 4, q[1]); el(c, q[0], -12, 4.8, 4.8, '#d99a6c'); c.fillStyle = q[2]; c.beginPath(); c.arc(q[0], -13, 5.2, Math.PI, 0); c.fill(); });
+        ln(c, [[-27, -15], [-23, -18], [-20, -15], [-17, -18], [-13, -15]], 1.6, '#33415c'); } }
+    },
+    'Fábio': {
+      ola: ['Fala! Fábio. Já aqueceu hoje? Não? Vem, dez polichinelos, é rapidinho!'],
+      oi: ['{nome}! Pront{o} ou não, já valeu a corrida!', 'Fala, {nome}! Hoje eu ganho de você.'],
+      dia: ['Corri a orla duas vezes. Na segunda foi porque um cachorro quis brincar.', 'Fiz um suco de couve com maçã. A maçã pediu socorro.', 'Treinei pesado! Depois dormi na rede. Descanso faz parte.'],
+      gosto: ['De ganhar! E de quase ganhar também, porque aí tem revanche.', 'De qualquer coisa gelada. Eu durmo pensando em neve.', 'De acordar antes do Sol e ficar esperando por ele, só para poder dizer que ganhei.'],
+      rel: ['a Júlia', ['Ela corre de chinelo, {nome}. DE CHINELO. E ganha.', 'A Júlia tem uma foto minha com medo de água-viva. Se você vir, não é o que parece.']],
+      mim: ['Já fiquei em último numa corrida. Foi a única em que a minha avó pôde ir, e ela gritou como se fosse primeiro lugar.', 'Guardo moedas num pote escrito “neve”. Já dá para comprar as luvas.', 'Quando eu for ver a neve, você vai comigo, {nome}. Vou precisar de alguém para acertar com a primeira bola.'],
+      gift: { n: 'Medalha da orla', t: 'Esta foi a primeira medalha que eu ganhei, {nome}. Fica com você. Assim eu tenho motivo para ganhar outra!', d: function (c) {
+        pl(c, [[-20, -38], [-6, -38], [6, -4], [-6, 2]], '#3b82c4'); pl(c, [[20, -38], [6, -38], [-6, -4], [6, 2]], '#e8575e'); el(c, 0, 15, 23, 23, '#c98a1e'); el(c, 0, 14, 21, 21, '#ffd15c'); c.strokeStyle = '#e0a52e'; c.lineWidth = 2; c.beginPath(); c.arc(0, 14, 16.5, 0, TAU); c.stroke(); star(c, 0, 14, 12, '#fff3c4'); el(c, -9, 3, 5, 2.6, 'rgba(255,255,255,.6)', -0.6); } }
+    },
+    'Helena': {
+      ola: ['Opa! Helena. Se ouvir um “sai da frente!”, provavelmente sou eu.'],
+      oi: ['{nome}! Quer me ver fazer uma curva fechada?', 'Oi, {nome}! Chegou a minha torcida oficial.'],
+      dia: ['Bati o meu recorde na ladeira. E quase bati numa lata de lixo.', 'Estou lixando as rodas para pintar de novo. Tenho tinta até no cotovelo.', 'Desenhei um mapa de todas as rampas da cidade. Faltam onze para ficar bom.'],
+      gosto: ['De descer rápido e de vento no rosto. A subida é o preço.', 'De tinta. Se ficar parado perto de mim, eu pinto.', 'De calçada lisa. Parece pouco, mas muda o dia inteiro.'],
+      rel: ['a Bianca', ['O carrinho do bebê e a minha cadeira usam as mesmas rampas. Eu e a Bianca temos uma lista de reclamações enorme.', 'O bebê da Bianca ri toda vez que eu freio de lado. É o meu maior fã.']],
+      mim: ['Tem gente que fala comigo devagar, como se eu não entendesse. Você nunca fez isso, e eu reparei.', 'Escrevi nove cartas pedindo aquela rampa. Na oitava eu chorei de raiva. Na nona eu desenhei.', 'Quero organizar uma corrida para todo mundo: rodas, pés e carrinho de bebê. Você dá a largada, {nome}?'],
+      gift: { n: 'Campainha dourada', t: 'Era a campainha da minha primeira cadeira, {nome}. Já abriu muito caminho. Toca bem alto!', d: function (c) {
+        el(c, 0, 33, 28, 5, 'rgba(60,40,90,.25)'); rr(c, -9, 18, 18, 14, 3, '#5b6478'); rr(c, -28, 10, 56, 10, 5, '#b67d17'); c.fillStyle = '#ffc93c'; c.beginPath(); c.arc(0, 11, 27, Math.PI, 0); c.closePath(); c.fill(); c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(-12, -3, 4, 10, 0.6, 0, TAU); c.fill();
+        el(c, 0, -17, 5, 4, '#b67d17'); ln(c, [[24, 6], [37, -1]], 4.5, '#5b6478'); el(c, 38, -2, 5, 5, '#e8575e'); [[-34, -14, -42, -19], [-27, -26, -32, -34], [34, -18, 42, -24]].forEach(function (q) { ln(c, [[q[0], q[1]], [q[2], q[3]]], 3, '#9b5de5'); }); } }
+    },
+    'Bianca': {
+      ola: ['Oi! Eu sou a Bianca. E este aqui é o meu filho. Pode falar, ele só acorda quando eu sento.'],
+      oi: ['Oi, {nome}! Olha, filho, quem chegou!', '{nome}! Ele já está sorrindo para você.'],
+      dia: ['Dormi quatro horas seguidas! Estou me sentindo uma rainha.', 'Ele jogou a bola do berço dezessete vezes. Eu busquei dezoito, não sei como.', 'Saí com as meias trocadas e só percebi agora. As dele estão certas.'],
+      gosto: ['De caminhar sem pressa. Ele gosta do balanço, e eu gosto das vitrines.', 'De soneca. A dele e a minha, de preferência ao mesmo tempo.', 'De música baixinha. Já inventei letra para tudo, até para trocar fralda.'],
+      rel: ['a Helena', ['A Helena deu uma volta com ele no colo, bem devagarinho. Ele pediu mais do jeito dele: gritando.', 'Quando as rampas estão bloqueadas, a Helena resolve ou reclama. As duas coisas ela faz muito bem.']],
+      mim: ['Às vezes eu fico com medo de não dar conta. Aí ele segura o meu dedo, e eu dou.', 'Antes dele eu cantava num coral. Agora canto para uma pessoa só, e nunca tive um público tão bom.', 'Ele dá tchauzinho quando você vai embora, {nome}. Para mais ninguém. Eu fico até com ciúme.'],
+      gift: { n: 'Móbile de estrelas', t: 'Foi com este móbile que ele dormiu a primeira noite inteira. Agora ele prefere a bola, e eu quero que fique com você, {nome}.', d: function (c) {
+        ln(c, [[0, -40], [0, -26]], 2, '#8a6a45'); c.strokeStyle = '#c8a06a'; c.lineWidth = 5; c.beginPath(); c.moveTo(-32, -18); c.quadraticCurveTo(0, -34, 32, -18); c.stroke(); [[-30, 8, '#ffe27a'], [-10, 24, '#ff9cc0'], [11, 12, '#8fd6f2'], [30, 27, '#b9a2f2']].forEach(function (q) { ln(c, [[q[0], -19 - (32 - Math.abs(q[0])) * 0.18], [q[0], q[1]]], 1.4, '#8a6a45'); star(c, q[0], q[1], 10.5, q[2]); }); } }
+    },
+    'Rafael': {
+      ola: ['Olá! Rafael. Desculpa a pressa, estou organizando a semana. E a que vem depois dela.'],
+      oi: ['Oi, {nome}! Estava na hora de um café.', '{nome}, que bom. Tenho uma novidade e dez minutos livres.'],
+      dia: ['Fiz uma lista das minhas listas. Estou mais calmo.', 'O Gustavo arrumou a estante por “energia do livro”. Não acho mais nada.', 'Terminei um romance e chorei no ônibus. Uma senhora me ofereceu bala.'],
+      gosto: ['De café sem açúcar e de livro com final feliz. Um equilibra o outro.', 'De mesa posta. Pode ser pão com manteiga, mas com vela acesa.', 'De carta escrita à mão. Eu guardo todas, até bilhete de geladeira.'],
+      rel: ['o Gustavo', ['Ele deixa a luz acesa, a porta aberta e o meu dia melhor.', 'O Gustavo diz que me conheceu por acaso. Ninguém derruba tanto café por acaso.']],
+      mim: ['Sou organizado assim porque já tive uma época bem confusa. Lista era o que me segurava. Agora é só mania.', 'Quando pusemos a bandeira na frente de casa, eu fiquei com medo do que iam dizer. No dia seguinte, a Dona Cida deixou um bolo na porta.', 'Quero fazer uma festa para os vizinhos lá em casa, {nome}. Você está no topo da lista. Sim, tem uma lista.'],
+      gift: { n: 'Xícara pintada à mão', t: 'Eu mesmo pintei, {nome}. É igual às lá de casa, para você saber que tem lugar na nossa mesa.', d: function (c) {
+        el(c, 0, 30, 34, 7, '#dfe6f2'); el(c, 0, 28, 24, 4, '#b9c4d8'); c.strokeStyle = '#fff'; c.lineWidth = 7; c.beginPath(); c.arc(24, 4, 11, -1.3, 1.5); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-26, -14); c.lineTo(26, -14); c.quadraticCurveTo(25, 28, 8, 28); c.lineTo(-8, 28); c.quadraticCurveTo(-25, 28, -26, -14); c.fill();
+        c.save(); c.clip(); ['#e8575e', '#f4a261', '#f2cc4b', '#6fb352', '#3b9fc4', '#8e63d6'].forEach(function (q, i) { rr(c, -30, -3 + i * 3, 60, 3.2, 0, q); }); c.restore(); el(c, 0, -14, 26, 6, '#eef2f9'); el(c, 0, -13.5, 22, 4.4, '#6b3f24');
+        [[-8, 0], [6, 2]].forEach(function (q) { c.strokeStyle = 'rgba(150,160,185,.8)'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0], -23); c.bezierCurveTo(q[0] - 7, -29, q[0] + 7, -33, q[0], -40 + q[1]); c.stroke(); }); } }
+    },
+    'Gustavo': {
+      ola: ['Oi! Gustavo. Espera, eu estava indo para algum lugar… Esqueci. Oi!'],
+      oi: ['{nome}! Que sorte te encontrar. Eu estava perdido.', 'Oi, {nome}! Você está com fome? Eu cozinhei. Tenha coragem.'],
+      dia: ['Bem! Só pus sal no café uma vez hoje.', 'Saí para comprar tomate e voltei com um moletom. E sem o tomate.', 'Inventei um molho novo. O nome ainda é “ops”.'],
+      gosto: ['De cozinhar com música alta. É por isso que eu não ouço o forno apitar.', 'De moletom quentinho. Tenho cinco. O Rafael acha que são quatro.', 'De fazer surpresa. O difícil é não contar antes.'],
+      rel: ['o Rafael', ['Ele deixa bilhete na geladeira: “olhe para a frente”. Eu bati na geladeira lendo o bilhete.', 'O Rafael lembra de tudo, e eu não esqueço dele. Está ótimo assim.']],
+      mim: ['Eu finjo que o café caiu sem querer naquele dia. Foi sem querer mesmo. Mas eu ia dar um jeito de falar com ele.', 'Aprendi a cozinhar com a minha avó, por telefone. Ela dizia “até ficar bonito”. Nunca disse quantos minutos.', 'Estou juntando para levar o Rafael de volta ao lugar onde a gente passou as primeiras férias. É segredo, {nome}, e eu só confio em você.'],
+      gift: { n: 'Pote de biscoitos', t: 'Fiz com a receita da minha avó, {nome}, “até ficar bonito”. E desta vez eu ouvi o forno apitar!', d: function (c) {
+        el(c, 0, 36, 28, 5, 'rgba(60,40,90,.25)'); rr(c, -26, -20, 52, 56, 11, 'rgba(190,226,240,.85)'); [[-13, 24], [10, 25], [-3, 12], [15, 10], [-15, 6], [3, -3]].forEach(function (q, i) { el(c, q[0], q[1], 10, 8.5, i % 2 ? '#d99a52' : '#c98440'); [[-3, -2], [3, 1], [-1, 4]].forEach(function (k) { el(c, q[0] + k[0], q[1] + k[1], 1.5, 1.5, '#5a3216'); }); });
+        rr(c, -29, -32, 58, 14, 5, '#e8575e'); rr(c, -29, -24, 58, 4, 0, '#b83c48'); el(c, 0, -34, 6, 5, '#b83c48'); rr(c, -21, -10, 5, 32, 2.5, 'rgba(255,255,255,.6)'); } }
+    }
+  };
+  const HERO = ['Olha só, {o} {heroi} em pessoa! Posso ajudar em alguma coisa?', 'Nossa, você é de verdade! Obrigad{g} por cuidar da cidade.'];
+  const HEROBYE = ['Pode ir, a cidade precisa de você!', 'Vou contar para todo mundo que eu falei com você!'];
+  const WAVE = [['Oi, {nome}!', 'Tudo bem, {nome}?'], ['{nome}! Que bom te ver!', 'Ei, {nome}! Vem conversar!'], ['{nome}!!! Vem cá!', 'Chegou {nome}! Agora o dia ficou bom.']];
+  G.AmigosText = { D: D, HERO: HERO, HEROBYE: HEROBYE, WAVE: WAVE };
+})(window.Game = window.Game || {});
+</script>
+<script>
+/* AMIZADE COM OS MORADORES (G.Amigos) — só no Roleplay. Vale para as 14 pessoas de G.AmigosText.
+   O Caio tem a amizade dele em G.Friend, que não muda; a Margot fica de fora.
+   Toque de perto em alguém para conversar. A amizade cresce com conversa (até 3 pontos por dia do jogo e por pessoa), com respostas no
+   celular (2 pontos, até 2 vezes por dia) e com pedidos atendidos (8 pontos). Nunca diminui. NEED = pontos de cada um dos 5 corações.
+   Níveis: 1 coração Conhecido · 3 Amigo (conta coisas pessoais) · 5 Melhor amigo (dá um presente, que fica no perfil em Contatos).
+   Salvo em S.progress.amigos = { p: { nome: pontos }, d: { nome: [dia, conversas, respostas] }, s: { 'nome:assunto': próxima fala },
+   m: { nome: 1 } já conversou, g: { nome: quando } presentes, day, c (segundos do dia de agora) }. */
+(function (G) {
+  'use strict';
+  const S = G.State, X = G.AmigosText, h = G.Dom.h, TAU = Math.PI * 2;
+  const NEED = [2, 6, 12, 20, 30], DAY = 360, TALK_MAX = 3, PHONE_MAX = 2, TALK_D = 120, OLD_MAX = 20;
+  let dlg = null, root = null, ready = false, near = null, chk = 0, waveCd = 6, mark = 0, lastK = null, later = [];
+  const waved = new WeakMap();
+
+  function on() { return !!(G.Mode && G.Mode.is('roleplay') && S.progress && G.NPC && !(G.Evolution && (G.Evolution.inToca() || G.Evolution.era() !== 'present'))); }
+  function save() { G.Events.emit('progress:changed', {}); }
+  function A() {
+    let a = S.progress.amigos; if (a && a.p && a.d && a.s && a.m && a.g) return a;
+    a = S.progress.amigos = Object.assign({ day: 0, c: 0 }, a && typeof a === 'object' ? a : {}); const novo = !a.p;
+    ['p', 'd', 's', 'm', 'g'].forEach(function (k) { if (!a[k] || typeof a[k] !== 'object') a[k] = {}; });
+    if (novo) {   // quem ela já ajudou antes desta parte não começa do zero
+      const dn = (S.progress.requests && S.progress.requests.done) || {};
+      G.Requests.DEF.forEach(function (d) { if (X.D[d.who] && dn[d.id]) a.p[d.who] = Math.min(OLD_MAX, 8 * dn[d.id]); });
+    }
+    return a;
+  }
+  function has(name) { return !!X.D[name]; }
+  function npc(name) { return G.NPC.list().filter(function (n) { return n.name === name; })[0]; }
+  function pts(name) { return A().p[name] || 0; }
+  function hearts(name) { const p = pts(name); return NEED.filter(function (q) { return p >= q; }).length; }
+  function g(name) { const n = npc(name); return n && n.look && n.look.gender === 'f' ? 'a' : 'o'; }
+  function he() { return !!(S.civilLook && S.civilLook.gender === 'm'); }
+  function level(name) { const q = hearts(name), k = g(name); return q >= 5 ? 'Melhor amig' + k : q >= 3 ? 'Amig' + k : q >= 1 ? 'Conhecid' + k : 'Ainda não se conhecem'; }
+  function row(name) { const q = hearts(name); return '❤️'.repeat(q) + '🤍'.repeat(5 - q); }
+  function fmt(s, name) { const m = { nome: S.name || 'amiga', o: he() ? 'o' : 'a', heroi: he() ? 'herói' : 'heroína', ele: he() ? 'ele' : 'ela', g: g(name) }; s = s.replace(/\{(\w+)\}/g, function (q, k) { return m[k] !== undefined ? m[k] : q; }); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function one(L) { return L[Math.floor(Math.random() * L.length)]; }
+  function knows(n) { return !!((G.Secret && G.Secret.knows(n)) || n.gfHero); }
+  function secret(n) { return S.identity === 'hero' && !knows(n); }   // para esta pessoa, ela é só a heroína
+  function hidden() { return !!((G.Pretension && G.Pretension.hidden()) || (G.Illusion && G.Illusion.invisible())); }
+  function dist(n) { return Math.hypot(n.x - S.player.x, n.y - S.player.y); }
+  function today(name) { const a = A(), d = a.d[name]; return d && d[0] === a.day ? d : (a.d[name] = [a.day, 0, 0]); }
+
+  /* ---------- pontos ---------- */
+  function add(name, v, wait) {
+    const a = A(), b = hearts(name); a.p[name] = Math.min(NEED[4], pts(name) + v); const q = hearts(name); save(); if (q === b) return;
+    const k = g(name), t = q === 1 ? 'Você e ' + name + ' agora se conhecem.' : q === 3 ? name + ' agora é ' + (k === 'a' ? 'sua amiga!' : 'seu amigo!') : q === 5 ? name + ' agora é ' + (k === 'a' ? 'sua melhor amiga!' : 'seu melhor amigo!') : 'A amizade com ' + name + ' cresceu.';
+    const show = function () { const n = npc(name); if (n && G.React.able(n) && dist(n) < 500) burst(n); if (G.sfx) G.sfx('trophy'); if (dlg && dlg.n.name === name) { dlg.note = '❤️ ' + t; } else G.Dom.toast('❤️ ' + t, 3000); };
+    if (wait) later.push({ t: wait, fn: show }); else show();
+  }
+  function burst(n) { for (let i = 0; i < 12; i++) { const r = i / 12 * TAU; G.Fx.spawn({ x: n.x + Math.cos(r) * 14, y: n.y - 34 + Math.sin(r) * 16, vx: Math.cos(r) * 32, vy: Math.sin(r) * 28 - 24, life: 0.9, size: 2.6, color: i % 2 ? '#ff6f91' : '#ffd1dc', shape: 'star', spin: 3 }); } }
+  function talked(name) { const d = today(name); if (d[1] >= TALK_MAX) return; d[1]++; add(name, 1); }
+  G.Events.on('phone:answer', function (e) { if (!e || !has(e.name) || !on()) return; const d = today(e.name); if (d[2] >= PHONE_MAX) return; d[2]++; add(e.name, 2, 1.2); });
+  G.Events.on('creation:solved', function (e) {
+    const id = e ? String(e.challenge) : ''; if (id.indexOf('pedido-') !== 0 || !on()) return;
+    const d = G.Requests.DEF.filter(function (q) { return q.id === id.slice(7); })[0]; if (d && has(d.who)) add(d.who, 8, 8.5);   // depois dos avisos do próprio pedido
+  });
+
+  /* ---------- conversa ---------- */
+  function css() {
+    const s = document.createElement('style');
+    s.textContent = '#am-ov{position:fixed;left:0;right:0;bottom:0;z-index:58;display:flex;justify-content:center;padding:8px calc(10px + var(--safe-r,0px)) calc(8px + var(--safe-b,0px)) calc(10px + var(--safe-l,0px));pointer-events:none}#am-ov[hidden]{display:none}' +
+      '.am-card{pointer-events:auto;width:min(560px,100%);max-height:calc(100vh - 16px);overflow:auto;box-sizing:border-box;background:rgba(26,19,48,.97);border:1px solid var(--line);border-radius:16px;padding:12px;color:var(--ink);display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 30px rgba(0,0,0,.5)}' +
+      '.am-hd{display:flex;align-items:center;gap:10px}.am-hd img{border-radius:50%;flex:none}.am-hd b{font-size:16px;flex:1;min-width:0}.am-hd span{text-align:right;font-size:13px;line-height:1.35}' +
+      '.am-tx{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.4;min-height:42px;display:flex;align-items:center;gap:12px}.am-tx canvas{flex:none}.am-tx p{margin:0}' +
+      '.am-nt{font-size:13px;line-height:1.35;margin:0;color:#ffd1dc}' +
+      '.am-op{display:grid;grid-template-columns:1fr 1fr;gap:6px}.am-op button{font:inherit;font-size:14px;line-height:1.25;text-align:left;min-height:42px;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer}.am-op button:active{background:rgba(255,255,255,.16)}.am-op button[disabled]{color:rgba(255,255,255,.72);border-style:dashed;cursor:default}.am-op button.wide{grid-column:1/-1}' +
+      '@media (max-width:480px){.am-op{grid-template-columns:1fr}}@media (min-width:700px) and (max-height:560px){.am-card{width:min(720px,100%);padding:10px 12px;gap:7px}.am-op{grid-template-columns:1fr 1fr 1fr}.am-op button.wide{grid-column:auto}}.am-gift{border-radius:12px;background:#f3ecff}';
+    document.head.appendChild(s);
+  }
+  function giftEl(name, size) {
+    const k = Math.min(3, window.devicePixelRatio || 1), c = document.createElement('canvas'); c.width = c.height = Math.round(size * k); c.style.width = c.style.height = size + 'px'; c.className = 'am-gift'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', X.D[name].gift.n);
+    const x = c.getContext('2d'); x.scale(size * k / 100, size * k / 100); x.translate(50, 50); X.D[name].gift.d(x); return c;
+  }
+  function render(text, opts, gift) {
+    if (!root) { root = h('div', { id: 'am-ov', hidden: true, role: 'dialog', 'aria-label': 'Conversa' }); document.body.appendChild(root); }
+    const n = dlg.n, s = secret(n), nt = dlg.note; dlg.note = null; root.hidden = false; root.textContent = '';
+    root.appendChild(h('div', { class: 'am-card' }, [
+      h('div', { class: 'am-hd' }, [G.Phone.face(n.name, 40), h('b', { text: n.name }), s ? null : h('span', {}, [h('div', { text: row(n.name) }), h('div', { text: level(n.name) })])]),
+      h('div', { class: 'am-tx' }, [gift ? giftEl(n.name, 92) : null, h('p', { text: text })]), nt ? h('p', { class: 'am-nt', role: 'status', text: nt }) : null,
+      h('div', { class: 'am-op' }, opts.map(function (o) { return h('button', { type: 'button', class: o[2] || '', disabled: !o[1], text: o[0], onclick: o[1] || null }); }))]));
+  }
+  function next(name, key, L) { const a = A(), k = name + ':' + key, i = (a.s[k] || 0) % L.length; a.s[k] = i + 1; return fmt(L[i], name); }   // as falas vêm em ordem, sem repetir até acabar
+  function menu(text, gift) {
+    const n = dlg.n, name = n.name, T = X.D[name], q = hearts(name);
+    const ask = function (key, L) { return function () { const s = next(name, key, L); talked(name); if (!dlg.note && today(name)[1] >= TALK_MAX && !dlg.full) { dlg.full = true; if (hearts(name) < 5) dlg.note = 'Vocês já conversaram bastante hoje. A amizade volta a crescer amanhã.'; } menu(s); }; };
+    render(text, [['💬 Como vão as coisas?', ask('dia', T.dia)], ['⭐ Do que você gosta?', ask('gosto', T.gosto)], ['👥 E ' + T.rel[0] + '?', ask('rel', T.rel[1])],
+      q >= 3 ? ['💛 Me conta algo seu', ask('mim', T.mim.slice(0, q - 2))] : ['🔒 Algo pessoal (3 corações)', null], ['👋 Tchau', close, 'wide']], gift);
+  }
+  function heroMenu(text) {   // sem saber quem ela é, a conversa é com {o} {heroi}: não mexe na amizade
+    const name = dlg.n.name, T = X.D[name];
+    render(text, [['💬 Tudo bem por aqui?', function () { heroMenu(next(name, 'dia', T.dia)); }], ['👋 Tchau', function () { const n = dlg.n; close(); G.React.say(n, fmt(one(X.HEROBYE), name), 2.6); }]]);
+  }
+  function open(n) {
+    if (!n || dlg || S.busy || S.menu || !has(n.name)) return false;
+    if (n.req && n.req.ph === 'go') { G.React.say(n, 'Agora não posso parar, estou com um problema!', 2.6); return false; }
+    const name = n.name, T = X.D[name], a = A(), p = G.Phone.data();
+    dlg = { n: n, wait: n.wait, full: today(name)[1] >= TALK_MAX }; S.busy = true; G.Input.clear(); S.player.vx = S.player.vy = 0; S.player.moving = false; near = null; hold();
+    if (n.req && n.req.ph === 'open') { const s = fmt(n.req.d.ask, name); secret(n) ? heroMenu(s) : menu(s); return true; }
+    if (secret(n)) { heroMenu(fmt(one(X.HERO), name)); return true; }
+    if (!p.met[name]) p.met[name] = Date.now();
+    if (!a.m[name]) { a.m[name] = 1; add(name, NEED[0]); menu(fmt(T.ola[0], name)); return true; }
+    if (hearts(name) >= 5 && !a.g[name]) { a.g[name] = Date.now(); save(); if (G.sfx) G.sfx('trophy'); burst(n); dlg.note = '🎁 Você ganhou: ' + T.gift.n + '. Está guardado no perfil de ' + name + ', em Contatos.'; menu(fmt(T.gift.t, name), true); return true; }
+    menu((S.identity === 'hero' ? '(baixinho) ' : '') + fmt(one(T.oi), name)); return true;
+  }
+  function close() {
+    if (!dlg) return; const n = dlg.n; n.wait = dlg.wait > 0 && dlg.wait < 100 ? dlg.wait : 0.4; waved.set(n, S.time);
+    dlg = null; S.busy = false; if (root) root.hidden = true; save();
+  }
+  function hold() { const n = dlg.n, p = S.player, dx = p.x - n.x, dy = p.y - n.y; n.facing = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down'); n.moving = false; n.detour = null; n.wait = 999; }
+
+  /* ---------- toque, aceno e ciclo ---------- */
+  function touchable() {   // com joia ativa ou mira aberta, o toque é do poder
+    if (S.busy || S.menu || dlg || !on() || hidden() || (G.MyHome && G.MyHome.inside())) return false;
+    if ((G.Action && G.Action.armed()) || (G.Destruction && G.Destruction.aiming()) || (G.Protection && G.Protection.aiming()) || (G.Perfection && G.Perfection.aiming())) return false;
+    return !(S.identity === 'hero' && ((G.Transmission && G.Transmission.picking()) || (G.Jewels && G.Jewels.activeAll().length)));
+  }
+  function init() {
+    css();
+    document.getElementById('game').addEventListener('pointerdown', function (e) {
+      if (!touchable()) return;
+      const r = e.target.getBoundingClientRect(), cam = G.Camera.cam, z = cam.zoom * (1 + cam.pulse), n = G.NPC.at(cam.x + (e.clientX - r.left) / z, cam.y + (e.clientY - r.top) / z);
+      if (!n || !has(n.name) || !G.React.able(n)) return;
+      if (dist(n) > TALK_D) { G.Dom.toast('Chegue mais perto de ' + n.name + ' para conversar.', 2200); return; }
+      if (G.Nav.clear(S.player, n)) open(n);
+    });
+    G.Events.on('key:down', function (e) { if (dlg && e.code === 'Escape' && !e.repeat) close(); });
+  }
+  function busyTalk(n) { return !!(G.Talk && G.Talk.active().some(function (c) { return c.a === n || c.b === n; })); }
+  function update(dt) {
+    if (!ready && G.Mode && G.Mode.is('roleplay') && G.NPC && G.NPC.list().length) { ready = true; init(); }
+    if (dlg && (!on() || G.NPC.list().indexOf(dlg.n) < 0 || !G.React.able(dlg.n))) close();
+    if (!on()) { near = null; return; }
+    if (dlg) hold();
+    mark += dt; const a = A(); a.c += dt;   // um dia do jogo; sem o ciclo ligado, conta o mesmo tempo
+    const cyc = G.DayNight && G.DayNight.enabled() ? Math.floor(G.DayNight.time() / G.DayNight.CYCLE) : null, turn = cyc !== null && lastK !== null && cyc > lastK; lastK = cyc;
+    if (turn || a.c >= DAY) { a.day++; a.c = 0; }
+    for (let i = later.length - 1; i >= 0; i--) { later[i].t -= dt; if (later[i].t <= 0) { const f = later[i].fn; later.splice(i, 1); f(); } }
+    waveCd -= dt; chk -= dt; if (chk > 0) return; chk = 0.2; near = null; if (!touchable()) return;
+    const L = G.NPC.list().filter(function (n) { return has(n.name) && G.React.able(n) && dist(n) < 160 && !(n.req && n.req.ph !== 'done') && G.Nav.clear(S.player, n); }).sort(function (x, y) { return dist(x) - dist(y); });
+    near = L[0] && dist(L[0]) < TALK_D ? L[0] : null;
+    if (waveCd > 0) return;   // quem já conhece acena e chama pelo nome
+    const w = L.filter(function (n) { return dist(n) > 50 && hearts(n.name) > 0 && !secret(n) && !busyTalk(n) && S.time - (waved.has(n) ? waved.get(n) : -999) > 150 && !G.React.bubbles().some(function (b) { return b.n === n; }); })[0]; if (!w) return;
+    waveCd = 14; waved.set(w, S.time); const q = hearts(w.name); G.React.say(w, fmt(one(X.WAVE[q >= 5 ? 2 : q >= 3 ? 1 : 0]), w.name), 2.6);
+    w.wait = Math.max(w.wait || 0, 1.4); const dx = S.player.x - w.x, dy = S.player.y - w.y; w.facing = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
+  }
+  const bu = G.Guardian.update; G.Guardian.update = function (dt) { bu(dt); if (S.progress) update(dt); };
+  const bo = G.Guardian.drawOverlay; G.Guardian.drawOverlay = function (ctx) {
+    bo(ctx); if (!near || dlg || S.busy || S.menu || busyTalk(near) || G.React.bubbles().some(function (b) { return b.n === near; })) return;
+    ctx.save(); ctx.font = '16px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.globalAlpha *= 0.75 + Math.sin(mark * 4) * 0.25; ctx.fillText('💬', near.x, near.y - 82 + Math.sin(mark * 3) * 2); ctx.restore();
+  };
+  G.Amigos = {
+    has: has, hearts: hearts, level: level, open: open, close: close, add: add, data: A, NEED: NEED, giftEl: giftEl,
+    label: function (name) { return has(name) ? (hearts(name) ? row(name) + ' ' + level(name) : level(name)) : ''; },
+    gift: function (name) { return has(name) && A().g[name] ? X.D[name].gift.n : ''; }
+  };
 })(window.Game = window.Game || {});
 </script>
 </body>
