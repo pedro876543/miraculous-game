@@ -17360,6 +17360,14 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
       [[0, 'Que dia bonito!'], [1, 'Dá até vontade de fazer um piquenique.'], [0, 'Eu levo o suco, você leva os sanduíches.']],
       [[0, 'Esse sol está forte, hein?'], [1, 'Esqueci o protetor solar...'], [0, 'Fica na sombra um pouco.']]
     ],
+    rain: [
+      [[0, 'Essa chuva pegou todo mundo de surpresa.'], [1, 'Eu até que gosto. A cidade fica com outro cheiro.'], [0, 'Fala isso para o meu sapato molhado.']],
+      [[0, 'Cabe mais alguém nesse guarda-chuva?'], [1, 'Cabe, mas um ombro vai ficar de fora.'], [0, 'Pode ser o seu, né?']]
+    ],
+    snow: [
+      [[0, 'Olha só, {B}! Está tudo branco!'], [1, 'Parece que cobriram a cidade com açúcar.'], [0, 'Agora fiquei com fome.']],
+      [[0, 'Vamos fazer um boneco de neve?'], [1, 'Só se eu puder escolher o chapéu.'], [0, 'Fechado. O nariz é por minha conta.']]
+    ],
     dusk: [
       [[0, 'Olha o céu ficando laranja.'], [1, 'O pôr do sol aqui é lindo.'], [0, 'Melhor hora do dia.']],
       [[0, 'Já está escurecendo...'], [1, 'Vou indo antes de ficar tarde.'], [0, 'Cuidado no caminho!']]
@@ -17417,7 +17425,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     if (G.Emotion && near(x, y, 420, function () { return G.Emotion.creatures(); })) opts.push('creature');
     if (G.NPC && G.NPC.paralyzed().some(function (n) { return n !== a && n !== b && Math.hypot(n.x - x, n.y - y) < 320; })) opts.push('paralyzed');
     if (opts.length && Math.random() < 0.65) return opts[Math.floor(Math.random() * opts.length)];
-    const r = Math.random(), ph = G.DayNight ? G.DayNight.phase() : 'day';
+    const r = Math.random(), ph = (G.Clima && G.Clima.talk()) || (G.DayNight ? G.DayNight.phase() : 'day');
     if (r < 0.3) return ph;
     if (r < 0.48) return 'place';
     return 'general';
@@ -24168,7 +24176,8 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     if (G.Reveal && G.Reveal.margot()) L.push(['margot', 'Tem uma mulher de cabelo curto e jaqueta de moto olhando todo mundo de longe. Achei estranho, ' + nm() + '.']);
     if (f.hero > 0) L.push(['hero', k ? 'A cidade só fala d' + (female() ? 'a heroína' : 'o herói') + '! Eu sei de quem é... e minha boca é um túmulo. 🤐' : 'Vi umas luzes por aí... ' + heroWord() + ' apareceu de novo! Dizem que o poder dela vem de joias.']);
     if (f.wreck > 0) L.push(['wreck', 'Tem uns prédios e coisas destruídos por aí. Alguém precisa consertar isso, a vizinhança tá comentando.']);
-    if (night()) L.push(['night', 'Já tá escuro. Anda com cuidado, tem muita coisa estranha acontecendo.']);
+    if (G.Clima && G.Clima.talk()) L.push(['clima', G.Clima.talk() === 'snow' ? 'Tá nevando! A praça ficou toda branquinha. Já tem gente querendo fazer boneco de neve.' : 'Olha essa chuva! Todo mundo abriu o guarda-chuva, e a praça encheu de poças.']);
+    else if (night()) L.push(['night', 'Já tá escuro. Anda com cuidado, tem muita coisa estranha acontecendo.']);
     else L.push(['day', 'O dia tá bonito. Fui ver a praça e a TV tava passando umas coisas aleatórias.']);
     L.push(['calm', 'Por aqui tá tranquilo. Os vizinhos só ficam fofocando sobre tudo.']);
     return L;
@@ -24243,7 +24252,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     else if (first) t = 'Oi, ' + nm() + '! Quanto tempo! Eu moro no bairro ao lado, vim dar uma volta. Pode me perguntar o que quiser sobre a cidade!';
     else if (S.identity === 'hero' && !knows()) t = 'Uau, ' + heroWord() + '! Eu sou seu fã! Você viu a ' + nm() + ' por aí? A gente é amigo.';
     else if (S.identity === 'hero') t = 'Oi, ' + nm() + '... (sussurrando) vi você de uniforme. Tem alguém olhando?';
-    else t = pick(['E aí, ' + nm() + '! Que bom te ver de novo, ' + dear() + '.', night() ? 'Oi, ' + nm() + '! Tá tarde, hein? Tudo bem?' : 'Oi, ' + nm() + '! Dia bom pra passear, né?']);
+    else t = pick(['E aí, ' + nm() + '! Que bom te ver de novo, ' + dear() + '.', G.Clima && G.Clima.talk() ? 'Oi, ' + nm() + '! Que tempo, hein? Bom te ver mesmo assim!' : night() ? 'Oi, ' + nm() + '! Tá tarde, hein? Tudo bem?' : 'Oi, ' + nm() + '! Dia bom pra passear, né?']);
     save(); menu(t);
   }
   function close() {
@@ -24296,7 +24305,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
     else if (!dlg && dist() < TALK_D + 40 && !S.busy) {   // ícone de conversa quando dá para falar com ele
       ctx.save(); ctx.font = '16px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.globalAlpha = 0.75 + Math.sin(mark * 4) * 0.25; ctx.fillText('💬', n.x, n.y - 82 + Math.sin(mark * 3) * 2); ctx.restore(); }
   };
-  G.Friend = { npc: me, open: open, close: close, knows: knows, state: F, dist: dist };
+  G.Friend = { npc: me, open: open, close: close, knows: knows, state: F, dist: dist, greeting: function () { return !!bub; } };
 })(window.Game = window.Game || {});
 
 /* DAR MIRACULOUS A ALGUÉM (Parte 21, Etapa 1) — só no Roleplay.
@@ -26344,7 +26353,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     return null;
   }
   function open(id) {   // abre um pedido (id opcional: usado nos testes)
-    const L = DEF.filter(function (d) { return (id ? d.id === id : recent.indexOf(d.id) < 0) && !live.some(function (m) { return m.d === d; }) && can(npc(d.who)); });
+    const L = DEF.filter(function (d) { return (id ? d.id === id : recent.indexOf(d.id) < 0) && !live.some(function (m) { return m.d === d; }) && !(d.id === 'manta' && G.Clima && !G.Clima.dry()) && can(npc(d.who)); });
     if (!L.length) return null; const d = L[Math.floor(Math.random() * L.length)], n = npc(d.who), s = place(n); if (!s) return null;
     const c = d.c; c.solved = false; c.how = null; c.sa = -1; c.hint = 0; c.def.ax = s.x; c.def.ay = s.y;
     const m = { d: d, c: c, n: n, x: s.x, y: s.y, st: s.st, ph: 'go', t: 0, told: 0, lost: 0 };
@@ -27095,11 +27104,17 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   /* cidade: passos, portas, passarinhos, grilos e a água das fontes */
   let px = null, py = 0, walk = 0, inn = null, nextB = 3, fount = null, water = null, fT = 0;
   function houses() { return [G.MyHome, G.FriendHome, G.HouseCida, G.HouseAzul, G.Bakery, G.School, G.ShopFlor, G.ShopNews].concat(Object.keys((G.Inclusion && G.Inclusion.houses) || {}).map(function (k) { return G.Inclusion.houses[k]; })).some(function (q) { return q && q.inside && q.inside(); }) || (G.Guardian && G.Guardian.playerInside()); }
+  let shower = null;
+  function rainSound(h) {   // chuva: chiado contínuo com gotas; dentro de casa fica abafada
+    const r = S.menu && S.menu !== 'phone' ? 0 : G.Clima ? G.Clima.rain() : 0; if (r <= 0.01 && !shower) return;
+    if (!shower) { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), k = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = E.nb; s.loop = true; f.type = 'lowpass'; f.frequency.value = 4200; k.type = 'highpass'; k.frequency.value = 420; g.gain.value = 0; s.connect(f); f.connect(k); k.connect(g); g.connect(E.sfx); s.start(); shower = { f: f, g: g }; }
+    const t = ctx.currentTime; shower.g.gain.setTargetAtTime(r * (h ? 0.028 : 0.05), t, 0.5); shower.f.frequency.setTargetAtTime(h ? 750 : 4200, t, 0.3); if (r > 0.3 && Math.random() < 0.5) E.drop(t + 0.02, rnd(700, 1900), (h ? 0.006 : 0.014) * r);
+  }
   function city(dt) {
     if (!live() || !G.Mode || (G.Turns && G.Turns.active())) return; const p = S.player; if (px === null) { px = p.x; py = p.y; }
     const d = Math.hypot(p.x - px, p.y - py); px = p.x; py = p.y; if (d > 0 && d < 40 && !S.busy && !(G.Passion && G.Passion.floating && G.Passion.floating())) { walk += d; if (walk > 46) { walk = 0; const tl = G.World.tileAt ? G.World.tileAt(p.x, p.y) : 1, T = G.Tiles; sfx('step', { k: inn || tl === T.WOOD ? 'wood' : tl === T.GRASS ? 'grass' : tl === T.SAND || tl === T.PATH ? 'sand' : 'stone' }); } }
-    fT -= dt; if (fT > 0) return; fT = 0.2; const h = !!houses(); if (inn !== null && h !== inn) sfx('door'); inn = h;
-    const dk = G.DayNight ? G.DayNight.dark() : 0; nextB -= 0.2; if (nextB <= 0) { nextB = dk > 0.6 ? rnd(1.6, 4) : rnd(2.5, 8); if (!inn && !S.menu) sfx(dk > 0.6 ? 'cricket' : 'bird'); }
+    fT -= dt; if (fT > 0) return; fT = 0.2; const h = !!houses(); if (inn !== null && h !== inn) sfx('door'); inn = h; rainSound(h);
+    const dk = G.DayNight ? G.DayNight.dark() : 0; nextB -= 0.2; if (nextB <= 0) { nextB = dk > 0.6 ? rnd(1.6, 4) : rnd(2.5, 8); if (!inn && !S.menu && !(G.Clima && G.Clima.wet())) sfx(dk > 0.6 ? 'cricket' : 'bird'); }
     if (!fount) fount = G.World.objects().filter(function (o) { return o.kind === 'fountain'; }); let m = 1e9; fount.forEach(function (o) { m = Math.min(m, Math.hypot(o.x - p.x, o.y - p.y)); });
     const v = inn || S.menu ? 0 : Math.pow(Math.max(0, 1 - m / 300), 2) * 0.13; if (v > 0 && !water) { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = E.nb; s.loop = true; f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 0.5; g.gain.value = 0; s.connect(f); f.connect(g); g.connect(E.sfx); s.start(); water = { s: s, g: g }; }
     if (water) { water.g.gain.setTargetAtTime(v, ctx.currentTime, 0.3); if (v > 0.03 && Math.random() < 0.5) E.drop(ctx.currentTime + 0.02, rnd(500, 1400), v * 0.35); }
@@ -27192,7 +27207,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
      abertura e resposta: um texto ou uma lista (vira vários balões) · ação 'go': marca a pessoa no mapa; depois vêm a fala da chegada e a mensagem de despedida
      '#pic:tipo/id/como' manda uma foto (os mesmos desenhos da Gazeta) · no grupo, cada fala é [quem, texto]
      condições: d = de dia · n = à noite · u = só quem NÃO sabe do segredo · k = só quem sabe · h = fala do assunto "quem é a heroína"
-                1 = uma vez só · met / nomet = já falou ou ainda não falou com o Guardião · r:pato = depois desse pedido
+                1 = uma vez só · semneve = antes da primeira neve · met / nomet = já falou ou ainda não falou com o Guardião · r:pato = depois desse pedido
    Nos textos: {nome} · {o} (a/o) · {heroi} (heroína/herói) · {ele} (ela/ele) · {g} (a/o de quem escreve). */
 (function (G) {
   'use strict';
@@ -27254,7 +27269,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       m('patinho', ['#pic:req/pato/puca', 'Lembra do patinho da poça? Já está crescendo!', 'Agora ele me segue até a padaria.'], [['Ele já tem nome?', 'Girassol. Combina com a cor.'], ['Ele come pão?', 'Pão faz mal para pato. Eu levo aveia.'], ['Que amizade linda!', 'Ele anda atrás de mim, e a mãe anda atrás dele. É um desfile.']], 'r:pato 1')],
     'Fábio': [
       m('flexoes', ['Cinquenta flexões antes do café!', 'E você, já se mexeu hoje?'], [['Andei a cidade inteira.', 'É isso! Perna de quem ganha corrida.'], ['Levantei do sofá.', 'Conta como uma. Faltam quarenta e nove.'], ['Amanhã eu começo.', 'Amanhã eu te cobro. Já anotei.']], 'd'),
-      m('neve', ['Será que neva aqui este ano?', 'Eu nunca vi neve. Já estou com o trenó pronto.'], [['Vai nevar, sim!', 'Vou dormir de gorro, por garantia.'], ['De onde saiu esse trenó?', 'É uma prancha com uma corda. Tem futuro.'], ['E se não nevar?', 'Eu desço um monte de areia. Já tenho plano B.']]),
+      m('neve', ['Será que neva aqui este ano?', 'Eu nunca vi neve. Já estou com o trenó pronto.'], [['Vai nevar, sim!', 'Vou dormir de gorro, por garantia.'], ['De onde saiu esse trenó?', 'É uma prancha com uma corda. Tem futuro.'], ['E se não nevar?', 'Eu desço um monte de areia. Já tenho plano B.']], 'semneve'),
       m('suco', ['A barraca vai ter suco novo.', '#pic:req/placa/martelo', 'Manga com hortelã ou abacaxi com gengibre?'], [['Manga com hortelã', 'Refrescante! Você entende de praia.'], ['Abacaxi com gengibre', 'Esse acorda até estátua!'], ['Me surpreende.', 'Vou misturar os quatro. Depois me conta se sobreviveu.']]),
       m('chinelo', ['Perdi a corrida para a Júlia.', 'Ela correu de chinelo.'], [['Acontece com os melhores.', 'Vou dizer que foi estratégia.'], ['Quero ver a revanche!', 'Amanhã cedo, na orla. Traz o cronômetro.'], ['De chinelo?!', 'Não precisa repetir.']])],
     'Helena': [
@@ -27430,7 +27445,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function line(x, name) { return Array.isArray(x) ? { s: x[0], t: fmt(x[1], x[0]) } : fmt(x, name); }
   function fits(t, name) {
     const nt = G.DayNight ? G.DayNight.phase() : 'day', k = knows(name), dn = (S.progress.requests && S.progress.requests.done) || {}, gm = !!S.progress.guardianMet;
-    return t.c.every(function (c) { return c === 'd' ? nt === 'day' || nt === 'dawn' : c === 'n' ? nt === 'night' || nt === 'dusk' : c === 'u' ? !k : c === 'k' ? k : c === 'h' ? !S.progress.revealTV : c === 'met' ? gm : c === 'nomet' ? !gm : c.indexOf('r:') === 0 ? !!dn[c.slice(2)] : true; });
+    return t.c.every(function (c) { return c === 'd' ? nt === 'day' || nt === 'dawn' : c === 'n' ? nt === 'night' || nt === 'dusk' : c === 'u' ? !k : c === 'k' ? k : c === 'h' ? !S.progress.revealTV : c === 'met' ? gm : c === 'nomet' ? !gm : c === 'semneve' ? !(G.Clima && G.Clima.snowed()) : c.indexOf('r:') === 0 ? !!dn[c.slice(2)] : true; });
   }
   function choose(name) {   // próxima conversa dessa pessoa: primeiro as novas; depois as que podem voltar
     const p = P(), key = function (t) { return name + ':' + t.id; }, L = X.TALKS[name].filter(function (t) { return fits(t, name); }), fresh = L.filter(function (t) { return !p.used[key(t)]; });
@@ -27935,7 +27950,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       dia: ['Corri a orla duas vezes. Na segunda foi porque um cachorro quis brincar.', 'Fiz um suco de couve com maçã. A maçã pediu socorro.', 'Treinei pesado! Depois dormi na rede. Descanso faz parte.'],
       gosto: ['De ganhar! E de quase ganhar também, porque aí tem revanche.', 'De qualquer coisa gelada. Eu durmo pensando em neve.', 'De acordar antes do Sol e ficar esperando por ele, só para poder dizer que ganhei.'],
       rel: ['a Júlia', ['Ela corre de chinelo, {nome}. DE CHINELO. E ganha.', 'A Júlia tem uma foto minha com medo de água-viva. Se você vir, não é o que parece.']],
-      mim: ['Já fiquei em último numa corrida. Foi a única em que a minha avó pôde ir, e ela gritou como se fosse primeiro lugar.', 'Guardo moedas num pote escrito “neve”. Já dá para comprar as luvas.', 'Quando eu for ver a neve, você vai comigo, {nome}. Vou precisar de alguém para acertar com a primeira bola.'],
+      mim: ['Já fiquei em último numa corrida. Foi a única em que a minha avó pôde ir, e ela gritou como se fosse primeiro lugar.', 'Guardo moedas num pote escrito “montanha”. Quero descer uma de trenó. Já dá para comprar as luvas.', 'Quando eu for descer a montanha de trenó, você vai comigo, {nome}. Alguém tem que gritar mais do que eu.'],
       gift: { n: 'Medalha da orla', t: 'Esta foi a primeira medalha que eu ganhei, {nome}. Fica com você. Assim eu tenho motivo para ganhar outra!', d: function (c) {
         pl(c, [[-20, -38], [-6, -38], [6, -4], [-6, 2]], '#3b82c4'); pl(c, [[20, -38], [6, -38], [-6, -4], [6, 2]], '#e8575e'); el(c, 0, 15, 23, 23, '#c98a1e'); el(c, 0, 14, 21, 21, '#ffd15c'); c.strokeStyle = '#e0a52e'; c.lineWidth = 2; c.beginPath(); c.arc(0, 14, 16.5, 0, TAU); c.stroke(); star(c, 0, 14, 12, '#fff3c4'); el(c, -9, 3, 5, 2.6, 'rgba(255,255,255,.6)', -0.6); } }
     },
@@ -28145,6 +28160,163 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     has: has, hearts: hearts, level: level, open: open, close: close, add: add, data: A, NEED: NEED, giftEl: giftEl,
     label: function (name) { return has(name) ? (hearts(name) ? row(name) + ' ' + level(name) : level(name)) : ''; },
     gift: function (name) { return has(name) && A().g[name] ? X.D[name].gift.n : ''; }
+  };
+})(window.Game = window.Game || {});
+</script>
+<script>
+/* CLIMA (G.Clima) — chuva e neve, só no Roleplay e só no presente (não vale na Toca nem em outra época).
+   Automático: sol por 3 a 5 min, depois chuva ou neve por uns 2 min, com o tempo fechando e abrindo aos poucos.
+   Em ⚙️ Configurações: automático, sempre sol, chuva ou neve (localStorage 'anelMagico.clima').
+   Chuva: gotas, respingos, chão molhado e poças. Neve: flocos e uma camada branca no chão, nos telhados e nas plantas, que derrete depois.
+   Dentro das casas não chove. Os moradores abrem o guarda-chuva e comentam. O som da chuva fica em G.Sound (cidade).
+   O clima é só aparência: não muda movimento, poderes nem pedidos. Salvo em S.progress.clima = { k: tempo atual, t: segundos que faltam, v: neve no chão, nv: já nevou }. */
+(function (G) {
+  'use strict';
+  const S = G.State, T = G.Config.TILE, TL = G.Tiles, TAU = Math.PI * 2, KEY = 'anelMagico.clima', MODES = ['auto', 'sol', 'chuva', 'neve'];
+  const LBL = { auto: 'AUTOMÁTICO', sol: 'sempre sol', chuva: 'chuva', neve: 'neve' };
+  let mode = 'auto', cloud = 0, rain = 0, snow = 0, wet = 0, tm = 0, loaded = null, said = null, sayT = 0, inBox = null, layer = null, puds = null;
+  try { const q = localStorage.getItem(KEY); if (MODES.indexOf(q) >= 0) mode = q; } catch (e) { /* sem storage */ }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function one(L) { return L[Math.floor(Math.random() * L.length)]; }
+  function fr(v) { return v - Math.floor(v); }
+  function hs(i, k) { return fr(Math.sin(i * 127.1 + k * 311.7) * 43758.5453); }
+  function on() { return !!(G.Mode && G.Mode.is('roleplay') && S.progress && !(G.Evolution && (G.Evolution.inToca() || G.Evolution.era() !== 'present'))); }
+  function A() { let c = S.progress.clima; if (!c || typeof c !== 'object' || MODES.indexOf(c.k) < 1) c = S.progress.clima = { k: 'sol', t: rnd(60, 110), v: 0, nv: 0 }; return c; }
+  function kind() { return mode === 'auto' ? A().k : mode; }
+  function setMode(m) { mode = m; try { localStorage.setItem(KEY, m); } catch (e) { /* sem storage */ } }
+  function to(v, t, dt) { return v < t ? Math.min(t, v + dt) : Math.max(t, v - dt); }
+
+  /* ---------- falas ---------- */
+  const SAY = {
+    chuva: ['Ih, começou a chover!', 'Ainda bem que eu trouxe o guarda-chuva.', 'E eu acabei de pendurar a roupa no varal…', 'Adoro esse cheiro de chuva.', 'Cuidado com as poças!'],
+    neve: ['Está nevando!', 'Olha! Peguei um floco na mão!', 'Dá para fazer um boneco de neve?', 'Ficou tudo tão silencioso…', 'Que frio! Mas que bonito.'],
+    sol: ['Olha, parou!', 'O sol voltou!', 'Até que enfim, já posso fechar o guarda-chuva.']
+  };
+  const OWN = {
+    'Fábio': { neve: ['NEVE! É NEVE DE VERDADE!', 'Nevou de novo! Hoje ninguém me tira da rua!'] }, 'Dona Cida': { neve: ['Está vendo, meu bem? Por isso eu faço tanto cachecol.'], chuva: ['As roseiras estavam pedindo essa chuva.'] },
+    'Helena': { neve: ['Rodas na neve! Hoje eu ando de lado.'], chuva: ['Poça à frente! Segura, que eu vou passar no meio.'] }, 'Bianca': { neve: ['Olha, filho, a primeira neve da sua vida!', 'Ele quer comer a neve. Não, filho.'], chuva: ['Ele dorme melhor com barulho de chuva. Obrigada, céu!'] },
+    'Júlia': { chuva: ['A luz da chuva é linda para foto!'] }, 'Gustavo': { chuva: ['Deixei a janela da cozinha aberta. Ah, não.'] }, 'Rafael': { chuva: ['Eu avisei o Gustavo para fechar a janela.'] }, 'Caio': { neve: ['Guerra de bola de neve! Estou no seu time!'], chuva: ['Corre, vai molhar os meus gibis!'] }, 'Lara': { neve: ['Parece que as nuvens desceram para visitar a gente.'] }
+  };
+  function comment(k) {   // quem está por perto percebe a mudança
+    if (!G.React || S.busy || S.menu) return false; const p = S.player;
+    const L = G.NPC.list().filter(function (n) { return G.React.able(n) && !n.disguiser && !(n.friend && G.Friend.greeting()) && !(n.req && n.req.ph !== 'done') && Math.hypot(n.x - p.x, n.y - p.y) < 330 && !roofed(n.x, n.y); }).sort(function (a, b) { return Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y); }).slice(0, 2);
+    const c = A(); L.forEach(function (n, i) { const o = OWN[n.name] && OWN[n.name][k], s = o ? (n.name === 'Fábio' ? o[c.fb ? 1 : 0] : one(o)) : one(SAY[k].filter(function (q) { return !i || q !== L[0]._cs; })); if (n.name === 'Fábio' && k === 'neve') { c.fb = 1; if (!n.lift) n._hop = 0.28; } n._cs = s; G.React.say(n, s, 3 + i * 0.6); });
+    return L.length > 0;
+  }
+
+  /* ---------- onde tem teto ---------- */
+  let homes = null;
+  function houses() { if (!homes || !homes.length) homes = G.World.objects().filter(function (o) { return /House$|^house$/.test(o.kind); }); return homes; }
+  function roofed(x, y) { return houses().filter(function (o) { return x > o.x - 2 && x < o.x + o.w + 2 && y > o.y - 4 && y < o.y + o.d + 1; })[0] || null; }
+
+  /* ---------- ciclo ---------- */
+  function mantaOpen() { return !!(G.Requests && G.Requests.live().some(function (m) { return m.d.id === 'manta' && m.ph !== 'done'; })); }   // esse pedido precisa de sol
+  function update(dt) {
+    if (!on()) return; const c = A(); tm += dt;
+    if (loaded !== S.progress) { loaded = S.progress; said = kind(); if (kind() !== 'sol') { cloud = 1; rain = kind() === 'chuva' ? 1 : 0; snow = kind() === 'neve' ? 1 : 0; wet = rain; } if (!(c.v >= 0)) c.v = 0; }
+    if (mode === 'auto') { c.t -= dt; if (c.t <= 0) { if (c.k !== 'sol') { c.k = 'sol'; c.t = rnd(180, 300); } else if (mantaOpen()) c.t = 8; else { c.k = Math.random() < 0.58 ? 'chuva' : 'neve'; c.t = rnd(110, 170); } } }
+    const k = kind(); cloud = to(cloud, k === 'sol' ? 0 : 1, dt / 7); rain = to(rain, k === 'chuva' && cloud > 0.6 ? 1 : 0, dt / 6); snow = to(snow, k === 'neve' && cloud > 0.6 ? 1 : 0, dt / 8);
+    wet = to(wet, rain > 0.1 ? 1 : 0, dt / (rain > 0.1 ? 22 : 55)); c.v = snow > 0.3 ? Math.min(1, c.v + dt / 45) : Math.max(0, c.v - dt / (rain > 0.2 ? 16 : 60)); if (snow > 0.5) c.nv = 1;
+    if (said !== k) { const go = k === 'sol' ? rain + snow < 0.3 : rain + snow > 0.25; if (go) { sayT -= dt; if (sayT <= 0) { sayT = 1; if (comment(k) || (sayT0 += 1) > 12) { said = k; sayT0 = 0; } } } } else sayT = 0.6;
+    const o = roofed(S.player.x, S.player.y); inBox = o ? { x: o.x - 7, y: o.y - 70, w: o.w + 14, h: o.d + 71 } : null;
+    if (rain > 0.02 || umbAny) { umbAny = false; G.NPC.list().forEach(function (n) { const w = rain > 0.12 + 0.5 * hs(n.id && +n.id || n.name.length * 7 + n.name.charCodeAt(1), 3) ? 1 : 0; n._umb = to(n._umb || 0, w, dt * 3.2); if (n._umb > 0) umbAny = true; }); }
+  }
+  let umbAny = false, sayT0 = 0;
+
+  /* ---------- chão ---------- */
+  const COVER = {}; COVER[TL.GRASS] = 0.9; COVER[TL.ROAD] = 0.5; COVER[TL.SIDEWALK] = 0.78; COVER[TL.PLAZA] = 0.7; COVER[TL.WATER] = 0; COVER[TL.SAND] = 0.66; COVER[TL.PATH] = 0.74; COVER[TL.ASPHALT] = 0.52; COVER[TL.CONCRETE] = 0.7; COVER[TL.WOOD] = 0.6;
+  function build() {   // um quadradinho a cada 8 px do mapa, ampliado com suavização: a neve fica com bordas macias e não cobre a água
+    const Z = 4, W = Math.ceil(G.World.width / T), H = Math.ceil(G.World.height / T), cv = document.createElement('canvas'); cv.width = W * Z; cv.height = H * Z; const x = cv.getContext('2d'), im = x.createImageData(W * Z, H * Z), d = im.data; puds = [];
+    const tile = function (a, b) { return G.World.tileAt(a * T + T / 2, b * T + T / 2); }, hard = function (q) { return q === TL.ROAD || q === TL.SIDEWALK || q === TL.PLAZA || q === TL.PATH || q === TL.ASPHALT || q === TL.CONCRETE; };
+    for (let b = 0; b < H; b++) for (let a = 0; a < W; a++) {
+      const q = tile(a, b), k = COVER[q] === undefined ? 0.6 : COVER[q];
+      for (let v = 0; v < Z; v++) for (let u = 0; u < Z; u++) { const i = ((b * Z + v) * W * Z + a * Z + u) * 4, n = Math.sin((a * Z + u) * 0.31) * Math.cos((b * Z + v) * 0.27) * 0.1 + (hs((a * Z + u) * 1.7 + (b * Z + v) * 57.3, 1) - 0.5) * 0.12; d[i] = 243; d[i + 1] = 248; d[i + 2] = 255; d[i + 3] = k ? Math.round(255 * Math.max(0, Math.min(0.97, k + n))) : 0; }
+      if (hard(q) && hs(a * 3.7 + b * 91.3, 2) < 0.055 && hard(tile(a + 1, b)) && hard(tile(a - 1, b))) puds.push({ x: a * T + T * hs(a + b * 7, 4), y: b * T + T * hs(a * 5 + b, 5), r: 13 + 12 * hs(a * 9 + b * 3, 6), k: hs(a * 2 + b * 11, 7) });
+    }
+    x.putImageData(im, 0, 0); layer = cv;
+  }
+  function ground(ctx, cam) {
+    const v = A().v; if (wet < 0.02 && v < 0.02) return; if (!layer) build();
+    ctx.save();
+    if (wet > 0.02) {
+      ctx.fillStyle = 'rgba(22,30,62,' + 0.2 * wet + ')'; ctx.fillRect(cam.x, cam.y, cam.w, cam.h);
+      puds.forEach(function (p) {
+        const k = Math.max(0, Math.min(1, (wet - 0.15 - p.k * 0.35) * 2.2)); if (k <= 0 || p.x < cam.x - 40 || p.x > cam.x + cam.w + 40 || p.y < cam.y - 20 || p.y > cam.y + cam.h + 20) return;
+        const r = p.r * (0.55 + 0.45 * k), e = function (dx, dy, rx, ry, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(p.x + dx, p.y + dy, rx, ry, 0, 0, TAU); ctx.fill(); }; ctx.globalAlpha = k;
+        const blob = function (m, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(p.x, p.y, r * m, r * 0.46 * m, 0, 0, TAU); ctx.ellipse(p.x + r * 0.5, p.y + r * 0.16, r * 0.66 * m, r * 0.34 * m, 0, 0, TAU); ctx.fill(); }; blob(1, 'rgba(62,92,134,.7)'); blob(0.8, 'rgba(120,160,202,.55)'); e(-r * 0.3, -r * 0.13, r * 0.3, r * 0.07, 'rgba(255,255,255,.42)');
+        if (rain > 0.1) for (let i = 0; i < 2; i++) { const q = fr(tm * 1.1 + p.k * 7 + i * 0.5); ctx.globalAlpha = k * rain * (1 - q) * 0.8; ctx.strokeStyle = '#eaf6ff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(p.x + (i ? -0.35 : 0.3) * r, p.y + (i ? 0.08 : -0.05) * r, 2 + q * r * 0.42, 1 + q * r * 0.18, 0, 0, TAU); ctx.stroke(); }
+      });
+    }
+    if (v > 0.02) { ctx.globalAlpha = Math.min(1, v * 1.05); ctx.imageSmoothingEnabled = true; const z = T / 4, x0 = Math.max(0, Math.floor(cam.x / z)), y0 = Math.max(0, Math.floor(cam.y / z)), w = Math.min(layer.width - x0, Math.ceil(cam.w / z) + 2), h = Math.min(layer.height - y0, Math.ceil(cam.h / z) + 2); if (w > 0 && h > 0) ctx.drawImage(layer, x0, y0, w, h, x0 * z, y0 * z, w * z, h * z); }
+    ctx.restore();
+  }
+
+  /* ---------- neve nos objetos ---------- */
+  const WHITE = '#f7faff', SHADE = '#d3def0';
+  function el(c, x, y, a, b, f) { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, a, b, 0, 0, TAU); c.fill(); }
+  function strip(c, x, y, w, h, step) {   // faixa com a borda de baixo ondulada
+    const n = Math.max(2, Math.round(w / step)), s = w / n; [[1.6, SHADE], [0, WHITE]].forEach(function (q) { c.fillStyle = q[1]; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y); c.lineTo(x + w, y + h + q[0]); for (let i = n; i > 0; i--) c.quadraticCurveTo(x + (i - 0.5) * s, y + h + q[0] + s * (0.32 + 0.3 * hs(i + Math.round(x), 8)), x + (i - 1) * s, y + h + q[0]); c.closePath(); c.fill(); });
+  }
+  function cap(c, o, v) {
+    const k = o.kind, x = o.x, y = o.y;
+    if (k === 'building' || /House$|^house$/.test(k)) {
+      const e = k === 'building' ? 3 : 5, ry = y - o.h; let a = 1;
+      if (k !== 'building') { const p = S.player, ins = roofed(p.x, p.y) === o, beh = !ins && p.y < y + o.d && p.y > y - o.h - 40 && p.x > x - 12 && p.x < x + o.w + 12, t = ins ? 0 : beh ? 0.38 : 1; o._sn = o._sn === undefined ? t : o._sn + (t - o._sn) * 0.12; a = o._sn; if (a < 0.02) return; }
+      c.globalAlpha *= v * a; c.fillStyle = 'rgba(247,250,255,.8)'; c.fillRect(x - e + 2, ry - e + 2, o.w + 2 * e - 4, o.d + e - 4); strip(c, x - e, ry + o.d - 5, o.w + 2 * e, 5 + e, 22); strip(c, x - e, ry - e, o.w + 2 * e, 4, 34);
+    } else if (k === 'tree') { c.globalAlpha *= v * 0.95; el(c, x - 12, y - 37, 9, 5.5, SHADE); el(c, x + 12, y - 37, 9, 5.5, SHADE); el(c, x - 12, y - 38.5, 8.6, 5, WHITE); el(c, x + 12, y - 38.5, 8.6, 5, WHITE); el(c, x, y - 45, 14.5, 8, SHADE); el(c, x, y - 47, 14, 7.4, WHITE); }
+    else if (k === 'palm') { c.globalAlpha *= v * 0.9; el(c, x + 2, y - 52, 11, 4, WHITE); }
+    else if (k === 'hedge') { c.globalAlpha *= v; strip(c, x, y - 7, o.w, 4, 15); }
+    else if (k === 'flowerbed') { c.globalAlpha *= v * 0.72; c.fillStyle = WHITE; c.fillRect(x + 2, y + 2, o.w - 4, o.d - 4); }
+    else if (k === 'container') { c.globalAlpha *= v * 0.88; c.fillStyle = WHITE; c.fillRect(x + 1, y - o.h + 1, o.w - 2, o.d - 2); strip(c, x, y - o.h + o.d - 3, o.w, 3, 12); }
+    else if (k === 'car') { c.globalAlpha *= v * 0.95; strip(c, x + 3, y + o.d - 26, o.w - 6, 4, 9); }
+    else if (k === 'bench') { c.globalAlpha *= v * 0.95; strip(c, x - 18, y - 16, 36, 3, 9); }
+    else if (k === 'lamp') { c.globalAlpha *= v; el(c, x, y - 50, 6, 2.8, WHITE); }
+    else if (k === 'umbrella') { c.globalAlpha *= v * 0.92; el(c, x, y - 50, 14, 4.4, WHITE); }
+  }
+
+  /* ---------- guarda-chuvas dos moradores ---------- */
+  function brolly(ctx, n) {
+    const k = n._umb, e = k * (2 - k), s = n.facing === 'left' ? -1 : 1, x = n.x + s * 8, y = n.y - (n.lift || 0), col = (n.look && n.look.top && n.look.top.color) || '#e85d8a', R = 26 * (0.25 + 0.75 * e), H = 17 + (1 - e) * 6;
+    ctx.save(); ctx.globalAlpha *= Math.min(1, k * 3); ctx.strokeStyle = '#5b4a3a'; ctx.lineWidth = 1.8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y - 27); ctx.lineTo(x - s * 3, y - 80); ctx.stroke();
+    ctx.translate(x - s * 4, y - 68); const c1 = G.Util.shade(col, 0.12), c2 = G.Util.shade(col, -0.18), panel = function (a, b, f) { ctx.fillStyle = f; ctx.beginPath(); ctx.moveTo(0, -H); ctx.quadraticCurveTo(a * R * 0.95, -H * 0.95, a * R, 0); ctx.quadraticCurveTo((a + b) / 2 * R, -4.5, b * R, 0); ctx.quadraticCurveTo(b * R * 0.95, -H * 0.95, 0, -H); ctx.fill(); };
+    panel(-1, -0.36, c2); panel(-0.36, 0.36, c1); panel(0.36, 1, c2); ctx.strokeStyle = '#5b4a3a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -H); ctx.lineTo(0, -H - 4); ctx.stroke(); ctx.restore();
+  }
+
+  /* ---------- o que cai do céu ---------- */
+  function fall(ctx) {
+    if (cloud < 0.01) return; const cam = G.Camera.cam; if (G.Jubilation && G.Jubilation.viewing()) return;
+    ctx.save(); if (inBox) { ctx.beginPath(); ctx.rect(cam.x - 10, cam.y - 10, cam.w + 20, cam.h + 20); ctx.rect(inBox.x, inBox.y, inBox.w, inBox.h); ctx.clip('evenodd'); }
+    ctx.fillStyle = kind() === 'neve' || (kind() === 'sol' && snow > rain) ? 'rgba(66,86,132,' + 0.15 * cloud + ')' : 'rgba(24,32,66,' + 0.24 * cloud + ')'; ctx.fillRect(cam.x - 10, cam.y - 10, cam.w + 20, cam.h + 20);
+    const W = cam.w + 80, H = cam.h + 80, wx = function (v) { return cam.x - 40 + ((v - cam.x) % W + W) % W; }, wy = function (v) { return cam.y - 40 + ((v - cam.y) % H + H) % H; };   // presas ao mundo: a câmera anda e a chuva fica
+    if (rain > 0.01) {
+      const N = Math.min(260, Math.round(cam.w * cam.h / 1500)) * rain; ctx.lineCap = 'round';
+      [[1.1, 'rgba(196,220,248,.42)', 0], [1.7, 'rgba(222,238,255,.62)', 1]].forEach(function (q) { ctx.strokeStyle = q[1]; ctx.lineWidth = q[0]; ctx.beginPath(); for (let i = q[2]; i < N; i += 2) { const sp = 560 + 260 * hs(i, 1), l = q[2] ? 15 : 10, x = wx(hs(i, 2) * W - tm * sp * 0.16), y = wy(hs(i, 3) * H + tm * sp); ctx.moveTo(x, y); ctx.lineTo(x + l * 0.16, y - l); } ctx.stroke(); });
+      ctx.strokeStyle = 'rgba(226,240,255,.7)'; ctx.lineWidth = 1; ctx.beginPath(); for (let i = 0; i < N * 0.42; i++) { const a = tm * 2.6 + hs(i, 4), c = Math.floor(a), f = a - c, x = wx(hs(i, 5 + c % 97) * W), y = wy(hs(i, 11 + c % 89) * H), r = 1 + f * 4; ctx.moveTo(x + r, y); ctx.ellipse(x, y, r, r * 0.45, 0, 0, TAU); } ctx.globalAlpha = 0.75; ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    if (snow > 0.01) {
+      const N = Math.min(270, Math.round(cam.w * cam.h / 1400)) * snow; [[1.3, 0.75], [2, 0.9], [2.9, 0.95]].forEach(function (q, j) { ctx.fillStyle = 'rgba(255,255,255,' + q[1] + ')'; ctx.beginPath(); for (let i = j; i < N; i += 3) { const sp = 26 + 17 * j + 14 * hs(i, 1), x = wx(hs(i, 2) * W + Math.sin(tm * (0.6 + hs(i, 6)) + i) * 13 - tm * 9), y = wy(hs(i, 3) * H + tm * sp); ctx.moveTo(x + q[0], y); ctx.arc(x, y, q[0], 0, TAU); } ctx.fill(); });
+    }
+    ctx.restore();
+  }
+
+  /* ---------- encaixes ---------- */
+  const g0 = G.World.drawGround; G.World.drawGround = function (ctx, cam) { g0.apply(this, arguments); if (on()) ground(ctx, cam); };
+  const p0 = G.Props.draw; G.Props.draw = function (ctx, o) { p0.apply(this, arguments); if (!on()) return; const v = A().v; if (v < 0.03 || (o.dst && o.dst.state >= 2)) return; ctx.save(); cap(ctx, o, v); ctx.restore(); };
+  const a0 = G.NPC.actors; G.NPC.actors = function (ctx) { const L = a0.apply(this, arguments); if (!umbAny || !on()) return L; const cam = G.Camera.cam; return L.concat(G.NPC.list().filter(function (n) { return n._umb > 0.02 && n.x > cam.x - 40 && n.x < cam.x + cam.w + 40 && n.y > cam.y - 10 && n.y < cam.y + cam.h + 100 && G.React.able(n) && !n.gfHero && !roofed(n.x, n.y); }).map(function (n) { return { y: n.y + 0.1, draw: function () { brolly(ctx, n); } }; })); };
+  const d0 = G.World.drawObjects; G.World.drawObjects = function (ctx) { d0.apply(this, arguments); if (on()) fall(ctx); };   // por cima da cidade e por baixo dos balões, dos efeitos e das luzes
+  const u0 = G.Guardian.update; G.Guardian.update = function (dt) { u0(dt); if (S.progress) update(dt); };
+
+  /* ---------- controle em ⚙️ Configurações ---------- */
+  function panel() {
+    const day = document.getElementById('cfg-day'); if (!day || document.getElementById('cfg-clima')) return;
+    const b = G.Dom.h('button', { class: 'cfg-opt', id: 'cfg-clima', type: 'button', onclick: function () { setMode(MODES[(MODES.indexOf(mode) + 1) % 4]); lbl(); } }), lbl = function () { b.textContent = '🌦️ Clima: ' + LBL[mode]; b.hidden = !(G.Mode && G.Mode.is('roleplay')); };
+    lbl(); day.after(b); document.getElementById('cfg-btn').addEventListener('click', lbl);
+  }
+  if (document.getElementById('cfg-ov')) panel(); else window.addEventListener('load', function () { setTimeout(panel, 0); });
+
+  G.Clima = {
+    kind: function () { return on() ? kind() : 'sol'; }, talk: function () { return !on() ? null : rain > 0.3 ? 'rain' : snow > 0.3 ? 'snow' : null; }, rain: function () { return on() ? rain : 0; }, wet: function () { return on() && rain + snow > 0.2; },
+    dry: function () { return !on() || (kind() === 'sol' && rain + snow < 0.05); }, snowed: function () { return !!(S.progress && S.progress.clima && S.progress.clima.nv); }, setMode: setMode, mode: function () { return mode; }, data: A, _set: function (o) { if (o.cloud !== undefined) cloud = o.cloud; if (o.rain !== undefined) rain = o.rain; if (o.snow !== undefined) snow = o.snow; if (o.wet !== undefined) wet = o.wet; }
   };
 })(window.Game = window.Game || {});
 </script>
