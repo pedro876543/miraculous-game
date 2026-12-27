@@ -16989,7 +16989,7 @@ body.cam-on #minimap-wrap, body.cam-on .hud, body.cam-on #toast { opacity: 0; po
 (function (G) {
   'use strict';
   const S = G.State, TAU = Math.PI * 2, T = G.Config.TILE;
-  function on() { return !!(G.Mode && G.Mode.is('roleplay') && S.progress && !S.progress.guardianMet && !(G.Evolution && G.Evolution.era() !== 'present')); }
+  function on() { return !!(G.Mode && G.Mode.is('roleplay') && S.progress && !S.progress.guardianMet && !(G.Guide && G.Guide.on()) && !(G.Evolution && G.Evolution.era() !== 'present')); }
   const base = G.Guardian.update;
   G.Guardian.update = function (dt) {
     base(dt);
@@ -26374,7 +26374,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function update(dt) {
     if (!on()) { if (live.length && !(G.Mode && G.Mode.is('roleplay'))) live.slice().forEach(drop); return; }
     if (!scanStep(260)) return;
-    next -= dt; if (next <= 0) { next = live.filter(function (m) { return m.ph !== 'done'; }).length < MAX && open() ? 40 + Math.random() * 30 : 6; }
+    if (!(G.Guide && G.Guide.on())) next -= dt; if (next <= 0) { next = live.filter(function (m) { return m.ph !== 'done'; }).length < MAX && open() ? 40 + Math.random() * 30 : 6; }
     const p = S.player;
     live.slice().forEach(function (m) {
       m.t += dt; const n = m.n, c = m.c;
@@ -27169,7 +27169,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   G.Tilt = { on: function () { return !!(el && !el.hidden); }, check: check };
 
   /* ---------- lugar de cada painel ---------- */
-  const FIX = ['.card', '#joystick', '#cfg-btn', '#cp-btn', '#ph-btn', '#minimap', '#region', '#cp-pill', '.actions > button', '.pw-ball', '.quickbar button'];
+  const FIX = ['#gu', '.card', '#joystick', '#cfg-btn', '#cp-btn', '#ph-btn', '#minimap', '#region', '#cp-pill', '.actions > button', '.pw-ball', '.quickbar button'];
   const MOVE = ['.jw-chip', '.held-chip', '.ilu-dock', '#br-hud', '.hr-panel', '#cb-hud', '.pf-pill', '.jb-bar', '.mg-pill', '.it-pill', '.zb-pill', '.tm-watch', '.pt-pill', '.ad-pill', '.gh-acts', '#stash-btn', '#me-throw', '#ph-ban'];
   const GAP = 6; let moved = [];
   function seen(e) { if (e.hidden || !e.getClientRects().length) return false; for (let x = e; x && x !== document.body; x = x.parentElement) { const c = getComputedStyle(x); if (c.visibility === 'hidden' || +c.opacity < 0.05) return false; } return true; }
@@ -27764,7 +27764,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     if (banT > 0) { banT -= dt; if (banT <= 0 || S.menu) { ban.hidden = true; banT = 0; } } if (!v) { if (!ban.hidden) ban.hidden = true; return; }
     const calm = !S.busy && !(G.Turns && G.Turns.active()); if (calm) deliver(dt);
     for (let i = later.length - 1; i >= 0; i--) { later[i].t -= dt; if (later[i].t <= 0 && calm) { const f = later[i].fn; later.splice(i, 1); f(); } }
-    auto -= dt; if (auto <= 0) { if (calm && (!S.menu || S.menu === 'phone')) autoTalk(); else auto = 6; }
+    if (!(G.Guide && G.Guide.on())) auto -= dt; if (auto <= 0) { if (calm && (!S.menu || S.menu === 'phone')) autoTalk(); else auto = 6; }
     sinceNews += dt; if (sinceNews > 240) { const p = P(); news(X.BRIEFS[p.bi % X.BRIEFS.length], { k: 'nota', e: X.BRIEFS[p.bi % X.BRIEFS.length][2] }); p.bi++; }
     tick -= dt; if (tick <= 0) {
       tick = 0.4; markUpdate(); watchPowers(); badge(); if (open) { const c = clock(); if (clk.textContent !== c) { clk.textContent = c; if (big) big.textContent = c; } }
@@ -28214,7 +28214,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   function update(dt) {
     if (!on()) return; const c = A(); tm += dt;
     if (loaded !== S.progress) { loaded = S.progress; said = kind(); if (kind() !== 'sol') { cloud = 1; rain = kind() === 'chuva' ? 1 : 0; snow = kind() === 'neve' ? 1 : 0; wet = rain; } if (!(c.v >= 0)) c.v = 0; }
-    if (mode === 'auto') { c.t -= dt; if (c.t <= 0) { if (c.k !== 'sol') { c.k = 'sol'; c.t = rnd(180, 300); } else if (mantaOpen()) c.t = 8; else { c.k = Math.random() < 0.58 ? 'chuva' : 'neve'; c.t = rnd(110, 170); } } }
+    if (mode === 'auto' && !(G.Guide && G.Guide.on())) { c.t -= dt; if (c.t <= 0) { if (c.k !== 'sol') { c.k = 'sol'; c.t = rnd(180, 300); } else if (mantaOpen()) c.t = 8; else { c.k = Math.random() < 0.58 ? 'chuva' : 'neve'; c.t = rnd(110, 170); } } }
     const k = kind(); cloud = to(cloud, k === 'sol' ? 0 : 1, dt / 7); rain = to(rain, k === 'chuva' && cloud > 0.6 ? 1 : 0, dt / 6); snow = to(snow, k === 'neve' && cloud > 0.6 ? 1 : 0, dt / 8);
     wet = to(wet, rain > 0.1 ? 1 : 0, dt / (rain > 0.1 ? 22 : 55)); c.v = snow > 0.3 ? Math.min(1, c.v + dt / 45) : Math.max(0, c.v - dt / (rain > 0.2 ? 16 : 60)); if (snow > 0.5) c.nv = 1;
     if (said !== k) { const go = k === 'sol' ? rain + snow < 0.3 : rain + snow > 0.25; if (go) { sayT -= dt; if (sayT <= 0) { sayT = 1; if (comment(k) || (sayT0 += 1) > 12) { said = k; sayT0 = 0; } } } } else sayT = 0.6;
@@ -28318,6 +28318,158 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     kind: function () { return on() ? kind() : 'sol'; }, talk: function () { return !on() ? null : rain > 0.3 ? 'rain' : snow > 0.3 ? 'snow' : null; }, rain: function () { return on() ? rain : 0; }, wet: function () { return on() && rain + snow > 0.2; },
     dry: function () { return !on() || (kind() === 'sol' && rain + snow < 0.05); }, snowed: function () { return !!(S.progress && S.progress.clima && S.progress.clima.nv); }, setMode: setMode, mode: function () { return mode; }, data: A, _set: function (o) { if (o.cloud !== undefined) cloud = o.cloud; if (o.rain !== undefined) rain = o.rain; if (o.snow !== undefined) snow = o.snow; if (o.wet !== undefined) wet = o.wet; }
   };
+})(window.Game = window.Game || {});
+</script>
+<script>
+/* COMEÇO GUIADO (G.Guide) — só no Roleplay, para quem nunca jogou.
+   Num jogo novo aparece o convite; quem aceita aprende fazendo: andar, visual, Guardião, joia da Criação, transformação, um poder no
+   gatinho da praça (ou em outra situação ainda aberta) e a volta à forma civil. Cada passo só passa quando a pessoa faz.
+   A faixa no alto diz o que fazer, um anel amarelo mostra onde tocar e a seta mostra para onde ir. Dá para sair a qualquer momento
+   e rever em ⚙️ Configurações. Enquanto o guia está aberto, pedidos novos, mensagens e a troca do clima esperam.
+   Salvo em S.progress.guia = { s: passo, done: terminou ou dispensou }. Para um passo novo: acrescente uma entrada em STEPS. */
+(function (G) {
+  'use strict';
+  const S = G.State, T = G.Config.TILE, TAU = Math.PI * 2, h = G.Dom.h, SAFE = 6 * T + 12;
+  const touch = function () { return window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 820; };
+  let bar = null, num = null, txt = null, skipB = null, ring = null, tip = null, ov = null, cur = null, mem = {}, tk = 0, shown = '', tgt = null, asked = false, aim = null;
+
+  function rp() { return !!(G.Mode && G.Mode.is('roleplay') && S.progress && G.NPC && G.NPC.list().length); }
+  function present() { return !(G.Evolution && (G.Evolution.inToca() || G.Evolution.era() !== 'present')); }
+  function D() { const g = S.progress.guia; return g && typeof g === 'object' ? g : null; }
+  function save() { G.Events.emit('progress:changed', {}); }
+  function he() { return !!(S.civilLook && S.civilLook.gender === 'm'); }
+  function dist(x, y) { return Math.hypot(S.player.x - x, S.player.y - y); }
+  function box() { return G.Guardian.box; }
+
+  /* a situação usada para treinar o poder: o gatinho; se já foi salvo, a mais próxima ainda aberta */
+  function target() {
+    const L = G.Challenges.list.filter(function (c) { return !c.solved && !c.req; }), cat = L.filter(function (c) { return c.def.id === 'gato'; })[0]; if (cat) return cat;
+    if (mem.c && !mem.c.solved) return mem.c; L.sort(function (a, b) { return dist(a.def.ax, a.def.ay) - dist(b.def.ax, b.def.ay); }); return (mem.c = L[0] || null);
+  }
+  function fits() { const c = target(), o = G.Creation.held(); return c && o ? c.def.solutions.filter(function (s) { return s.obj === o.id; })[0] || null : null; }
+  function spot() { const c = target(), s = fits(); if (!s) return null; const q = c.def.hotspots[s.at]; return { x: c.def.ax + q.x, y: c.def.ay + q.y, key: s.at, r: q.r }; }
+  function onSpot() { const q = spot(); if (!q) return false; const n = G.Challenges.hotspotNear(S.player.x, S.player.y); return !!(n && n.key === q.key) && dist(q.x, q.y) < q.r + 24; }
+  function canCreate() { return G.Jewels.has(1) || G.Jewels.available(1); }
+  function watched() { return G.NPC.list().some(function (n) { return !n.arcHidden && !n.nightIn && Math.hypot(n.x - S.player.x, n.y - S.player.y) < SAFE && !(G.Secret && G.Secret.knows(n)); }) && !G.Guardian.playerInside() && !G.MyHome.inside(); }
+  function catName() { const c = target(); return c && c.def.id === 'gato'; }
+  function powerBtn() { return pick('.pw-ball') || Array.from(document.querySelectorAll('.quickbar button')).filter(function (b) { return /Cria/.test(b.getAttribute('aria-label') || b.title || b.innerText); })[0] || pick('.quickbar button'); }
+  function pick(q) { return document.querySelector(q); }
+
+  /* text: o que fazer · at: [o que tocar, legenda] ou null · go: para onde a seta aponta · done: o passo foi feito · skip: não se aplica agora */
+  const STEPS = [
+    { id: 'andar', start: function () { mem.x = S.player.x; mem.y = S.player.y; mem.d = 0; }, text: function () { return touch() ? 'Arraste a bolinha para andar pela cidade.' : 'Use as setas do teclado ou WASD para andar pela cidade.'; }, at: function () { return touch() ? [pick('#joystick'), ''] : null; },
+      done: function () { const d = dist(mem.x, mem.y); if (d < 60) mem.d += d; mem.x = S.player.x; mem.y = S.player.y; return mem.d > 150; } },
+    { id: 'visual', free: true, start: function () { mem.o = false; }, text: function () { return 'Toque em Visual para escolher o seu nome, o cabelo e a roupa.'; }, at: function () { return [pick('#btn-customize'), 'Toque aqui']; }, skip: function () { return S.identity === 'hero'; },
+      done: function () { if (S.menu === 'customize') mem.o = true; return mem.o && !S.menu; } },
+    { id: 'casa', text: function () { return 'Siga a seta até a casa do Guardião e entre pela porta.'; }, go: function () { const d = G.Guardian.house.door; return { x: d.x, y: d.y + 14, name: 'Casa do Guardião' }; }, done: function () { return G.Guardian.playerInside(); } },
+    { id: 'conversa', start: function () { mem.o = false; }, text: function () { return G.Guardian.nearGuardian() ? 'Toque em Conversar.' : 'Chegue perto do Guardião, o senhor de barba branca.'; }, at: function () { return [pick('.gh-act.talk'), 'Toque aqui']; }, go: function () { const n = G.Guardian.npc; return G.Guardian.playerInside() ? { x: n.x, y: n.y, mark: true } : null; },
+      done: function () { if (S.menu === 'guardian') mem.o = true; return mem.o && !S.menu; } },
+    { id: 'joia', skip: function () { return !canCreate(); }, text: function () { return G.Jewels.has(1) ? 'A joia da Criação já está com você. Feche a caixa.' : G.Jewels.free() < 1 ? 'Suas 4 vagas estão cheias. Devolva uma joia na caixa para levar a da Joaninha.' : G.Guardian.nearBox() ? 'Abra a caixa das joias.' : 'Agora chegue perto da caixa vermelha, no meio da sala.'; },
+      at: function () { if (S.menu !== 'jewels') return [G.Guardian.nearBox() ? Array.from(document.querySelectorAll('.gh-act:not(.talk)')).filter(vis)[0] : null, 'Toque aqui']; if (G.Jewels.has(1)) return [pick('#menu-box .bx-x'), 'Pode fechar']; if (G.Jewels.free() < 1) return null; const b = pick('#menu-box .bx-go'); return b && vis(b) ? [b, 'Leve a joia da Joaninha'] : [pick('#menu-box .bx-cell[data-id="1"]'), 'Abra a gaveta da Joaninha']; },
+      go: function () { const q = box(); return G.Guardian.playerInside() && !G.Jewels.has(1) ? { x: q.x, y: q.y, mark: true, up: 62 } : null; }, done: function () { return G.Jewels.has(1) && !S.menu; } },
+    { id: 'transformar', skip: function () { return !canCreate(); }, text: function () { return S.identity === 'hero' ? 'Ative a joia da Criação no botão das joias.' : G.Guardian.playerInside() ? 'Aqui dentro ninguém vê. Toque em Transformar!' : watched() ? 'Tem gente por perto! Procure um lugar sem ninguém para guardar o seu segredo.' : 'Ninguém está olhando. Toque em Transformar!'; },
+      at: function () { return S.identity === 'hero' ? [pick('.jw-chip'), 'Ative a joia'] : watched() ? null : [pick('#btn-ring'), 'Toque aqui']; }, done: function () { return S.identity === 'hero' && !S.busy && G.Jewels.isActive(1); } },
+    { id: 'gato', skip: function () { return !target() || !canCreate(); }, text: function () { return catName() ? 'Tem um gatinho preso na árvore da praça. Siga a seta até ele.' : 'Alguém precisa de ajuda: ' + target().def.title + '. Siga a seta.'; }, go: function () { const d = target().def; return { x: d.ax + 10, y: d.ay + 26, name: d.title }; }, done: function () { const d = target().def; return dist(d.ax + 10, d.ay + 26) < 78; } },
+    { id: 'criar', need: 'transformar', skip: function () { return !target() || !canCreate(); }, text: function () { return G.Creation.held() && !G.Creation.casting() ? 'Este objeto não resolve aqui. Abra Poderes e crie outro.' : 'Abra os Poderes e toque em Criar Objeto. A Criação sente do que você precisa.'; },
+      at: function () { return S.menu === 'creation' ? [pick('#menu-creation .cr-opt'), 'Crie um objeto'] : S.menu ? null : [powerBtn(), 'Abra os Poderes']; }, go: function () { const d = target().def; return dist(d.ax + 10, d.ay + 26) > 130 ? { x: d.ax + 10, y: d.ay + 26, name: d.title } : null; }, done: function () { return !G.Creation.casting() && !!fits(); } },
+    { id: 'usar', need: 'transformar', skip: function () { return !mem.used && (!target() || !canCreate()); }, start: function () { mem.t = target(); mem.used = true; },
+      text: function () { const o = G.Creation.held(); return !fits() ? 'O objeto se foi. Abra os Poderes e crie outro.' : onSpot() ? 'É aqui! Abra os Poderes e toque em Utilizar.' : 'Você criou: ' + o.name + '. Pare no círculo que a seta mostra.'; },
+      at: function () { if (S.menu === 'creation') { const b = document.querySelectorAll('#menu-creation .cr-opt'); return !fits() ? [b[0], 'Crie outro objeto'] : onSpot() ? [b[1], 'Use o objeto'] : [pick('#menu-creation .x'), 'Feche e vá até o círculo']; } return S.menu || (fits() && !onSpot()) ? null : [powerBtn(), 'Abra os Poderes']; },
+      go: function () { const q = spot(); return q ? { x: q.x, y: q.y, mark: true, spot: true } : null; }, done: function () { return !!(mem.t && mem.t.solved); } },
+    { id: 'voltar', skip: function () { return S.identity !== 'hero'; }, text: function () { return watched() ? 'Você conseguiu! Agora se afaste das pessoas para voltar ao normal em segredo.' : 'Você conseguiu! Ninguém está olhando: toque em Voltar.'; }, at: function () { return watched() ? null : [pick('#btn-unring'), 'Toque aqui']; }, done: function () { return S.identity === 'civil' && !S.busy; } }
+  ];
+
+  /* ---------- telas ---------- */
+  function css() {
+    const s = document.createElement('style');
+    s.textContent = '#gu{position:fixed;z-index:24;top:calc(12px + var(--safe-t));left:calc(250px + var(--safe-l));right:calc(140px + var(--safe-r));margin:0 auto;width:fit-content;max-width:430px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:9px 9px 9px 14px;border-radius:16px;background:rgba(26,19,48,.96);border:2px solid #ffd15c;color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.4);pointer-events:auto}#gu[hidden],#gu-r[hidden],#gu-t[hidden],#gu-ov[hidden]{display:none}' +
+      '#gu div{flex:1;min-width:0}#gu small{display:block;font-size:12px;font-weight:700;color:#ffd15c}#gu p{margin:1px 0 0;font-size:15px;line-height:1.3;font-weight:700}#gu button{flex:none;min-width:40px;min-height:40px;padding:0 11px;border-radius:11px;border:0;background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:13.5px;font-weight:700}' +
+      '#gu-r{position:fixed;z-index:90;pointer-events:none;border:4px solid #ffd15c;border-radius:18px;box-shadow:0 0 0 3px rgba(34,22,38,.55),0 0 22px 4px rgba(255,209,92,.6);animation:guP 1.1s ease-in-out infinite}@keyframes guP{50%{transform:scale(1.07);opacity:.72}}#gu-t{position:fixed;z-index:91;pointer-events:none;padding:6px 12px;border-radius:99px;background:#ffd15c;color:#221626;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.4)}' +
+      '#gu-ov{position:fixed;inset:0;z-index:64;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(8,5,20,.6);pointer-events:auto}.gu-card{width:min(470px,100%);max-height:calc(100dvh - 20px);overflow:auto;box-sizing:border-box;padding:18px 20px;border-radius:20px;background:rgba(26,19,48,.98);border:2px solid #ffd15c;color:#fff}.gu-card h2{margin:0;font-size:22px;font-weight:800;text-wrap:balance}.gu-card p{margin:8px 0 0;font-size:15.5px;line-height:1.45}.gu-card ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}.gu-card li{display:flex;gap:10px;font-size:15px;line-height:1.35}.gu-card li span{flex:none;width:24px;text-align:center;font-size:18px}' +
+      '.gu-b{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.gu-b button{flex:1 1 150px;min-height:46px;padding:0 14px;border-radius:13px;border:0;font:inherit;font-size:15.5px;font-weight:800;background:rgba(255,255,255,.14);color:#fff}.gu-b button.on{background:#ffd15c;color:#221626}' +
+      'body.menu-open #gu,body.dream-view #gu,body.cam-on #gu,body.tb-on #gu{display:none}@media (max-width:640px){#gu{top:calc(212px + var(--safe-t));left:12px;right:12px}}@media (prefers-reduced-motion:reduce){#gu-r{animation:none}}';
+    document.head.appendChild(s);
+  }
+  function build() {
+    if (bar) return; css();
+    num = h('small'); txt = h('p', { 'aria-live': 'polite' }); skipB = h('button', { type: 'button', text: 'Agora não', onclick: function () { next(); } });
+    bar = h('div', { id: 'gu', hidden: true, role: 'region', 'aria-label': 'Começo guiado' }, [h('div', {}, [num, txt]), skipB, h('button', { type: 'button', 'aria-label': 'Sair do guia', title: 'Sair do guia', text: '✕', onclick: leave })]);
+    ring = h('div', { id: 'gu-r', hidden: true }); tip = h('div', { id: 'gu-t', hidden: true }); ov = h('div', { id: 'gu-ov', hidden: true });
+    document.body.append(bar, ov, ring, tip);
+  }
+  function modal(kids, btns) {
+    S.busy = true; G.Input.clear(); S.player.vx = S.player.vy = 0; S.player.moving = false; ov.textContent = ''; ov.hidden = false; hideRing();
+    ov.appendChild(h('div', { class: 'gu-card', role: 'dialog', 'aria-label': 'Começo guiado' }, kids.concat([h('div', { class: 'gu-b' }, btns.map(function (b, i) { return h('button', { type: 'button', class: i ? '' : 'on', text: b[0], onclick: function () { ov.hidden = true; S.busy = false; b[1](); } }); }))])));
+  }
+  function welcome() {
+    modal([h('h2', { text: 'Primeira vez em Anel Mágico?' }), h('p', { text: 'Em uns 3 minutos você aprende a andar, pegar uma joia, se transformar e usar um poder para salvar um gatinho.' })],
+      [['Quero o guia', function () { begin(); }], ['Já sei jogar', function () { S.progress.guia = { s: 0, done: true }; save(); G.Dom.toast('Se mudar de ideia, o guia fica em ⚙️ Configurações.', 3600); }]]);
+  }
+  function finish() {
+    S.progress.guia = { s: 0, done: true }; save(); cur = null; bar.hidden = true; hideRing(); if (G.sfx) G.sfx('trophy');
+    const li = function (e, t) { return h('li', {}, [h('span', { text: e }), h('div', { text: t })]); };
+    modal([h('h2', { text: 'Pronto, a cidade é sua!' }), h('ul', {}, [
+      li('❗', 'Moradores com esse sinal precisam de ajuda. Crie um objeto perto deles.'), li('💬', 'Toque de perto nos moradores para conversar e fazer amizade.'),
+      li('💎', 'A caixa do Guardião guarda 19 joias, cada uma com um poder. Você leva até 4.'), li('📱', 'No celular ficam mensagens, pedidos, notícias, mapa e câmera.'), li('⚙️', 'Em Configurações você muda som, clima, dia e noite, e revê este guia.')])], [['Começar a aventura', function () { }]]);
+  }
+  function leave() { S.progress.guia = { s: 0, done: true }; save(); cur = null; bar.hidden = true; hideRing(); G.Dom.toast('Guia fechado. Você pode rever em ⚙️ Configurações.', 3200); }
+
+  /* ---------- passos ---------- */
+  function begin() { mem = {}; S.progress.guia = { s: -1, done: false }; next(); }
+  function set(i) { const g = D(); g.s = i; cur = STEPS[i]; if (cur.start) cur.start(); shown = ''; tgt = null; save(); }
+  function next() { let i = D().s + 1; while (i < STEPS.length && STEPS[i].skip && STEPS[i].skip()) i++; if (i >= STEPS.length) finish(); else { set(i); if (i && G.sfx) G.sfx('ready'); } }
+  function goTo(id) { set(STEPS.map(function (s) { return s.id; }).indexOf(id)); }
+  function step() {
+    if (cur.need === 'transformar' && !S.busy && (S.identity !== 'hero' || !G.Jewels.isActive(1))) { goTo(G.Jewels.has(1) ? 'transformar' : 'casa'); mem.back = true; return; }   // desfez a transformação no meio: volta um pouco
+    if (cur.id === 'joia' && !S.menu && !G.Guardian.playerInside() && !G.Jewels.has(1)) { goTo('casa'); return; }
+    if (cur.id === 'conversa' && !S.menu && !G.Guardian.playerInside() && !mem.o) { goTo('casa'); return; }
+    if (cur.skip && cur.skip()) { next(); return; } if (cur.done()) next();
+  }
+
+  /* ---------- anel, legenda e seta ---------- */
+  function vis(e) { if (!e || e.hidden || e.disabled) return false; const r = e.getBoundingClientRect(); if (r.width < 5 || r.height < 5) return false; const x = Math.max(1, Math.min(window.innerWidth - 2, r.left + r.width / 2)), y = Math.max(1, Math.min(window.innerHeight - 2, r.top + r.height / 2)), q = document.elementFromPoint(x, y); return !!q && (e === q || e.contains(q)); }
+  function hideRing() { if (ring) { ring.hidden = true; tip.hidden = true; } }
+  function place() {
+    const a = cur && cur.at && !S.busy && !document.querySelector('#cfg-ov:not([hidden])') ? cur.at() : null; let e = a && a[0]; if (e && S.menu && !vis(e) && e !== tgt && e.closest('.sheet')) e.scrollIntoView({ block: 'center' }); tgt = e;
+    if (!e || !vis(e)) { hideRing(); return; }
+    const r = e.getBoundingClientRect(), p = 6, cs = getComputedStyle(e).borderRadius; ring.hidden = false; Object.assign(ring.style, { left: r.left - p + 'px', top: r.top - p + 'px', width: r.width + 2 * p - 8 + 'px', height: r.height + 2 * p - 8 + 'px', borderRadius: /%/.test(cs) || parseFloat(cs) > r.height / 3 ? '99px' : '18px' });
+    if (!a[1]) { tip.hidden = true; return; } if (tip.textContent !== a[1]) tip.textContent = a[1]; tip.hidden = false; const t = tip.getBoundingClientRect(), up = r.top - t.height - 14;
+    tip.style.left = Math.max(6, Math.min(window.innerWidth - t.width - 6, r.left + r.width / 2 - t.width / 2)) + 'px'; tip.style.top = (up > 4 ? up : Math.min(window.innerHeight - t.height - 6, r.bottom + 12)) + 'px';
+  }
+  function active() { return !!cur && rp(); }
+  function update(dt) {
+    if (!rp()) return; build();
+    if (!asked) {
+      asked = true; const g = D(), p = S.progress;
+      if (g && !g.done) { mem = {}; set(Math.max(0, Math.min(STEPS.length - 1, g.s | 0))); }
+      else if (!g) { const old = p.guardianMet || (p.friend && p.friend.met) || (p.requests && p.requests.total) || G.Jewels.carried().length || (p.creation && Object.keys(p.creation.solved || {}).length); if (old) { p.guia = { s: 0, done: true }; } else welcome(); }   // quem já jogava não recebe o convite
+    }
+    if (!cur) return; tk -= dt; if (tk > 0) return; tk = 0.12;
+    if (!present()) { bar.hidden = true; aim = null; return; }
+    step(); if (!cur) { aim = null; return; }
+    const i = STEPS.indexOf(cur), s = cur.text(), k = i + s; if (k !== shown) { shown = k; num.textContent = 'Passo ' + (i + 1) + ' de ' + STEPS.length; txt.textContent = s; skipB.hidden = !cur.free; } bar.hidden = S.busy && !ov.hidden; aim = cur.go ? cur.go() : null;
+  }
+  const bu = G.Guardian.update; G.Guardian.update = function (dt) { bu(dt); if (S.progress) update(dt); };
+  setInterval(function () { if (cur) place(); }, 120);   // com um menu de poder aberto o mundo pausa, mas o anel continua
+  function lbl(ctx, s, x, y, z) { ctx.font = '800 ' + z + 'px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(30,16,8,.85)'; ctx.strokeText(s, x, y); ctx.fillStyle = '#fff'; ctx.fillText(s, x, y); }
+  const bo = G.Guardian.drawOverlay; G.Guardian.drawOverlay = function (ctx) {
+    bo(ctx); if (!active() || !aim || S.menu || S.busy) return; const p = S.player, t = S.time, b = Math.sin(t * 5) * 4;
+    if (aim.spot) { ctx.save(); ctx.strokeStyle = '#ffd15c'; ctx.lineWidth = 3; ctx.globalAlpha *= 0.7 + Math.sin(t * 5) * 0.3; ctx.beginPath(); ctx.ellipse(aim.x, aim.y, 21, 9, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
+    if (aim.mark || dist(aim.x, aim.y) < 210) { if (dist(aim.x, aim.y) < 34 && !aim.up) return; const y = aim.y - (aim.up || (aim.spot ? 14 : 78)) + b; ctx.save(); ctx.fillStyle = '#ffd15c'; ctx.strokeStyle = '#5a2a0c'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(aim.x, y); ctx.lineTo(aim.x - 13, y - 15); ctx.lineTo(aim.x - 5, y - 15); ctx.lineTo(aim.x - 5, y - 28); ctx.lineTo(aim.x + 5, y - 28); ctx.lineTo(aim.x + 5, y - 15); ctx.lineTo(aim.x + 13, y - 15); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); return; }
+    const d = dist(aim.x, aim.y), ux = (aim.x - p.x) / d, uy = (aim.y - p.y) / d, x = p.x + ux * (62 + b), y = p.y - 30 + uy * (62 + b);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(uy, ux)); ctx.fillStyle = '#ffd15c'; ctx.strokeStyle = '#5a2a0c'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(20, 0); ctx.lineTo(-9, -13); ctx.lineTo(-3, 0); ctx.lineTo(-9, 13); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    const lx = p.x + ux * 112, ly = p.y - 28 + uy * 94; ctx.save(); lbl(ctx, aim.name || '', lx, ly - 5, 12); lbl(ctx, Math.round(d / T) + ' m', lx, ly + 9, 11.5); ctx.restore();
+  };
+
+  /* ---------- rever em ⚙️ ---------- */
+  function panel() {
+    const day = document.getElementById('cfg-clima') || document.getElementById('cfg-day'); if (!day || document.getElementById('cfg-guia')) return;
+    const b = h('button', { class: 'cfg-opt', id: 'cfg-guia', type: 'button', text: '🎓 Rever o começo guiado', onclick: function () { document.getElementById('cfg-ov').hidden = true; if (S.menu) G.UI.closeMenu(); if (!S.busy) { build(); begin(); } } }), sync = function () { b.hidden = !(G.Mode && G.Mode.is('roleplay')); };
+    sync(); day.after(b); document.getElementById('cfg-btn').addEventListener('click', sync);
+  }
+  if (document.getElementById('cfg-clima')) panel(); else window.addEventListener('load', function () { setTimeout(panel, 30); });
+
+  G.Guide = { on: function () { return active() || !!(ov && !ov.hidden && rp()); }, step: function () { return cur && cur.id; }, start: function () { build(); begin(); }, leave: leave, target: target, spot: spot };
 })(window.Game = window.Game || {});
 </script>
 </body>
